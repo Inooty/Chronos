@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://r8422nr2tbfg"]
+
+[ext_resource type="Script" uid="uid://dxyarg65dx3i2" path="res://Scenes/Hazards/cactus.gd" id="1_01wgj"]
+[ext_resource type="Texture2D" uid="uid://ci7ekkf6jhgue" path="res://Assets/Obstacle/spikes.png" id="2_01wgj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ecn3p"]
+size = Vector2(12, 3)
+
+[node name="Spike" type="Area2D" unique_id=1467572584]
+script = ExtResource("1_01wgj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1645570243]
+texture = ExtResource("2_01wgj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=22269390]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_ecn3p")

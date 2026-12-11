@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bv8g3kx732b5a"]
+
+[ext_resource type="Script" uid="uid://dxyarg65dx3i2" path="res://Scenes/Hazards/cactus.gd" id="1_xoxqp"]
+[ext_resource type="Texture2D" uid="uid://d1ou3fvs6wmld" path="res://Assets/Obstacle/shale-cactus.png" id="2_xoxqp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ecn3p"]
+size = Vector2(3, 27)
+
+[node name="ShaleCactus" type="Area2D" unique_id=1467572584]
+script = ExtResource("1_xoxqp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1645570243]
+position = Vector2(0, -4)
+texture = ExtResource("2_xoxqp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=22269390]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_ecn3p")

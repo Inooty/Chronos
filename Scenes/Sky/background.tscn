@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://mi2c08we2ifq"]
+
+[ext_resource type="PackedScene" uid="uid://bf2avyiw8xj7n" path="res://Scenes/Sky/sky.tscn" id="1_bcxrf"]
+[ext_resource type="Texture2D" uid="uid://bo5ah0flesm7m" path="res://Assets/Backgrounds/tower.png" id="1_eprq7"]
+[ext_resource type="PackedScene" uid="uid://bu7afluiy6mhw" path="res://Scenes/Sky/moon.tscn" id="2_ddtlj"]
+[ext_resource type="Texture2D" uid="uid://b7iwmah61eejg" path="res://Assets/Backgrounds/dune-back.png" id="2_qjyca"]
+[ext_resource type="Texture2D" uid="uid://bx0vc0hnhsjdp" path="res://Assets/Particles/star.png" id="2_ram5k"]
+[ext_resource type="Texture2D" uid="uid://d082hrxw0dpv" path="res://Assets/Backgrounds/dune-front.png" id="3_bcxrf"]
+
+[sub_resource type="Gradient" id="Gradient_6kxbt"]
+colors = PackedColorArray(1, 1, 0.8862745, 0.4509804, 1, 1, 1, 0)
+
+[node name="Background" type="Node2D" unique_id=71566142]
+position = Vector2(0, -42)
+
+[node name="Sky" parent="." unique_id=1401471684 instance=ExtResource("1_bcxrf")]
+
+[node name="Moon" type="Parallax2D" parent="." unique_id=2138108541]
+visible = false
+modulate = Color(1, 1, 1, 0.65882355)
+scale = Vector2(4, 4)
+scroll_scale = Vector2(0.1, 0.5)
+scroll_offset = Vector2(0, 160)
+
+[node name="Moon" parent="Moon" unique_id=1811235713 instance=ExtResource("2_ddtlj")]
+modulate = Color(1, 1, 1, 0.2784314)
+
+[node name="Stars" type="Parallax2D" parent="." unique_id=2042737216]
+scroll_scale = Vector2(0.2, 1)
+repeat_size = Vector2(320, 0)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Stars" unique_id=1256668011]
+amount = 16
+texture = ExtResource("2_ram5k")
+emission_shape = 3
+emission_rect_extents = Vector2(320, 180)
+gravity = Vector2(0, 0)
+scale_amount_min = 0.2
+scale_amount_max = 0.6
+color_ramp = SubResource("Gradient_6kxbt")
+
+[node name="Tower" type="Parallax2D" parent="." unique_id=797867081]
+scroll_scale = Vector2(0.1, 0.9)
+repeat_size = Vector2(640, 0)
+repeat_times = 100
+
+[node name="Sprite2D" type="Sprite2D" parent="Tower" unique_id=1980989475]
+texture_repeat = 3
+position = Vector2(0, 1)
+texture = ExtResource("1_eprq7")
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 180)
+
+[node name="Mid" type="Parallax2D" parent="." unique_id=2072767027]
+scroll_scale = Vector2(0.4, 1)
+repeat_size = Vector2(640, 0)
+repeat_times = 100
+
+[node name="Sprite2D" type="Sprite2D" parent="Mid" unique_id=1743617048]
+texture_repeat = 3
+texture = ExtResource("2_qjyca")
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 180)
+region_filter_clip_enabled = true
+
+[node name="front" type="Parallax2D" parent="." unique_id=1635485244]
+scroll_scale = Vector2(0.7, 1)
+repeat_size = Vector2(640, 0)
+repeat_times = 100
+
+[node name="Sprite2D" type="Sprite2D" parent="front" unique_id=1347210034]
+texture_repeat = 3
+texture = ExtResource("3_bcxrf")
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 180)

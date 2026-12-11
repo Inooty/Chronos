@@ -1,12 +1,8 @@
 [gd_scene format=3 uid="uid://ds6nyauavvdv2"]
 
-[ext_resource type="Shader" uid="uid://dcc0av6s1kalv" path="res://Assets/Shaders/lighting.gdshader" id="1_im061"]
 [ext_resource type="Texture2D" uid="uid://cppccxdal551r" path="res://Assets/NPCs/TeenDino/teendino1.png" id="2_66cy1"]
 [ext_resource type="Texture2D" uid="uid://benc7o8jhlt8o" path="res://Assets/NPCs/TeenDino/teendino.png" id="3_0vcex"]
 [ext_resource type="Texture2D" uid="uid://bsu1dg4m5cyvv" path="res://Assets/NPCs/TeenDino/teendinotalk.png" id="4_5ctrr"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_nf4dd"]
-shader = ExtResource("1_im061")
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ecn3p"]
 animations = [{
@@ -98,7 +94,6 @@ _data = {
 [node name="testnpc" type="Node2D" unique_id=2135527663]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1547993258]
-material = SubResource("ShaderMaterial_nf4dd")
 sprite_frames = SubResource("SpriteFrames_ecn3p")
 animation = &"idle"
 autoplay = "idle"

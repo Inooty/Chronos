@@ -2,6 +2,15 @@ extends Node
 
 var flags := {}
 
+signal room_changed(room_id: String)
+
+var current_room := "home"
+
+func set_room(room_id: String) -> void:
+	current_room = room_id
+	set_flag(&"visited_" + room_id)
+	room_changed.emit(room_id)
+
 func has_flag(id: StringName) -> bool:
 	return flags.get(String(id), false)
 

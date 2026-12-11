@@ -1,11 +1,7 @@
 [gd_scene format=3 uid="uid://dqd1atemc6e4v"]
 
-[ext_resource type="Shader" uid="uid://dcc0av6s1kalv" path="res://Assets/Shaders/lighting.gdshader" id="1_2cdh6"]
 [ext_resource type="Texture2D" uid="uid://cwqjl7xbocgt0" path="res://Assets/Player/dinowalk2.png" id="2_air5w"]
 [ext_resource type="Texture2D" uid="uid://dm0c7h51bkc7y" path="res://Assets/Player/dinowalk1.png" id="3_foe3m"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_nf4dd"]
-shader = ExtResource("1_2cdh6")
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ecn3p"]
 animations = [{
@@ -86,7 +82,6 @@ _data = {
 [node name="testnpc" type="Node2D" unique_id=2135527663]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1547993258]
-material = SubResource("ShaderMaterial_nf4dd")
 sprite_frames = SubResource("SpriteFrames_ecn3p")
 animation = &"main"
 autoplay = "main"

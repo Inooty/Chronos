@@ -1,127 +1,271 @@
 extends CharacterBody2D
 
+signal health_changed(new_health: float)
+
+const MAX_HEALTH := 3.0
+const SPEED := 125.0
+const RUN_SPEED := 190.0
+const CROUCH_SPEED := 60.0
+const JUMP_VELOCITY := -290.0
+
+const KNOCKBACK := Vector2(140.0, -130.0)
+const KNOCKBACK_FRICTION := 400.0
+const STUN_TIME := 0.15
+const INVULN_TIME := 0.6
+const FLICKER_RATE := 0.08
+const SWING_TIME := 0.2
+const DOWN_SWING_TIME := 0.2
+const POGO_VELOCITY := -220.0
+
 @onready var animloader: AnimatedSprite2D = $Player
-@onready var standbox: Array[CollisionShape2D] = [$PlayerHitbox]
-@onready var crouchbox: CollisionShape2D = $CrouchHitbox
+@onready var sword: Sprite2D = $"Player/Sword-Basic"
+@onready var slash: Sprite2D = $"Player/Sword-Basic/Slash"
+@onready var down_slash: Area2D = $"Player/Sword-Basic/Downslash"
+@onready var stand_hitbox: CollisionShape2D = $PlayerHitbox
+@onready var crouch_hitbox: CollisionShape2D = $CrouchHitbox
+@onready var stand_check: ShapeCast2D = $CollisionCheck
 @onready var animplayer: AnimationPlayer = $AnimationPlayer
 @onready var jumpsfx: AudioStreamPlayer2D = $JumpSFX
 @onready var hit: AudioStreamPlayer2D = $Hit
 
-signal health_changed(new_health: int)
+var health := MAX_HEALTH
+var is_crouching := false
+var is_swinging := false
+var dead := false
 
-const max_health = 3
-var health := max_health
-var invincible := false
-var hurt := false
+var stun_timer := 0.0
+var invuln_timer := 0.0
 
-const speed = 125
-const crouch_speed = 60
-const jumpvel = -290
+var hurt: bool:
+	get: return stun_timer > 0.0
 
-var landing := false
+var invincible: bool:
+	get: return invuln_timer > 0.0
 
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-	animplayer.animation_finished.connect(_on_anim_finished)
+	_set_crouch_hitboxes()
+	down_slash.hide()
+	down_slash.hit_landed.connect(_on_down_slash_hit)
 
 
-func _on_anim_finished(anim_name: StringName) -> void:
-	if anim_name == "recovery":
-		landing = false
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("menu"):
+		get_tree().call_group("inventory", "open_menu")
+		get_viewport().set_input_as_handled()
 
-func take_damage(amount: int = 1, hitter_velocity: Vector2 = Vector2.ZERO) -> void:
-	if invincible:
-		return
-	health -= amount
-	health_changed.emit(health)
-	if health <= 0:
-		die()
-		return
-
-	invincible = true
-	hurt = true
-
-	if velocity.length() > 20.0:
-		velocity = -velocity
-	elif hitter_velocity.length() > 20.0:
-		velocity = hitter_velocity
-	else:
-		velocity = Vector2(-150.0 if not animloader.flip_h else 150.0, -150.0)
-
-	velocity = velocity.limit_length(250.0)
-	animloader.play("hit")
-	hit.play()
-	animplayer.play("recovery")
-
-	await get_tree().create_timer(0.3).timeout
-	hurt = false
-
-	var tween := create_tween().set_loops(5)
-	tween.tween_property(animloader, "modulate:a", 0.3, 0.1)
-	tween.tween_property(animloader, "modulate:a", 1.0, 0.1)
-	await tween.finished
-	animloader.modulate.a = 1.0
-	invincible = false
-
-
-func die() -> void:
-	set_physics_process(false)
-	animloader.play("die")
-	animplayer.play("recovery")
-	hit.play()
-	await get_tree().create_timer(1.0).timeout
-	get_tree().reload_current_scene()
 
 func _physics_process(delta: float) -> void:
 	var was_on_floor := is_on_floor()
 
-	if not is_on_floor():
-		var g := get_gravity()
-		if Input.is_action_pressed("crouch"):
-			g *= 2
-		velocity += g * delta
+	_update_timers(delta)
+	_apply_gravity(delta)
+
 	if hurt:
-		move_and_slide()
-		return
+		velocity.x = move_toward(velocity.x, 0.0, KNOCKBACK_FRICTION * delta)
+	else:
+		var direction := Input.get_axis("left", "right")
+		_update_crouch()
+		_handle_jump()
+		_handle_movement(direction)
+		_handle_attack()
+		_update_animation(direction)
 
-	var direction := Input.get_axis("left", "right")
-	var crouching := Input.is_action_pressed("crouch") and is_on_floor()
+	move_and_slide()
+	global_position = global_position.round()
 
-	if crouching and Input.is_action_just_pressed("crouch"):
+	if not hurt and is_on_floor() and not was_on_floor:
 		animplayer.play("recovery")
 
-	for hitbox in standbox:
-		hitbox.set_deferred("disabled", crouching)
-	crouchbox.set_deferred("disabled", not crouching)
 
-	if Input.is_action_just_pressed("jump") and is_on_floor() and not crouching:
-		velocity.y = jumpvel
+func _apply_gravity(delta: float) -> void:
+	if is_on_floor():
+		return
+
+	var g := get_gravity()
+	if Input.is_action_pressed("crouch") and not is_swinging:
+		g *= 2
+	velocity += g * delta
+
+
+func _update_timers(delta: float) -> void:
+	if stun_timer > 0.0:
+		stun_timer -= delta
+
+	if invuln_timer > 0.0:
+		invuln_timer -= delta
+		var blink_off := int(invuln_timer / FLICKER_RATE) % 2 == 0
+		animloader.modulate.a = 0.3 if blink_off else 1.0
+	else:
+		animloader.modulate.a = 1.0
+
+
+# Collision switching
+func can_stand() -> bool:
+	stand_check.force_shapecast_update()
+	return not stand_check.is_colliding()
+
+
+func _update_crouch() -> void:
+	var was_crouching := is_crouching
+	var wants_crouch := Input.is_action_pressed("crouch") and is_on_floor()
+
+	if wants_crouch:
+		is_crouching = true
+	elif is_crouching and can_stand():
+		is_crouching = false
+
+	if is_crouching == was_crouching:
+		return
+
+	_set_crouch_hitboxes()
+	sword.visible = not is_crouching
+	if is_crouching:
+		animplayer.play("recovery")
+
+
+func _set_crouch_hitboxes() -> void:
+	stand_hitbox.set_deferred("disabled", is_crouching)
+	crouch_hitbox.set_deferred("disabled", not is_crouching)
+
+
+# Jumping
+func _handle_jump() -> void:
+	if Input.is_action_just_pressed("jump") and is_on_floor() and not is_crouching:
+		velocity.y = JUMP_VELOCITY
 		animplayer.play("jump")
 		jumpsfx.play()
 
 
-	var current_speed := crouch_speed if crouching else speed
+func _handle_movement(direction: float) -> void:
+	var current_speed := SPEED
+	if is_crouching:
+		current_speed = CROUCH_SPEED
+	elif Input.is_action_pressed("run"):
+		current_speed = RUN_SPEED
+
 	if direction == 0:
-		velocity.x = move_toward(velocity.x, 0, speed)
+		velocity.x = move_toward(velocity.x, 0, SPEED)
 	else:
 		velocity.x = direction * current_speed
-		animloader.flip_h = direction < 0
+		_face(direction < 0)
 
+
+func _face(left: bool) -> void:
+	if animloader.flip_h == left:
+		return
+
+	animloader.flip_h = left
+	sword.flip_h = left
+	sword.position.x *= -1
+	sword.rotation *= -1
+
+
+# Attacks
+func _handle_attack() -> void:
+	if not Input.is_action_just_pressed("attack") or is_swinging:
+		return
+
+	if not is_on_floor() and Input.is_action_pressed("crouch"):
+		down_swing()
+	elif not is_crouching:
+		swing()
+
+
+func swing() -> void:
+	is_swinging = true
+	slash.show()
+	sword.self_modulate.a = 0.0
+
+	await get_tree().create_timer(SWING_TIME).timeout
+
+	slash.hide()
+	sword.self_modulate.a = 1.0
+	is_swinging = false
+
+
+func down_swing() -> void:
+	is_swinging = true
+	down_slash.show()
+	down_slash.start_swing()
+	sword.self_modulate.a = 0.0
+
+	await get_tree().create_timer(DOWN_SWING_TIME).timeout
+
+	down_slash.hide()
+	down_slash.end_swing()
+	sword.self_modulate.a = 1.0
+	is_swinging = false
+
+
+func _on_down_slash_hit(_target: Node) -> void:
+	velocity.y = POGO_VELOCITY
+
+
+# Animations
+func _update_animation(direction: float) -> void:
 	if not is_on_floor():
-		landing = false
 		animloader.play("jump" if velocity.y < 0 else "fall")
 		if velocity.y > 0:
 			animplayer.play("fall")
-	elif crouching:
+
+	elif is_crouching:
 		animloader.play("crouchwalk" if direction != 0 else "crouch")
+
 	elif direction != 0:
-		animloader.play("walk")
+		animloader.play("run" if Input.is_action_pressed("run") else "walk")
+
 	else:
 		animloader.play("idle")
 
-	move_and_slide()
 
-	if is_on_floor() and not was_on_floor:
-		landing = true
-		animplayer.play("recovery")
+func take_damage(amount: float = 1.0, hitter_velocity: Vector2 = Vector2.ZERO, source_position: Vector2 = Vector2.INF) -> void:
+	if invincible or dead:
+		return
+
+	health -= amount
+	health_changed.emit(health)
+
+	if health <= 0:
+		die()
+		return
+
+	stun_timer = STUN_TIME
+	invuln_timer = INVULN_TIME
+
+	var dir := _get_knockback_dir(hitter_velocity, source_position)
+	velocity = Vector2(dir * KNOCKBACK.x, KNOCKBACK.y)
+
+	animloader.play("hit")
+	hit.play()
+	animplayer.play("recovery")
+
+
+func heal(amount: float = 1.0) -> void:
+	health = minf(health + amount, MAX_HEALTH)
+	health_changed.emit(health)
+
+
+func _get_knockback_dir(hitter_velocity: Vector2, source_position: Vector2) -> float:
+	if absf(hitter_velocity.x) > 20.0:
+		return signf(hitter_velocity.x)
+
+	if source_position != Vector2.INF:
+		var away := signf(global_position.x - source_position.x)
+		if away != 0.0:
+			return away
+
+	return 1.0 if animloader.flip_h else -1.0
+
+
+func die() -> void:
+	dead = true
+	set_physics_process(false)
+
+	animloader.modulate.a = 1.0
+	animloader.play("die")
+	animplayer.play("recovery")
+	hit.play()
+
+	await get_tree().create_timer(1.0).timeout
+	get_tree().reload_current_scene()

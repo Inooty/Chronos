@@ -1,19 +1,12 @@
 [gd_scene format=3 uid="uid://do6ns8aier6ds"]
 
 [ext_resource type="Script" uid="uid://eckilgfc0rsu" path="res://Scenes/Dialogue/dialogue.gd" id="1_gmov8"]
-[ext_resource type="Shader" uid="uid://dcc0av6s1kalv" path="res://Assets/Shaders/lighting.gdshader" id="2_gmov8"]
 [ext_resource type="Texture2D" uid="uid://b0msqj0d5cc24" path="res://Assets/Dialogue/textbox.png" id="2_otsy6"]
 [ext_resource type="Texture2D" uid="uid://bfhmgsre7xthn" path="res://Assets/Dialogue/textbox_char.png" id="3_bg8p8"]
 [ext_resource type="FontFile" uid="uid://cg2uf7ipdgrim" path="res://Assets/Fonts/Vaticanus.ttf" id="4_dhgk0"]
 [ext_resource type="AudioStream" uid="uid://bdtdxc585yul8" path="res://Assets/SFX/dialogue-complete.wav" id="6_epp88"]
 [ext_resource type="Texture2D" uid="uid://c8sj0trcromni" path="res://Assets/Dialogue/Finish Triangle/finish_triangle1.png" id="7_v3svv"]
 [ext_resource type="Texture2D" uid="uid://cks1trl03iqfx" path="res://Assets/Dialogue/Finish Triangle/finish_triangle2.png" id="8_tvajv"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vbx3o"]
-shader = ExtResource("2_gmov8")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ecn3p"]
-shader = ExtResource("2_gmov8")
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1hmd2"]
 animations = [{
@@ -115,13 +108,11 @@ _data = {
 script = ExtResource("1_gmov8")
 
 [node name="Control" type="Control" parent="." unique_id=1822810282]
-material = SubResource("ShaderMaterial_vbx3o")
 layout_mode = 3
 anchors_preset = 0
 offset_transform_enabled = true
 
 [node name="NameBG" type="NinePatchRect" parent="Control" unique_id=1350945987]
-material = SubResource("ShaderMaterial_ecn3p")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

@@ -1,16 +1,11 @@
 [gd_scene format=3 uid="uid://dkl8exn7uy66u"]
 
-[ext_resource type="Shader" uid="uid://dcc0av6s1kalv" path="res://Assets/Shaders/lighting.gdshader" id="1_4iw4r"]
 [ext_resource type="Script" uid="uid://q7jsbgkmcsk" path="res://Scenes/Collectables/moonstone.gd" id="1_yukf6"]
 [ext_resource type="Texture2D" uid="uid://7ja76hwfvpr6" path="res://Assets/Collectables/moonstone.png" id="2_h47y7"]
-[ext_resource type="Texture2D" uid="uid://c51l811nkih8i" path="res://Assets/Collectables/moonstonebackdrop.png" id="2_tg8ue"]
 [ext_resource type="AudioStream" uid="uid://cou8m1i6bwbfh" path="res://Assets/SFX/point.wav" id="4_tg8ue"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ecn3p"]
 radius = 4.472136
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ecn3p"]
-shader = ExtResource("1_4iw4r")
 
 [sub_resource type="Animation" id="Animation_yukf6"]
 resource_name = "Idle"
@@ -97,13 +92,7 @@ script = ExtResource("1_yukf6")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=202133305]
 shape = SubResource("CircleShape2D_ecn3p")
 
-[node name="Backdrop" type="Sprite2D" parent="." unique_id=130097231]
-visible = false
-material = SubResource("ShaderMaterial_ecn3p")
-texture = ExtResource("2_tg8ue")
-
 [node name="Moonstone" type="Sprite2D" parent="." unique_id=1742010942]
-material = SubResource("ShaderMaterial_ecn3p")
 texture = ExtResource("2_h47y7")
 
 [node name="MoonstoneParticles" type="CPUParticles2D" parent="." unique_id=1634840869]

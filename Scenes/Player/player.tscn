@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://c6wofyo2g50x8"]
 
 [ext_resource type="Script" uid="uid://b1m0fkfhc1hpr" path="res://Scenes/Player/player.gd" id="1_mtuoh"]
-[ext_resource type="Shader" uid="uid://dcc0av6s1kalv" path="res://Assets/Shaders/lighting.gdshader" id="1_xpcdj"]
 [ext_resource type="Texture2D" uid="uid://kc5fgftebd8a" path="res://Assets/Player/playeridle1.png" id="2_mtuoh"]
 [ext_resource type="Texture2D" uid="uid://dpia8ycr08q2a" path="res://Assets/Player/crouch.png" id="3_gk6dx"]
 [ext_resource type="Texture2D" uid="uid://ceclp6vm1e72d" path="res://Assets/Player/playeridle2.png" id="3_htcer"]
@@ -17,17 +16,26 @@
 [ext_resource type="Texture2D" uid="uid://cwqjl7xbocgt0" path="res://Assets/Player/dinowalk2.png" id="9_06tpx"]
 [ext_resource type="Texture2D" uid="uid://bqyutfahm2tan" path="res://Assets/Player/playerdie3.png" id="9_h8ma5"]
 [ext_resource type="Texture2D" uid="uid://ddtp2l62wurlk" path="res://Assets/Player/dinojump2.png" id="9_oikmp"]
+[ext_resource type="Texture2D" uid="uid://cknconcpnnhin" path="res://Assets/Player/dinorun.png" id="15_4no11"]
 [ext_resource type="AudioStream" uid="uid://cjtppfgmaisgr" path="res://Assets/SFX/jump.wav" id="15_dey5f"]
+[ext_resource type="Texture2D" uid="uid://bmjk3faydahlp" path="res://Assets/Player/dinorun2.png" id="16_2ahak"]
+[ext_resource type="Texture2D" uid="uid://biuqjdv0s1v1e" path="res://Assets/Player/dinorun3.png" id="16_bmb2s"]
 [ext_resource type="AudioStream" uid="uid://dsc7rqal6sh2" path="res://Assets/SFX/die.wav" id="16_r5xpd"]
+[ext_resource type="Script" uid="uid://4k5s5g8nf4c7" path="res://Scenes/Player/shield.gd" id="18_eksi1"]
+[ext_resource type="Script" uid="uid://dt03xipixbr7i" path="res://Scenes/Player/track.gd" id="18_h8ma5"]
+[ext_resource type="Script" uid="uid://cug45gwtbu1ai" path="res://Scenes/Player/hit.gd" id="18_qr1w5"]
+[ext_resource type="Texture2D" uid="uid://qvccuaphshxa" path="res://Assets/Player/swing.png" id="18_rqdc0"]
+[ext_resource type="Texture2D" uid="uid://cq781mho6i6ru" path="res://Assets/Player/dinorun4.png" id="18_rukb4"]
+[ext_resource type="Texture2D" uid="uid://c2nqbqnlyrlpd" path="res://Assets/Equipment/sword-basic.png" id="19_aqm4k"]
+[ext_resource type="Texture2D" uid="uid://cky7fcqv13qj8" path="res://Assets/Equipment/shield-basic.png" id="19_rcvs5"]
+[ext_resource type="Texture2D" uid="uid://hy5jfn8n0jdv" path="res://Assets/Misc/shockwave.png" id="20_jincj"]
+[ext_resource type="AudioStream" uid="uid://coohps0xgeo53" path="res://Assets/SFX/shoot.wav" id="26_ythyg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7ig7e"]
 size = Vector2(13, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7g0yx"]
 size = Vector2(23.5, 11)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_y2qpd"]
-shader = ExtResource("1_xpcdj")
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ecn3p"]
 animations = [{
@@ -87,7 +95,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.5,
+"duration": 2.0,
 "texture": ExtResource("2_mtuoh")
 }, {
 "duration": 1.0,
@@ -95,7 +103,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 4.0
+"speed": 2.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -107,6 +115,29 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("15_4no11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_2ahak")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_bmb2s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_rukb4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_2ahak")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_bmb2s")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("8_oikmp")
 }, {
 "duration": 1.0,
@@ -114,8 +145,11 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk",
-"speed": 5.0
+"speed": 7.0
 }]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y2qpd"]
+size = Vector2(20, 13)
 
 [sub_resource type="Animation" id="Animation_7g0yx"]
 length = 0.001
@@ -142,6 +176,90 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ShieldPivot/Shield/Shockwave:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.03, 0.03)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ShieldPivot/Shield/Shockwave:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ShieldPivot/Shield/Shield-Basic:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ShieldPivot/Shield/Shield-Basic:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ShieldPivot/Shield/CollisionShape2D:disabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("PlayerCamera:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Shield:playing")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_r5xpd"]
@@ -186,7 +304,7 @@ tracks/0/path = NodePath("Player:scale")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.033333335, 0.13333334),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(1, 0.65), Vector2(1, 1)]
@@ -198,10 +316,98 @@ tracks/1/path = NodePath("Player:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0, 3.42), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rqdc0"]
+resource_name = "shield"
+length = 5.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ShieldPivot/Shield/Shockwave:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333333, 1.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.03, 0.03), Vector2(2, 2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ShieldPivot/Shield/Shockwave:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.03333333, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ShieldPivot/Shield/Shield-Basic:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.03333334, 0.13333336, 0.23333335, 0.36666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0.565, 0), Vector2(-0.4, 0), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ShieldPivot/Shield/Shield-Basic:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.56666666, 0.90000004, 1.2333333, 1.5666666, 1.9, 2.2333333, 2.5666668, 2.9, 3.2666667, 3.6333334, 4, 4.4, 4.766667, 5.1333337, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ShieldPivot/Shield/CollisionShape2D:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.06666666, 5.5333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = false
+tracks/5/path = NodePath("PlayerCamera:position")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.033333335, 0.16666667, 0.3, 0.43333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-0.755, 0), Vector2(0.835, 0), Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Shield:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_r5xpd"]
@@ -209,14 +415,22 @@ _data = {
 &"RESET": SubResource("Animation_7g0yx"),
 &"fall": SubResource("Animation_r5xpd"),
 &"jump": SubResource("Animation_dey5f"),
-&"recovery": SubResource("Animation_ks1b7")
+&"recovery": SubResource("Animation_ks1b7"),
+&"shield": SubResource("Animation_rqdc0")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=1381351967]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ecn3p"]
+size = Vector2(5, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rcvs5"]
+size = Vector2(13.155, 1)
+
+[node name="Player" type="CharacterBody2D" unique_id=1381351967 groups=["player"]]
 script = ExtResource("1_mtuoh")
 
 [node name="PlayerHitbox" type="CollisionShape2D" parent="." unique_id=1260212350]
-position = Vector2(1.5, 1)
+visible = false
+position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_7ig7e")
 
 [node name="CrouchHitbox" type="CollisionShape2D" parent="." unique_id=2119443042]
@@ -225,23 +439,91 @@ position = Vector2(-0.75, 4.5)
 shape = SubResource("RectangleShape2D_7g0yx")
 
 [node name="Player" type="AnimatedSprite2D" parent="." unique_id=861269192 groups=["player"]]
-material = SubResource("ShaderMaterial_y2qpd")
 sprite_frames = SubResource("SpriteFrames_ecn3p")
-animation = &"die"
+animation = &"run"
 autoplay = "idle"
-frame = 1
-frame_progress = 0.5796098
+frame_progress = 0.6631137
+
+[node name="Sword-Basic" type="Sprite2D" parent="Player" unique_id=1171759643]
+show_behind_parent = true
+position = Vector2(-3, -2)
+rotation = 1.5707964
+texture = ExtResource("19_aqm4k")
+
+[node name="HitArea" type="Area2D" parent="Player/Sword-Basic" unique_id=453434084]
+visible = false
+script = ExtResource("18_qr1w5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Sword-Basic/HitArea" unique_id=814823413]
+visible = false
+position = Vector2(0.9999981, -22.5)
+shape = SubResource("RectangleShape2D_y2qpd")
+
+[node name="Downslash" type="Area2D" parent="Player/Sword-Basic" unique_id=1724027714]
+visible = false
+script = ExtResource("18_qr1w5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Sword-Basic/Downslash" unique_id=1343095016]
+visible = false
+position = Vector2(0.9999981, -22.5)
+shape = SubResource("RectangleShape2D_y2qpd")
+
+[node name="Slash" type="Sprite2D" parent="Player/Sword-Basic" unique_id=1842425970]
+visible = false
+position = Vector2(1.9999993, -16)
+rotation = -1.5707964
+texture = ExtResource("18_rqdc0")
+
+[node name="ShieldPivot" type="Node2D" parent="." unique_id=224271964]
+script = ExtResource("18_h8ma5")
+
+[node name="Shield" type="CharacterBody2D" parent="ShieldPivot" unique_id=1809109801]
+visible = false
+position = Vector2(19, -1)
+motion_mode = 1
+script = ExtResource("18_eksi1")
+
+[node name="ShieldPlayer" type="AnimationPlayer" parent="ShieldPivot/Shield" unique_id=1048788070]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_r5xpd")
+
+[node name="Shield-Basic" type="Sprite2D" parent="ShieldPivot/Shield" unique_id=1216527101]
+texture = ExtResource("19_rcvs5")
+
+[node name="Shockwave" type="Sprite2D" parent="ShieldPivot/Shield" unique_id=977330662]
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("20_jincj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShieldPivot/Shield" unique_id=1503367297]
+visible = false
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_ecn3p")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2011433339]
 libraries/ = SubResource("AnimationLibrary_r5xpd")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=867597999]
-zoom = Vector2(2.5, 2.5)
-process_callback = 0
-position_smoothing_enabled = true
 
 [node name="JumpSFX" type="AudioStreamPlayer2D" parent="." unique_id=777619459]
 stream = ExtResource("15_dey5f")
 
 [node name="Hit" type="AudioStreamPlayer2D" parent="." unique_id=546249151]
 stream = ExtResource("16_r5xpd")
+
+[node name="Shield" type="AudioStreamPlayer2D" parent="." unique_id=537340836]
+stream = ExtResource("26_ythyg")
+pitch_scale = 2.83
+
+[node name="PlayerCamera" type="Camera2D" parent="." unique_id=1592804673]
+ignore_rotation = false
+zoom = Vector2(3, 3)
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 4.0
+rotation_smoothing_enabled = true
+rotation_smoothing_speed = 4.0
+drag_horizontal_offset = 0.3
+
+[node name="CollisionCheck" type="ShapeCast2D" parent="." unique_id=1121976617]
+visible = false
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_rcvs5")
+target_position = Vector2(0, -8)

@@ -1,12 +1,8 @@
 [gd_scene format=3 uid="uid://drr5ok3maswsk"]
 
-[ext_resource type="Shader" uid="uid://dcc0av6s1kalv" path="res://Assets/Shaders/lighting.gdshader" id="1_eyqwv"]
 [ext_resource type="Script" uid="uid://j0qybc3u5o3o" path="res://Scenes/Interactable/launch_jelly.gd" id="1_p120v"]
 [ext_resource type="Texture2D" uid="uid://chjiofhpikwv7" path="res://Assets/Interactable/launch-jelly.png" id="2_p120v"]
 [ext_resource type="AudioStream" uid="uid://g773x15lvg7e" path="res://Assets/SFX/cartoon-jump.wav" id="4_v5pxd"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_y2qpd"]
-shader = ExtResource("1_eyqwv")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ecn3p"]
 size = Vector2(8, 3)
@@ -94,7 +90,6 @@ _data = {
 script = ExtResource("1_p120v")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=703516716]
-material = SubResource("ShaderMaterial_y2qpd")
 texture = ExtResource("2_p120v")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=477505379]

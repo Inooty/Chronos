@@ -1,2 +1,9 @@
+res://Scenes/Player/player.tscn
+res://Assets/Shaders/void.gdshader
 res://Scenes/Rooms/test_sceme.tscn
-res://Scenes/Hazards/shooter.tscn
+res://Scenes/Sky/background.tscn
+res://Scenes/Rooms/template-room.tscn
+res://Scenes/Rooms/water.tscn
+res://Scenes/Utilities/water.gd
+res://Assets/Shaders/water.gdshader
+res://Scenes/Utilities/tiles.tscn

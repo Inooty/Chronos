@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://s0b7dh0sxnr3"]
+
+[ext_resource type="Script" uid="uid://b2ciaodavfff3" path="res://Scenes/GUI/menu.gd" id="1_cimk4"]
+[ext_resource type="Texture2D" uid="uid://b067ekgxuyukp" path="res://Assets/GUI/Map/map1.png" id="2_yk6lk"]
+[ext_resource type="Texture2D" uid="uid://c1nxnlwgx55ky" path="res://Assets/GUI/Map/map2.png" id="3_kaxfg"]
+[ext_resource type="Texture2D" uid="uid://dmdf5a1dhoo0f" path="res://Assets/GUI/Map/player2.png" id="4_4gqlo"]
+[ext_resource type="Texture2D" uid="uid://cpy4uk5wn6hpo" path="res://Assets/GUI/Map/player.png" id="5_6oine"]
+
+[sub_resource type="Animation" id="Animation_cimk4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Map:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(327, -27)]
+}
+
+[sub_resource type="Animation" id="Animation_yk6lk"]
+resource_name = "idle"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Map:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 1.3666667, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(327, -27), Vector2(327, -37.215), Vector2(327, -27)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kaxfg"]
+_data = {
+&"RESET": SubResource("Animation_cimk4"),
+&"idle": SubResource("Animation_yk6lk")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ecn3p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_yk6lk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_kaxfg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 1.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y2qpd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_4gqlo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6oine")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[node name="Menu" type="CanvasLayer" unique_id=1284918678]
+process_mode = 3
+layer = 2
+script = ExtResource("1_cimk4")
+
+[node name="Control" type="Control" parent="." unique_id=916406884]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control" unique_id=593540107]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_kaxfg")
+autoplay = &"idle"
+
+[node name="Map" type="Node2D" parent="Control" unique_id=1342677956]
+position = Vector2(327, -27)
+scale = Vector2(2, 2)
+
+[node name="Map" type="AnimatedSprite2D" parent="Control/Map" unique_id=401629083]
+sprite_frames = SubResource("SpriteFrames_ecn3p")
+autoplay = "default"
+frame_progress = 0.7580262
+
+[node name="PlayerHome" type="AnimatedSprite2D" parent="Control/Map" unique_id=191425910]
+position = Vector2(-25, -16.5)
+sprite_frames = SubResource("SpriteFrames_y2qpd")
+autoplay = "default"
+frame_progress = 0.7623266
+
+[node name="PlayerDesert" type="AnimatedSprite2D" parent="Control/Map" unique_id=1968293789]
+position = Vector2(1, 23.5)
+sprite_frames = SubResource("SpriteFrames_y2qpd")
+autoplay = "default"
+frame_progress = 0.37751716
+
+[node name="PlayerShale" type="AnimatedSprite2D" parent="Control/Map" unique_id=142431633]
+position = Vector2(30.5, -31)
+sprite_frames = SubResource("SpriteFrames_y2qpd")
+autoplay = "default"
+frame_progress = 0.8089413
+
+[node name="PlayerTemple" type="AnimatedSprite2D" parent="Control/Map" unique_id=1126803347]
+position = Vector2(46, -58)
+sprite_frames = SubResource("SpriteFrames_y2qpd")
+autoplay = "default"
+frame_progress = 0.97083735
