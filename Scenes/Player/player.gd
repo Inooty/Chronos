@@ -8,6 +8,8 @@ const RUN_SPEED := 190.0
 const CROUCH_SPEED := 60.0
 const JUMP_VELOCITY := -290.0
 
+@export var inventory: inv
+
 const KNOCKBACK := Vector2(140.0, -130.0)
 const KNOCKBACK_FRICTION := 400.0
 const STUN_TIME := 0.15
@@ -47,12 +49,6 @@ func _ready() -> void:
 	_set_crouch_hitboxes()
 	down_slash.hide()
 	down_slash.hit_landed.connect(_on_down_slash_hit)
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("menu"):
-		get_tree().call_group("inventory", "open_menu")
-		get_viewport().set_input_as_handled()
 
 
 func _physics_process(delta: float) -> void:

@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://b0d1eq2bh5ii3" path="res://Assets/Tiles/void-slime.png" id="5_mo3pc"]
 [ext_resource type="Texture2D" uid="uid://b7apeuhrfho7v" path="res://Assets/Tiles/shale.png" id="6_mo3pc"]
 [ext_resource type="Texture2D" uid="uid://esvdx5nxb2hh" path="res://Assets/Tiles/stage.png" id="7_f5e85"]
+[ext_resource type="Texture2D" uid="uid://by14aejj0wa82" path="res://Assets/Tiles/bridge.png" id="8_1tc8p"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kuhlj"]
 texture = ExtResource("2_xg70p")
@@ -735,6 +736,18 @@ texture_region_size = Vector2i(8, 8)
 8:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
 8:2/0/terrains_peering_bit/top_side = 5
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k4qoi"]
+texture = ExtResource("8_1tc8p")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, 0, 4, 0, 4, 4, -4, 4)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, 0, 4, 0, 4, 4, -4, 4)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, 0, 4, 0, 4, 4, -4, 4)
+1:1/0 = 0
+2:1/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_ecn3p"]
 tile_size = Vector2i(8, 8)
 physics_layer_0/collision_layer = 1
@@ -759,6 +772,7 @@ sources/3 = SubResource("TileSetAtlasSource_f5e85")
 sources/4 = SubResource("TileSetAtlasSource_1tc8p")
 sources/5 = SubResource("TileSetAtlasSource_pq4sc")
 sources/6 = SubResource("TileSetAtlasSource_rmtet")
+sources/7 = SubResource("TileSetAtlasSource_k4qoi")
 
 [node name="Tiles" type="TileMapLayer" unique_id=478735910]
 tile_set = SubResource("TileSet_ecn3p")

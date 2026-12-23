@@ -1,9 +1,13 @@
-res://Scenes/Rooms/
 res://Scenes/Utilities/
+res://Scenes/GUI/Menus/
+res://Scenes/Rooms/
+res://Scenes/Universal/
+res://Assets/GUI/Logo/
+res://Assets/GUI/Inventory/
+res://Scenes/GUI/
+res://Assets/GUI/
 res://Scenes/Sky/
 res://Scenes/Player/
-res://Scenes/Universal/
-res://Scenes/GUI/
 res://Scenes/Collectables/
 res://Scenes/Hazards/
 res://Scenes/Dialogue/

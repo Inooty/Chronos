@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://crvo2wxukllcr"]
+
+[ext_resource type="PackedScene" uid="uid://bf2avyiw8xj7n" path="res://Scenes/Sky/sky.tscn" id="1_kfd7i"]
+[ext_resource type="PackedScene" uid="uid://bu7afluiy6mhw" path="res://Scenes/Sky/moon.tscn" id="3_6l6ob"]
+[ext_resource type="Texture2D" uid="uid://tw8exehelcuj" path="res://Assets/Backgrounds/tower-day.png" id="4_kfd7i"]
+[ext_resource type="Texture2D" uid="uid://ws0kxn8qwmdl" path="res://Assets/Backgrounds/dune-back-day.png" id="5_hm545"]
+[ext_resource type="Texture2D" uid="uid://caj0xjfmipcvy" path="res://Assets/Backgrounds/dune-front-day.png" id="6_6l6ob"]
+
+[node name="Background" type="Node2D" unique_id=71566142]
+position = Vector2(0, -42)
+
+[node name="Sky" parent="." unique_id=1401471684 instance=ExtResource("1_kfd7i")]
+
+[node name="Moon" type="Parallax2D" parent="." unique_id=2138108541]
+visible = false
+modulate = Color(1, 1, 1, 0.65882355)
+scale = Vector2(4, 4)
+scroll_scale = Vector2(0.1, 0.5)
+scroll_offset = Vector2(0, 160)
+
+[node name="Moon" parent="Moon" unique_id=1811235713 instance=ExtResource("3_6l6ob")]
+modulate = Color(1, 1, 1, 0.2784314)
+
+[node name="Tower" type="Parallax2D" parent="." unique_id=797867081]
+scroll_scale = Vector2(0.1, 0.9)
+repeat_size = Vector2(640, 0)
+repeat_times = 100
+
+[node name="Sprite2D" type="Sprite2D" parent="Tower" unique_id=1980989475]
+texture_repeat = 3
+position = Vector2(2, 36)
+texture = ExtResource("4_kfd7i")
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 180)
+
+[node name="Mid" type="Parallax2D" parent="." unique_id=2072767027]
+scroll_scale = Vector2(0.4, 1)
+repeat_size = Vector2(640, 0)
+repeat_times = 100
+
+[node name="Sprite2D" type="Sprite2D" parent="Mid" unique_id=1743617048]
+texture_repeat = 3
+texture = ExtResource("5_hm545")
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 180)
+region_filter_clip_enabled = true
+
+[node name="front" type="Parallax2D" parent="." unique_id=1635485244]
+scroll_scale = Vector2(0.7, 1)
+repeat_size = Vector2(640, 0)
+repeat_times = 100
+
+[node name="Sprite2D" type="Sprite2D" parent="front" unique_id=1347210034]
+texture_repeat = 3
+texture = ExtResource("6_6l6ob")
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 180)

@@ -15,16 +15,6 @@ position = Vector2(0, -42)
 
 [node name="Sky" parent="." unique_id=1401471684 instance=ExtResource("1_bcxrf")]
 
-[node name="Moon" type="Parallax2D" parent="." unique_id=2138108541]
-visible = false
-modulate = Color(1, 1, 1, 0.65882355)
-scale = Vector2(4, 4)
-scroll_scale = Vector2(0.1, 0.5)
-scroll_offset = Vector2(0, 160)
-
-[node name="Moon" parent="Moon" unique_id=1811235713 instance=ExtResource("2_ddtlj")]
-modulate = Color(1, 1, 1, 0.2784314)
-
 [node name="Stars" type="Parallax2D" parent="." unique_id=2042737216]
 scroll_scale = Vector2(0.2, 1)
 repeat_size = Vector2(320, 0)
@@ -39,6 +29,16 @@ scale_amount_min = 0.2
 scale_amount_max = 0.6
 color_ramp = SubResource("Gradient_6kxbt")
 
+[node name="Moon" type="Parallax2D" parent="." unique_id=2138108541]
+visible = false
+modulate = Color(1, 1, 1, 0.65882355)
+scale = Vector2(4, 4)
+scroll_scale = Vector2(0.1, 0.5)
+scroll_offset = Vector2(0, 160)
+
+[node name="Moon" parent="Moon" unique_id=1811235713 instance=ExtResource("2_ddtlj")]
+modulate = Color(1, 1, 1, 0.2784314)
+
 [node name="Tower" type="Parallax2D" parent="." unique_id=797867081]
 scroll_scale = Vector2(0.1, 0.9)
 repeat_size = Vector2(640, 0)
@@ -46,7 +46,7 @@ repeat_times = 100
 
 [node name="Sprite2D" type="Sprite2D" parent="Tower" unique_id=1980989475]
 texture_repeat = 3
-position = Vector2(0, 1)
+position = Vector2(2, 36)
 texture = ExtResource("1_eprq7")
 region_enabled = true
 region_rect = Rect2(0, 0, 640, 180)

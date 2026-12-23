@@ -2,22 +2,26 @@ extends CanvasLayer
 
 signal room_changed(path: String)
 
+# "fadein" goes from clear to solid, "fadeout" goes from solid to clear
+const DITHER_SCENE := preload("res://Scenes/Utilities/dither.tscn")
+
 var transitioning := false
-var _fade: ColorRect
+var _dither: AnimatedSprite2D
 
 
 func _ready() -> void:
 	layer = 200   # above the dialogue box (100)
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_fade = ColorRect.new()
-	_fade.color = Color.BLACK
-	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_fade.modulate.a = 0.0
-	add_child(_fade)
+	_dither = DITHER_SCENE.instantiate()
+	_dither.centered = false
+	_dither.position = Vector2.ZERO
+	_dither.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_dither.hide()
+	add_child(_dither)
+	_dither.stop()
 
 
-func change_room(path: String, spawn: StringName = &"", fade_time := 0.3, spawn_pos = null) -> void:
+func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn_pos = null) -> void:
 	if transitioning:
 		return
 	if not ResourceLoader.exists(path):
@@ -42,6 +46,8 @@ func change_room(path: String, spawn: StringName = &"", fade_time := 0.3, spawn_
 	await get_tree().process_frame
 	await get_tree().process_frame
 
+	get_tree().paused = false
+
 	RoomState.restore()   # put the new room back the way it was left
 	_set_players_move(false)   # the new player starts frozen too
 	_place_player(spawn, spawn_pos)
@@ -57,13 +63,27 @@ func change_room(path: String, spawn: StringName = &"", fade_time := 0.3, spawn_
 	room_changed.emit(path)
 
 
+# alpha 1.0 covers the screen, alpha 0.0 reveals it
 func _fade_to(alpha: float, time: float) -> void:
-	if time <= 0.0:
-		_fade.modulate.a = alpha
-		return
-	var t := create_tween()
-	t.tween_property(_fade, "modulate:a", alpha, time)
-	await t.finished
+	var covering := alpha > 0.5
+	_dither.animation = &"fadein" if covering else &"fadeout"
+	_dither.frame = 0
+
+	# Stretch to fill the screen
+	var tex := _dither.sprite_frames.get_frame_texture(_dither.animation, 0)
+	var fit := get_viewport().get_visible_rect().size / tex.get_size()
+	_dither.scale = Vector2.ONE * maxf(1.0, ceilf(maxf(fit.x, fit.y))) * 3.0
+	_dither.show()
+
+	var last := _dither.sprite_frames.get_frame_count(_dither.animation) - 1
+	if time > 0.0:
+		var t := create_tween()
+		t.tween_property(_dither, "frame", last, time).from(0)
+		await t.finished
+	_dither.frame = last
+
+	if not covering:
+		_dither.hide()
 
 
 func _place_player(spawn: StringName, spawn_pos = null) -> void:

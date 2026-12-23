@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://r8422nr2tbfg"]
 
-[ext_resource type="Script" uid="uid://dxyarg65dx3i2" path="res://Scenes/Hazards/cactus.gd" id="1_01wgj"]
+[ext_resource type="Script" uid="uid://dxyarg65dx3i2" path="res://Scenes/Hazards/damage.gd" id="1_01wgj"]
 [ext_resource type="Texture2D" uid="uid://ci7ekkf6jhgue" path="res://Assets/Obstacle/spikes.png" id="2_01wgj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ecn3p"]

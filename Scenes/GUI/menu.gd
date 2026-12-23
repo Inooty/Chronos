@@ -7,6 +7,8 @@ extends CanvasLayer
 	"temple": $Control/Map/PlayerTemple,
 }
 
+var isopen := false
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group("inventory")
@@ -15,18 +17,22 @@ func _ready() -> void:
 	_update_markers(GameState.current_room)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("menu"):
-		close_menu()
+	if event.is_action_pressed("menu"):
+		print("menu key, isopen = ", isopen)
+		if isopen:
+			close()
+		else:
+			open()
 		get_viewport().set_input_as_handled()
 
-func open_menu() -> void:
+func open() -> void:
 	_update_markers(GameState.current_room)
 	show()
-	get_tree().paused = true
+	isopen = true
 
-func close_menu() -> void:
+func close() -> void:
 	hide()
-	get_tree().paused = false
+	isopen = false
 
 func _update_markers(room_id: String) -> void:
 	for id in markers:

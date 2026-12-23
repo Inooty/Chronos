@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://bmf05hd2rt2pf" path="res://Assets/Tiles/Floor/shale-floor.png" id="1_i10nw"]
 [ext_resource type="Texture2D" uid="uid://d027j0vj7g6y6" path="res://Assets/Tiles/Floor/floor.png" id="2_sebit"]
+[ext_resource type="Texture2D" uid="uid://dh0occk11nru7" path="res://Assets/Tiles/Floor/underfloor.png" id="3_sebit"]
+[ext_resource type="Texture2D" uid="uid://cp0trtxhcve7n" path="res://Assets/Tiles/Floor/undershale.png" id="4_5mvg0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sebit"]
 texture = ExtResource("1_i10nw")
@@ -63,10 +65,40 @@ texture = ExtResource("2_sebit")
 10:0/0/probability = 0.6
 10:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 3, 8, 3, 8, 8, -8, 8)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mnkm2"]
+texture = ExtResource("3_sebit")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v3ujm"]
+texture = ExtResource("4_5mvg0")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_ecn3p"]
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_5mvg0")
 sources/0 = SubResource("TileSetAtlasSource_sebit")
+sources/2 = SubResource("TileSetAtlasSource_mnkm2")
+sources/3 = SubResource("TileSetAtlasSource_v3ujm")
 
 [node name="Floor" type="TileMapLayer" unique_id=478735910]
 tile_set = SubResource("TileSet_ecn3p")

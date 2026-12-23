@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://c74xng0ed83x0"]
+
+[ext_resource type="Texture2D" uid="uid://c2xptfy6u3fwc" path="res://Assets/Bs/battle1.png" id="1_eiknr"]
+[ext_resource type="Texture2D" uid="uid://b68dpvyk8ap82" path="res://Assets/Cs/rockstaridle1.png" id="2_wan2f"]
+[ext_resource type="Texture2D" uid="uid://u71vkptsgyg4" path="res://Assets/Cs/rockstaridle2.png" id="3_1cbjy"]
+[ext_resource type="Texture2D" uid="uid://byjkdx6jrsc68" path="res://Assets/Cs/knightidle1.png" id="4_hextn"]
+[ext_resource type="Texture2D" uid="uid://bbrm14y5ik8hq" path="res://Assets/Cs/knightidle2.png" id="5_lxe8r"]
+[ext_resource type="Texture2D" uid="uid://h1tjl12blnja" path="res://Assets/Cs/mageidle1.png" id="6_kh8v0"]
+[ext_resource type="Texture2D" uid="uid://bh5urqv1bhwih" path="res://Assets/Cs/mageidle2.png" id="7_nrhp2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_etyas"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wan2f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1cbjy")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ecn3p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_hextn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_lxe8r")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y2qpd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_kh8v0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_nrhp2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="BattleBG" type="Node2D" unique_id=1103699127]
+
+[node name="Battle" type="Sprite2D" parent="." unique_id=993075776]
+texture = ExtResource("1_eiknr")
+
+[node name="Rockstar" type="AnimatedSprite2D" parent="." unique_id=1667854747]
+position = Vector2(-159, -72)
+sprite_frames = SubResource("SpriteFrames_etyas")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.16344233
+
+[node name="Knight" type="AnimatedSprite2D" parent="." unique_id=982137385]
+position = Vector2(-172, -62)
+sprite_frames = SubResource("SpriteFrames_ecn3p")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.7062114
+
+[node name="Mage" type="AnimatedSprite2D" parent="." unique_id=199270470]
+position = Vector2(-189, -52)
+sprite_frames = SubResource("SpriteFrames_y2qpd")
+autoplay = "default"
+frame_progress = 0.19042075

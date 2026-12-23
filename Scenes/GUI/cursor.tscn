@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://coscb3587fmbs"]
+
+[ext_resource type="Texture2D" uid="uid://clchk623nglaq" path="res://Assets/GUI/cursor.png" id="1_82o7k"]
+[ext_resource type="Script" uid="uid://dgaoh3txib76i" path="res://Scenes/GUI/cursor.gd" id="1_bcqsy"]
+
+[node name="Cursor" type="CanvasLayer" unique_id=1428260197 groups=["Cursor"]]
+script = ExtResource("1_bcqsy")
+
+[node name="Cursor" type="Sprite2D" parent="." unique_id=1657688481]
+position = Vector2(9, 12)
+scale = Vector2(3, 3)
+texture = ExtResource("1_82o7k")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://dg32pbg326t17"]
+
+[ext_resource type="Script" uid="uid://dkj7hrctwbtsu" path="res://Scenes/Universal/invitem.gd" id="1_2jor2"]
+[ext_resource type="Texture2D" uid="uid://crv4rvi8dkx6c" path="res://Assets/Collectables/uranium.png" id="2_wk80s"]
+
+[resource]
+script = ExtResource("1_2jor2")
+name = "Uranium"
+texture = ExtResource("2_wk80s")
+metadata/_custom_type_script = "uid://dkj7hrctwbtsu"

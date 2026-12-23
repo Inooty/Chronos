@@ -1,0 +1,251 @@
+[gd_scene format=4 uid="uid://bu1b4ptwjxpib"]
+
+[ext_resource type="PackedScene" uid="uid://bmmox1x8vxh0s" path="res://Scenes/Utilities/music.tscn" id="1_a3slh"]
+[ext_resource type="AudioStream" uid="uid://chgi1q8h8h8ye" path="res://Assets/SFX/chronos.wav" id="2_dwtjh"]
+[ext_resource type="PackedScene" uid="uid://bf2avyiw8xj7n" path="res://Scenes/Sky/sky.tscn" id="3_pam6p"]
+[ext_resource type="PackedScene" uid="uid://dcrbaj1abwak7" path="res://Scenes/Utilities/void_leakbg.tscn" id="4_t22aq"]
+[ext_resource type="PackedScene" uid="uid://0ww6l30rnf3l" path="res://Scenes/Sky/background-menu.tscn" id="6_7aosu"]
+[ext_resource type="Texture2D" uid="uid://75bb0wyyct7h" path="res://Assets/GUI/Menu/ui.png" id="6_51ogp"]
+[ext_resource type="PackedScene" uid="uid://dqtw0cvs88l5i" path="res://Scenes/Utilities/checkpoint.tscn" id="6_yo1ue"]
+[ext_resource type="PackedScene" uid="uid://ddww8b62oabkl" path="res://Scenes/Utilities/tiles.tscn" id="7_a3slh"]
+[ext_resource type="Texture2D" uid="uid://kc5fgftebd8a" path="res://Assets/Player/playeridle1.png" id="7_dwtjh"]
+[ext_resource type="Theme" uid="uid://cwu1kl4hsw06o" path="res://Scenes/Utilities/maintheme.tres" id="7_yo1ue"]
+[ext_resource type="Script" uid="uid://bhhypvl6rcjet" path="res://Scenes/GUI/Menus/button-generic.gd" id="10_deosy"]
+[ext_resource type="Script" uid="uid://b22wbybr3neq4" path="res://Scenes/GUI/Menus/savebutton.gd" id="11_pam6p"]
+[ext_resource type="PackedScene" uid="uid://coscb3587fmbs" path="res://Scenes/GUI/cursor.tscn" id="12_wox0i"]
+
+[sub_resource type="Animation" id="Animation_5ol15"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -42)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Background/front/Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Background/Mid/Sprite2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Background/Tower/Sprite2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 36)]
+}
+
+[sub_resource type="Animation" id="Animation_3wdxr"]
+resource_name = "Startup"
+length = 7.0
+
+[sub_resource type="Animation" id="Animation_ytqq3"]
+resource_name = "bgmove"
+length = 2003.1666
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2003.1666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-92.305, -45), Vector2(-9999, -45)]
+}
+
+[sub_resource type="Animation" id="Animation_lbtfk"]
+resource_name = "newbgmove"
+length = 2000.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background/front/Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2000),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-15000, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Background/Mid/Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2000),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-10000, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Background/Tower/Sprite2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2000),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2, 36), Vector2(-5000, 36)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_emeal"]
+_data = {
+&"RESET": SubResource("Animation_5ol15"),
+&"Startup": SubResource("Animation_3wdxr"),
+&"bgmove": SubResource("Animation_ytqq3"),
+&"newbgmove": SubResource("Animation_lbtfk")
+}
+
+[node name="MainMenu" type="Node2D" unique_id=385609094]
+
+[node name="Music" parent="." unique_id=647061394 instance=ExtResource("1_a3slh")]
+song = ExtResource("2_dwtjh")
+fade_time = 5.0
+
+[node name="Sky" parent="." unique_id=1401471684 instance=ExtResource("3_pam6p")]
+
+[node name="VoidLeak" parent="." unique_id=1676884193 instance=ExtResource("4_t22aq")]
+position = Vector2(169, 356)
+
+[node name="Background" parent="." unique_id=71566142 instance=ExtResource("6_7aosu")]
+scale = Vector2(1.5, 1.5)
+
+[node name="Checkpoint" parent="." unique_id=146162982 instance=ExtResource("6_yo1ue")]
+position = Vector2(119, -93)
+
+[node name="Playeridle1" type="Sprite2D" parent="." unique_id=1567333492]
+position = Vector2(90, -114)
+texture = ExtResource("7_dwtjh")
+
+[node name="Tiles" parent="." unique_id=478735910 instance=ExtResource("7_a3slh")]
+tile_map_data = PackedByteArray("AAALAPT/AQABAAIAAAAKAPT/AQABAAIAAAAJAPT/AQABAAIAAAAMAPT/AQACAAIAAAAMAPP/AQACAAAAAAALAPP/AQABAAAAAAAKAPP/AQABAAAAAAAJAPP/AQAAAAAAAAAIAPT/AQAHAAAAAAATAP7/AQACAAIAAAATAP3/AQACAAEAAAATAPz/AQACAAEAAAATAPv/AQACAAAAAAASAP7/AQABAAIAAAASAP3/AQABAAEAAAASAPz/AQABAAEAAAASAPv/AQABAAEAAAARAP7/AQABAAIAAAARAP3/AQABAAEAAAARAPz/AQABAAEAAAARAPv/AQABAAEAAAAQAP7/AQAAAAIAAAAQAP3/AQAAAAEAAAAQAPz/AQAAAAEAAAAQAPv/AQAAAAAAAAASAPr/AQACAAEAAAASAPn/AQACAAAAAAARAPr/AQABAAEAAAARAPn/AQABAAAAAADv//b/AQACAAEAAADv//X/AQACAAEAAADv//T/AQACAAAAAADu//b/AQABAAEAAADu//X/AQABAAEAAADu//T/AQABAAAAAADt//b/AQAAAAIAAADt//X/AQAAAAEAAADt//T/AQAAAAAAAADv//r/AQACAAIAAADv//n/AQACAAEAAADv//j/AQACAAEAAADv//f/AQACAAEAAADu//r/AQAAAAIAAADu//n/AQAAAAEAAADu//j/AQAAAAEAAADu//f/AQAAAAEAAAD4//3/AQACAAIAAAD4//z/AQACAAAAAAD3//3/AQABAAIAAAD3//z/AQABAAAAAAD2//3/AQABAAIAAAD2//z/AQABAAAAAAD1//3/AQABAAIAAAD1//z/AQABAAAAAAD0//3/AQABAAIAAAD0//z/AQABAAAAAADz//3/AQABAAIAAADz//z/AQABAAAAAADy//3/AQABAAIAAADy//z/AQABAAAAAADx//3/AQABAAIAAADx//z/AQABAAAAAADw//3/AQABAAIAAADw//z/AQABAAAAAADv//3/AQABAAIAAADv//z/AQABAAAAAADu//3/AQAAAAIAAADu//z/AQAAAAAAAAA=")
+
+[node name="Options" type="NinePatchRect" parent="." unique_id=837378557]
+offset_left = -139.0
+offset_top = -90.0
+offset_right = 143.0
+offset_bottom = -22.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.11
+texture = ExtResource("6_51ogp")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Options" unique_id=2088251421]
+layout_mode = 0
+offset_left = 12.0
+offset_top = -13.0
+offset_right = 100.0
+offset_bottom = -1.3333282
+theme = ExtResource("7_yo1ue")
+theme_override_colors/default_color = Color(1, 1, 0.8862745, 1)
+theme_override_constants/line_separation = 0
+theme_override_constants/paragraph_separation = 0
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/normal_font_size = 8
+text = "Select Your Save File"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Options" unique_id=115833662]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 6.0
+offset_right = 138.0
+offset_bottom = 62.0
+theme_override_constants/separation = 4
+
+[node name="Slot1" type="Button" parent="Options/VBoxContainer" unique_id=1679105284]
+layout_mode = 2
+theme = ExtResource("7_yo1ue")
+text = "Slot 1 -"
+alignment = 0
+vertical_icon_alignment = 0
+script = ExtResource("11_pam6p")
+first_scene = "uid://cma57hj2slrai"
+
+[node name="Slot2" type="Button" parent="Options/VBoxContainer" unique_id=1773954594]
+layout_mode = 2
+theme = ExtResource("7_yo1ue")
+text = "Slot 2 -"
+alignment = 0
+vertical_icon_alignment = 0
+script = ExtResource("11_pam6p")
+slot = 2
+first_scene = "uid://cma57hj2slrai"
+
+[node name="Slot3" type="Button" parent="Options/VBoxContainer" unique_id=687968210]
+layout_mode = 2
+theme = ExtResource("7_yo1ue")
+text = "Slot 3 -"
+alignment = 0
+vertical_icon_alignment = 0
+script = ExtResource("11_pam6p")
+slot = 3
+first_scene = "uid://cma57hj2slrai"
+
+[node name="Quit" type="Button" parent="Options" unique_id=1411820300]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 47.0
+offset_right = 278.0
+offset_bottom = 63.0
+theme = ExtResource("7_yo1ue")
+text = "Exit"
+vertical_icon_alignment = 0
+script = ExtResource("10_deosy")
+target_scene = "uid://qadn60lw56jr"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2062392671]
+position = Vector2(0, -71)
+zoom = Vector2(3, 3)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1850382345]
+libraries/ = SubResource("AnimationLibrary_emeal")
+autoplay = &"newbgmove"
+
+[node name="Cursor" parent="." unique_id=1428260197 instance=ExtResource("12_wox0i")]
+
+[editable path="Background"]

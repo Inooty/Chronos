@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://dcv6ab6axlysl"]
+
+[ext_resource type="PackedScene" uid="uid://c74xng0ed83x0" path="res://Scenes/MiniChronosContainer/battle_bg.tscn" id="1_w7k78"]
+[ext_resource type="Texture2D" uid="uid://75bb0wyyct7h" path="res://Assets/GUI/Menu/ui.png" id="2_oxf17"]
+[ext_resource type="Texture2D" uid="uid://berfla2curuhd" path="res://Assets/GUI/Menu/uihover.png" id="3_1otgo"]
+[ext_resource type="FontFile" uid="uid://cg2uf7ipdgrim" path="res://Assets/Fonts/Vaticanus.ttf" id="3_1ruyk"]
+[ext_resource type="Script" uid="uid://c1gkrybivk1c7" path="res://Scenes/MiniChronosContainer/options.gd" id="3_ww2ai"]
+[ext_resource type="Texture2D" uid="uid://bgmr0y3irqpuc" path="res://Assets/GUI/Menu/uiselect.png" id="4_pd5xk"]
+[ext_resource type="Texture2D" uid="uid://cd5o5x3pjhyvb" path="res://Assets/GUI/Menu/dinoselect.png" id="6_f6xt6"]
+
+[sub_resource type="Theme" id="Theme_oxf17"]
+
+[sub_resource type="Theme" id="Theme_3wdxr"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ww2ai"]
+texture = ExtResource("4_pd5xk")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+expand_margin_top = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1ruyk"]
+texture = ExtResource("3_1otgo")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+expand_margin_top = 1.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1otgo"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pd5xk"]
+texture = ExtResource("4_pd5xk")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+expand_margin_top = 1.0
+
+[sub_resource type="Theme" id="Theme_2n8gc"]
+default_font = ExtResource("3_1ruyk")
+Button/colors/font_color = Color(1, 1, 0.8862745, 1)
+Button/font_sizes/font_size = 8
+Button/styles/focus = SubResource("StyleBoxTexture_ww2ai")
+Button/styles/hover = SubResource("StyleBoxTexture_1ruyk")
+Button/styles/normal = SubResource("StyleBoxFlat_1otgo")
+Button/styles/pressed = SubResource("StyleBoxTexture_pd5xk")
+
+[node name="Battle" type="Control" unique_id=338178771]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=137669679]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -68637.0
+offset_top = -70376.0
+offset_right = 160512.0
+offset_bottom = 58496.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16862746, 0.15686275, 0.23137255, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=252120875]
+position = Vector2(0, -106)
+zoom = Vector2(2, 2)
+
+[node name="BattleBG" parent="." unique_id=1103699127 instance=ExtResource("1_w7k78")]
+position = Vector2(-2, 1)
+
+[node name="Battle" type="HBoxContainer" parent="." unique_id=512702696]
+layout_mode = 0
+offset_left = -236.0
+offset_top = -23.0
+offset_right = 236.0
+offset_bottom = 70.0
+theme = SubResource("Theme_oxf17")
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Enemies" type="NinePatchRect" parent="Battle" unique_id=1242273677]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.42
+texture = ExtResource("2_oxf17")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="Players" type="NinePatchRect" parent="Battle" unique_id=1975527562]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.11
+texture = ExtResource("2_oxf17")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="Options" type="NinePatchRect" parent="." unique_id=963067235]
+layout_mode = 0
+offset_left = -206.0
+offset_top = -23.0
+offset_right = -121.0
+offset_bottom = 70.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.11
+texture = ExtResource("2_oxf17")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+script = ExtResource("3_ww2ai")
+offset = Vector2(40, 0)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Options" unique_id=1409276336]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 8.0
+offset_right = 81.0
+offset_bottom = 88.0
+theme = SubResource("Theme_3wdxr")
+
+[node name="Button" type="Button" parent="Options/VBoxContainer" unique_id=1058613013]
+layout_mode = 2
+theme = SubResource("Theme_2n8gc")
+text = "Attack"
+alignment = 2
+vertical_icon_alignment = 0
+
+[node name="Button2" type="Button" parent="Options/VBoxContainer" unique_id=291157066]
+layout_mode = 2
+theme = SubResource("Theme_2n8gc")
+text = "Magic"
+alignment = 2
+vertical_icon_alignment = 0
+
+[node name="Button3" type="Button" parent="Options/VBoxContainer" unique_id=939123342]
+layout_mode = 2
+theme = SubResource("Theme_2n8gc")
+text = "Item"
+alignment = 2
+vertical_icon_alignment = 0
+
+[node name="Button4" type="Button" parent="Options/VBoxContainer" unique_id=908199095]
+layout_mode = 2
+theme = SubResource("Theme_2n8gc")
+text = "Defend"
+alignment = 2
+vertical_icon_alignment = 0
+
+[node name="TextureRect" type="TextureRect" parent="Options" unique_id=1203952666]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 23.0
+offset_right = 19.000046
+offset_bottom = 30.0
+texture = ExtResource("6_f6xt6")

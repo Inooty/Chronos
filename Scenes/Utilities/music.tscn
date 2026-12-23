@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bmmox1x8vxh0s"]
+
+[ext_resource type="Script" uid="uid://dbr2wy7f6qn0o" path="res://Scenes/Utilities/music.gd" id="1_a0ks6"]
+
+[node name="Music" type="Node2D" unique_id=647061394]
+script = ExtResource("1_a0ks6")

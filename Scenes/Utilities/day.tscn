@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://6pk0fk3164ie"]
+
+[ext_resource type="Shader" uid="uid://dr6bt5b4ewy4r" path="res://Assets/Shaders/pallete.gdshader" id="1_i4xlx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_128xu"]
+shader = ExtResource("1_i4xlx")
+shader_parameter/old_dark = Color(0.1686, 0.1569, 0.2314, 1)
+shader_parameter/old_light = Color(1, 1, 0.8863, 1)
+shader_parameter/new_dark = Color(0.92156863, 0.9254902, 0.8784314, 1)
+shader_parameter/new_light = Color(0.64705884, 0.6862745, 0.6313726, 1)
+
+[node name="Day" type="CanvasLayer" unique_id=1352597479]
+layer = 300
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=830881370]
+material = SubResource("ShaderMaterial_128xu")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+mouse_filter = 2

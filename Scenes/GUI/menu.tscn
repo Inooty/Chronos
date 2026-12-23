@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://b2ciaodavfff3" path="res://Scenes/GUI/menu.gd" id="1_cimk4"]
 [ext_resource type="Texture2D" uid="uid://b067ekgxuyukp" path="res://Assets/GUI/Map/map1.png" id="2_yk6lk"]
+[ext_resource type="Script" uid="uid://c8xjj1pagh2pv" path="res://Scenes/GUI/inventory.gd" id="3_4gqlo"]
 [ext_resource type="Texture2D" uid="uid://c1nxnlwgx55ky" path="res://Assets/GUI/Map/map2.png" id="3_kaxfg"]
 [ext_resource type="Texture2D" uid="uid://dmdf5a1dhoo0f" path="res://Assets/GUI/Map/player2.png" id="4_4gqlo"]
 [ext_resource type="Texture2D" uid="uid://cpy4uk5wn6hpo" path="res://Assets/GUI/Map/player.png" id="5_6oine"]
+[ext_resource type="Texture2D" uid="uid://cn6215dtcww2u" path="res://Assets/GUI/Inventory/inv.png" id="6_yk6lk"]
 
 [sub_resource type="Animation" id="Animation_cimk4"]
 length = 0.001
@@ -91,6 +93,221 @@ grow_vertical = 2
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_kaxfg")
 autoplay = &"idle"
+
+[node name="Inventory" type="Sprite2D" parent="Control" unique_id=1416049178]
+position = Vector2(-340, 225)
+scale = Vector2(2, 2)
+texture = ExtResource("6_yk6lk")
+script = ExtResource("3_4gqlo")
+
+[node name="Slot1" type="Area2D" parent="Control/Inventory" unique_id=1147069117]
+position = Vector2(-80, -41)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot1" unique_id=582980297]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot1" unique_id=1321824791]
+scale = Vector2(0.99999994, 1)
+
+[node name="Slot2" type="Area2D" parent="Control/Inventory" unique_id=1015760205]
+position = Vector2(-48, -41)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot2" unique_id=1485957204]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot2" unique_id=1086584730]
+scale = Vector2(0.99999994, 1)
+
+[node name="Slot3" type="Area2D" parent="Control/Inventory" unique_id=410002083]
+position = Vector2(-16, -41)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot3" unique_id=350155990]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot3" unique_id=636890871]
+scale = Vector2(0.99999994, 1)
+
+[node name="Slot4" type="Area2D" parent="Control/Inventory" unique_id=687677167]
+position = Vector2(16, -41)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot4" unique_id=1344686849]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot4" unique_id=776975909]
+scale = Vector2(0.99999994, 1)
+
+[node name="Slot5" type="Area2D" parent="Control/Inventory" unique_id=1768710412]
+position = Vector2(48, -41)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot5" unique_id=59346228]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot5" unique_id=1461102692]
+scale = Vector2(0.99999994, 1)
+
+[node name="Slot6" type="Area2D" parent="Control/Inventory" unique_id=2081682811]
+position = Vector2(-64, -15)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot6" unique_id=1109564022]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot6" unique_id=1938518592]
+scale = Vector2(0.99999994, 1)
+
+[node name="Slot7" type="Area2D" parent="Control/Inventory" unique_id=307464638]
+position = Vector2(-32, -15)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot7" unique_id=1935281477]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot7" unique_id=2072800135]
+scale = Vector2(0.99999994, 1)
+
+[node name="Slot8" type="Area2D" parent="Control/Inventory" unique_id=78465974]
+position = Vector2(0, -15)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot8" unique_id=1373121353]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot8" unique_id=364553600]
+scale = Vector2(0.99999994, 1)
+
+[node name="Slot9" type="Area2D" parent="Control/Inventory" unique_id=1529311881]
+position = Vector2(32, -15)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot9" unique_id=1913793595]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot9" unique_id=649751039]
+scale = Vector2(0.99999994, 1)
+
+[node name="Slot10" type="Area2D" parent="Control/Inventory" unique_id=1990440247]
+position = Vector2(-48, 11)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot10" unique_id=689594819]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot10" unique_id=1272840384]
+scale = Vector2(0.99999994, 1)
+
+[node name="Slot11" type="Area2D" parent="Control/Inventory" unique_id=1722366979]
+position = Vector2(-16, 11)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot11" unique_id=737012490]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot11" unique_id=2006052113]
+scale = Vector2(0.99999994, 1)
+
+[node name="Slot12" type="Area2D" parent="Control/Inventory" unique_id=2120952743]
+position = Vector2(16, 11)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot12" unique_id=1356729841]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot12" unique_id=1859401423]
+scale = Vector2(0.99999994, 1)
+
+[node name="Slot13" type="Area2D" parent="Control/Inventory" unique_id=1171621313]
+position = Vector2(48, 11)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot13" unique_id=1700688143]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot13" unique_id=764237383]
+scale = Vector2(0.99999994, 1)
+
+[node name="Slot14" type="Area2D" parent="Control/Inventory" unique_id=790838059]
+position = Vector2(80, 11)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot14" unique_id=966134424]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot14" unique_id=1802205090]
+scale = Vector2(0.99999994, 1)
+
+[node name="Slot15" type="Area2D" parent="Control/Inventory" unique_id=758080239]
+position = Vector2(-63, 37)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot15" unique_id=1420752449]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot15" unique_id=167433650]
+scale = Vector2(0.99999994, 1)
+
+[node name="Slot16" type="Area2D" parent="Control/Inventory" unique_id=1200905260]
+position = Vector2(-32, 37)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot16" unique_id=1740640646]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot16" unique_id=236914876]
+scale = Vector2(0.99999994, 1)
+
+[node name="Slot17" type="Area2D" parent="Control/Inventory" unique_id=893023706]
+position = Vector2(0, 37)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot17" unique_id=660185390]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot17" unique_id=578036455]
+scale = Vector2(0.99999994, 1)
+
+[node name="Slot18" type="Area2D" parent="Control/Inventory" unique_id=1808932104]
+position = Vector2(32, 37)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot18" unique_id=282055361]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot18" unique_id=2047545177]
+scale = Vector2(0.99999994, 1)
+
+[node name="Slot19" type="Area2D" parent="Control/Inventory" unique_id=623587129]
+position = Vector2(65, 37)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Control/Inventory/Slot19" unique_id=1459545340]
+position = Vector2(-16, -3)
+scale = Vector2(0.99999994, 1)
+polygon = PackedVector2Array(30.000004, -4, 30.000004, 11, 16.000002, 18, 2, 11, 2, -4, 16.000002, -11)
+
+[node name="Display" type="Sprite2D" parent="Control/Inventory/Slot19" unique_id=553541007]
+scale = Vector2(0.99999994, 1)
 
 [node name="Map" type="Node2D" parent="Control" unique_id=1342677956]
 position = Vector2(327, -27)
