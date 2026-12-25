@@ -6,10 +6,25 @@ const DIALOGUE_SCENE = preload("res://Scenes/Dialogue/dialogue.tscn")
 
 @export var dialogue: Array[DE] = []
 
+# Used by every line that leaves the same setting untouched. Same names as in dialogue-line.gd.
+@export_group("Line Defaults")
+@export var speaker: String
+@export var textspeed := 30.0
+@export_dir var textsoundfolder: String
+@export var textsound: AudioStream
+@export_range(-80.0, 24.0, 0.1) var textvolume := 0.0
+@export var textpitchmin := 0.85
+@export var textpitchmax := 1.15
+@export var talk_enabled := false
+@export var talknode: NodePath
+@export var talkanimation: StringName
+@export var talkidle: StringName
+@export var face_player := false
+@export var art_faces_left := false
+
 @export_group("Click Mode")
 @export var click_activate := false
-@export var pick_range := 10.0
-@export var click_action: StringName = &"use"
+@export var click_action: StringName = &"interact"
 
 @export_group("Named Sets")
 @export var sets: Array[DialogueSet] = []
@@ -21,7 +36,7 @@ const DIALOGUE_SCENE = preload("res://Scenes/Dialogue/dialogue.tscn")
 
 @export_group("Activation")
 @export var activate_instant := false
-@export var only_activate_once := true
+@export var only_activate_once := false   # ON = plays a single time, then never again
 @export var once_id: StringName = &""
 @export var interact_action: StringName = &"interact"
 
@@ -42,6 +57,7 @@ func _ready() -> void:
 	add_to_group("persist_state")   # remembered by RoomState (optional autoload)
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	set_process(false)   # only runs while a player is inside
 
 
 func _exit_tree() -> void:
@@ -63,28 +79,25 @@ func _seen() -> bool:
 
 
 func _process(_delta: float) -> void:
-	if click_activate:
-		_process_click()
+	if players_inside.is_empty():
 		return
-	if activate_instant or players_inside.is_empty():
+	if click_activate:
+		_process_click(players_inside[0])
+		return
+	if activate_instant or dialogue_active:
 		return
 	if InputMap.has_action(interact_action) and Input.is_action_just_pressed(interact_action):
 		activate(players_inside[0])
 
 
-func _process_click() -> void:
-	var player := get_tree().get_first_node_in_group("player") as Node2D
-	if player == null:
-		return
-
+func _process_click(player: Node2D) -> void:
 	var available := not dialogue_active and not (only_activate_once and activated) and not _seen()
 	var holding: bool = player.get("holding") == true
-	var in_range := available and not holding \
-		and global_position.distance_to(player.global_position) < pick_range
+	var can_talk := available and not holding
 
-	_set_ponder(player, in_range)
+	_set_ponder(player, can_talk)
 
-	if in_range and Input.is_action_just_pressed(click_action):
+	if can_talk and Input.is_action_just_pressed(click_action):
 		_set_ponder(player, false)
 		activate(player)
 
@@ -102,12 +115,16 @@ func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
 	players_inside.append(body)
+	set_process(true)
 	if activate_instant and not click_activate:
 		activate(body)
 
 
 func _on_body_exited(body: Node2D) -> void:
 	players_inside.erase(body)
+	if players_inside.is_empty():
+		_set_ponder(body, false)
+		set_process(false)
 
 
 func set_start(id: StringName) -> void:

@@ -11,7 +11,7 @@ func _ready() -> void:
 	area_entered.connect(_hit)
 
 func _hit(target: Node) -> void:
-	if target in already_hit:
+	if target == owner or target in already_hit:   # owner is the player holding the sword
 		return
 	if target.has_method("take_damage"):
 		already_hit.append(target)

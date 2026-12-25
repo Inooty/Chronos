@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://d2iumaicboeu" path="res://Scenes/GUI/Menus/checkbutton.gd" id="3_mv512"]
 [ext_resource type="Texture2D" uid="uid://75bb0wyyct7h" path="res://Assets/GUI/Menu/ui.png" id="9_mcx14"]
 [ext_resource type="Theme" uid="uid://cwu1kl4hsw06o" path="res://Scenes/Utilities/maintheme.tres" id="10_5acg8"]
-[ext_resource type="Script" uid="uid://bhhypvl6rcjet" path="res://Scenes/GUI/Menus/button-generic.gd" id="12_r3see"]
 [ext_resource type="PackedScene" uid="uid://coscb3587fmbs" path="res://Scenes/GUI/cursor.tscn" id="13_vd6vq"]
 
 [node name="Checkpointmenu" type="Node2D" unique_id=385609094]
 script = ExtResource("3_mv512")
+main_menu = "uid://qadn60lw56jr"
 
 [node name="Options" type="NinePatchRect" parent="." unique_id=837378557]
 offset_left = -139.0
@@ -72,8 +72,6 @@ theme = ExtResource("10_5acg8")
 text = "Quit To Main Menu"
 alignment = 2
 vertical_icon_alignment = 0
-script = ExtResource("12_r3see")
-target_scene = "uid://qadn60lw56jr"
 
 [node name="QuitMenu2" type="Button" parent="Options/VBoxContainer2" unique_id=827177374]
 layout_mode = 2

@@ -150,7 +150,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y2qpd"]
-size = Vector2(20, 13)
+size = Vector2(20, 30)
 
 [sub_resource type="Animation" id="Animation_7g0yx"]
 length = 0.001
@@ -440,6 +440,20 @@ visible = false
 position = Vector2(-0.75, 4.5)
 shape = SubResource("RectangleShape2D_7g0yx")
 
+[node name="Downslash" type="Area2D" parent="." unique_id=1724027714]
+visible = false
+script = ExtResource("18_qr1w5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Downslash" unique_id=1343095016]
+visible = false
+position = Vector2(0, 19.5)
+shape = SubResource("RectangleShape2D_y2qpd")
+
+[node name="Slash" type="Sprite2D" parent="Downslash" unique_id=1908243571]
+position = Vector2(0, 13)
+rotation = 1.5707964
+texture = ExtResource("18_rqdc0")
+
 [node name="Player" type="AnimatedSprite2D" parent="." unique_id=861269192 groups=["player"]]
 sprite_frames = SubResource("SpriteFrames_ecn3p")
 animation = &"run"
@@ -457,15 +471,6 @@ visible = false
 script = ExtResource("18_qr1w5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Sword-Basic/HitArea" unique_id=814823413]
-visible = false
-position = Vector2(0.9999981, -22.5)
-shape = SubResource("RectangleShape2D_y2qpd")
-
-[node name="Downslash" type="Area2D" parent="Player/Sword-Basic" unique_id=1724027714]
-visible = false
-script = ExtResource("18_qr1w5")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Sword-Basic/Downslash" unique_id=1343095016]
 visible = false
 position = Vector2(0.9999981, -22.5)
 shape = SubResource("RectangleShape2D_y2qpd")

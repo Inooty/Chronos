@@ -1,0 +1,11 @@
+# Godot 4 rebuilds this folder by itself
+.godot/
+/android/
+
+# Exported builds
+/build/
+/export/
+*.apk
+*.x86_64
+*.exe
+*.pck

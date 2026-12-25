@@ -18,11 +18,14 @@ const FLICKER_RATE := 0.08
 const SWING_TIME := 0.2
 const DOWN_SWING_TIME := 0.2
 const POGO_VELOCITY := -220.0
+const SLASH_RECOIL := 180.0   # how fast a landed slash pushes the player back
+const RECOIL_TIME := 0.12     # how long the push lasts
 
 @onready var animloader: AnimatedSprite2D = $Player
 @onready var sword: Sprite2D = $"Player/Sword-Basic"
 @onready var slash: Sprite2D = $"Player/Sword-Basic/Slash"
-@onready var down_slash: Area2D = $"Player/Sword-Basic/Downslash"
+@onready var slash_area: Area2D = $"Player/Sword-Basic/HitArea"
+@onready var down_slash: Area2D = $Downslash
 @onready var stand_hitbox: CollisionShape2D = $PlayerHitbox
 @onready var crouch_hitbox: CollisionShape2D = $CrouchHitbox
 @onready var stand_check: ShapeCast2D = $CollisionCheck
@@ -37,6 +40,10 @@ var dead := false
 
 var stun_timer := 0.0
 var invuln_timer := 0.0
+var recoil_timer := 0.0
+
+var normal_fall := 0.0      # fall speed without the boost from crouch
+var down_slashed := false   # a down slash turns that boost off until the player lands
 
 var hurt: bool:
 	get: return stun_timer > 0.0
@@ -47,6 +54,7 @@ var invincible: bool:
 
 func _ready() -> void:
 	_set_crouch_hitboxes()
+	slash_area.hit_landed.connect(_on_slash_hit)
 	down_slash.hide()
 	down_slash.hit_landed.connect(_on_down_slash_hit)
 
@@ -63,7 +71,8 @@ func _physics_process(delta: float) -> void:
 		var direction := Input.get_axis("left", "right")
 		_update_crouch()
 		_handle_jump()
-		_handle_movement(direction)
+		if recoil_timer <= 0.0:
+			_handle_movement(direction)
 		_handle_attack()
 		_update_animation(direction)
 
@@ -76,17 +85,27 @@ func _physics_process(delta: float) -> void:
 
 func _apply_gravity(delta: float) -> void:
 	if is_on_floor():
+		normal_fall = 0.0
+		down_slashed = false
 		return
 
 	var g := get_gravity()
-	if Input.is_action_pressed("crouch") and not is_swinging:
-		g *= 2
 	velocity += g * delta
+
+	# Holding crouch in the air doubles gravity, but not after a down slash
+	if Input.is_action_pressed("crouch") and not is_swinging and not down_slashed:
+		velocity += g * delta
+		normal_fall += g.y * delta
+	else:
+		normal_fall = velocity.y
 
 
 func _update_timers(delta: float) -> void:
 	if stun_timer > 0.0:
 		stun_timer -= delta
+
+	if recoil_timer > 0.0:
+		recoil_timer -= delta
 
 	if invuln_timer > 0.0:
 		invuln_timer -= delta
@@ -171,17 +190,21 @@ func _handle_attack() -> void:
 func swing() -> void:
 	is_swinging = true
 	slash.show()
+	slash_area.start_swing()
 	sword.self_modulate.a = 0.0
 
 	await get_tree().create_timer(SWING_TIME).timeout
 
 	slash.hide()
+	slash_area.end_swing()
 	sword.self_modulate.a = 1.0
 	is_swinging = false
 
 
 func down_swing() -> void:
 	is_swinging = true
+	down_slashed = true
+	velocity.y = minf(velocity.y, normal_fall)   # drop the speed crouch added before the slash
 	down_slash.show()
 	down_slash.start_swing()
 	sword.self_modulate.a = 0.0
@@ -192,6 +215,13 @@ func down_swing() -> void:
 	down_slash.end_swing()
 	sword.self_modulate.a = 1.0
 	is_swinging = false
+
+
+# Pushes the player away from what the slash hit. _handle_movement sets velocity.x every
+# frame, so it is skipped until recoil_timer runs out. Otherwise the push would be lost.
+func _on_slash_hit(_target: Node) -> void:
+	velocity.x = SLASH_RECOIL if animloader.flip_h else -SLASH_RECOIL
+	recoil_timer = RECOIL_TIME
 
 
 func _on_down_slash_hit(_target: Node) -> void:
@@ -264,4 +294,6 @@ func die() -> void:
 	hit.play()
 
 	await get_tree().create_timer(1.0).timeout
-	get_tree().reload_current_scene()
+	# Back to the last checkpoint. Without one, the room starts again.
+	if not SaveManager.respawn():
+		RoomManager.change_room(get_tree().current_scene.scene_file_path)

@@ -75,6 +75,7 @@ texture = SubResource("ViewportTexture_wjatx")
 position = Vector2(-502.00006, 13)
 scale = Vector2(1.0800095, 5.0800004)
 dialogue = Array[ExtResource("15_bhb0l")]([SubResource("Resource_i0uw3")])
+only_activate_once = true
 lock_player = false
 
 [node name="RoomExit" parent="." unique_id=1304171990 instance=ExtResource("19_dy5mh")]

@@ -1,19 +1,7 @@
 [gd_scene format=3 uid="uid://ekaliwbkkgs7"]
 
-[ext_resource type="Shader" uid="uid://ckflpbcdoksxr" path="res://Assets/Shaders/void.gdshader" id="1_1o1ud"]
 [ext_resource type="Texture2D" uid="uid://fmvc2kvio6lj" path="res://Assets/Misc/void-p-outline.png" id="3_rpiyx"]
 [ext_resource type="Script" uid="uid://btndnuc1fmo58" path="res://Scenes/Utilities/void.gd" id="6_ngqll"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_epy86"]
-shader = ExtResource("1_1o1ud")
-shader_parameter/fill_color = Color(0.1686, 0.1569, 0.2314, 1)
-shader_parameter/outline_color = Color(1, 0.98, 0.88, 1)
-shader_parameter/merge_radius = 10.0
-shader_parameter/outline_thickness = 3.0000001425
-shader_parameter/threshold = 0.4
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_gxbpb"]
-viewport_path = NodePath("SubViewport")
 
 [sub_resource type="Curve" id="Curve_itjjg"]
 _data = [Vector2(0.16582914, 0.056179762), 0.0, 0.0, 0, 0, Vector2(0.7085427, 0.516854), 0.0, 0.0, 0, 0, Vector2(0.8894473, 0.32584274), 0.0, 0.0, 0, 0, Vector2(1, 0.022471905), 0.0, 0.0, 0, 0]
@@ -23,26 +11,7 @@ point_count = 4
 process_priority = 100
 script = ExtResource("6_ngqll")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=891729945]
-material = SubResource("ShaderMaterial_epy86")
-anchors_preset = -1
-anchor_left = 27.825
-anchor_top = 38.825
-anchor_right = 27.825
-anchor_bottom = 38.825
-offset_left = -576.0
-offset_top = -324.0
-offset_right = 576.0
-offset_bottom = 324.0
-texture = SubResource("ViewportTexture_gxbpb")
-expand_mode = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="SubViewport" type="SubViewport" parent="." unique_id=1415706951]
-transparent_bg = true
-size = Vector2i(1152, 648)
-
-[node name="CPUParticles2D" type="CPUParticles2D" parent="SubViewport" unique_id=1267826872]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1267826872]
 amount = 120
 texture = ExtResource("3_rpiyx")
 lifetime = 15.14

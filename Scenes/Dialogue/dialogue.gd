@@ -6,10 +6,17 @@ const DIALOGUE_BUTTON = preload("res://Scenes/Dialogue/button.tscn")
 const NO_CAMERA := Vector2(999.999, 999.999)
 const NAME_PADDING := 12.0
 const TEXT_PADDING := 12.0
+const BOX_SCALE := 2.0   # size of the whole box (text, name tag, arrow, buttons)
 const ARROW_SOUND_PATH := "res://Assets/SFX/dialogue-complete.wav"
 const ZOOM_RESTORE_TIME := 0.4
 const RESUME_IDLE := true
 const MAX_ANIM_WAIT := 20.0
+const SOUND_SETTINGS: Array[StringName] = [&"textsoundfolder", &"textsound"]
+const LINE_SETTINGS: Array[StringName] = [
+	&"speaker", &"textspeed", &"textvolume", &"textpitchmin", &"textpitchmax",
+	&"talk_enabled", &"talknode", &"talkanimation", &"talkidle",
+	&"face_player", &"art_faces_left",
+]
 
 @onready var label: RichTextLabel = $Control/VBoxContainer/RichTextLabel
 @onready var button_container: HBoxContainer = $Control/VBoxContainer/HBoxContainer
@@ -39,6 +46,10 @@ var _zoom_hold := false
 var _played_players: Array[AnimationPlayer] = []
 var _played_sprites: Array[AnimatedSprite2D] = []
 var _suspended_idle := {}
+var _facing_sprite: Node2D = null   # sprite that follows the player during this line
+var _facing_left_art := false
+
+var _markup_cache := {}   # line text -> result of _parse_markup
 
 static var _folder_cache: Dictionary = {}
 
@@ -69,6 +80,7 @@ func _ready() -> void:
 		arrow.hide()
 
 	_anchor_to_bottom()
+	get_viewport().size_changed.connect(_anchor_to_bottom)   # keep it in place if the window is resized
 
 
 func _exit_tree() -> void:
@@ -76,6 +88,8 @@ func _exit_tree() -> void:
 
 
 func _process(_delta: float) -> void:
+	_update_facing()
+
 	# Hold the zoom every frame so nothing else can reset it mid-dialogue
 	if _zoom_hold:
 		var zc := get_viewport().get_camera_2d()
@@ -89,7 +103,7 @@ func _process(_delta: float) -> void:
 		return
 	next_item = false
 
-	var i = dialogue[current_dialogue_item]
+	var i = _with_defaults(dialogue[current_dialogue_item])
 	if i is DialogueFunction:
 		_update_box(not i.hidebox)
 		_function_resource(i)
@@ -159,7 +173,7 @@ func _update_box(show_it: bool) -> void:
 
 func _jump_to(id: StringName) -> void:
 	if id != &"" and sets.has(id):
-		dialogue.assign(sets[id])
+		dialogue = sets[id]   # not assign(): that would overwrite the NPC's own lines
 		current_dialogue_item = 0
 	else:
 		if id != &"":
@@ -183,12 +197,63 @@ func _has_text(i: DialogueLine) -> bool:
 	return _parse_markup(i.text)["speeds"].size() > 0
 
 
+# Returns a copy of the line where every untouched setting comes from the Dialogue Area.
+# It's a copy so the line saved in the scene never changes.
+func _with_defaults(item: DE) -> DE:
+	if not item is DialogueLine or not item.use_area_defaults or not is_instance_valid(origin):
+		return item
+	var line: DialogueLine = item.duplicate()
+	var untouched := DialogueLine.new()
+	var settings := LINE_SETTINGS.duplicate()
+	# A folder beats a single sound, so a line with either one keeps its own sound
+	if line.textsoundfolder == "" and line.textsound == null:
+		settings.append_array(SOUND_SETTINGS)
+	for setting in settings:
+		if setting in origin and line.get(setting) == untouched.get(setting):
+			line.set(setting, origin.get(setting))
+	return line
+
+
 # Shared setup for every text/choice line
 func _begin_line(i: DialogueLine) -> void:
 	_hide_arrow()
 	_set_speaker(i.speaker)
 	audio.stream = _build_sound(i)
 	audio.volume_db = i.textvolume
+	_begin_facing(i)
+
+
+# =====================================================================
+# Facing the player
+# =====================================================================
+func _begin_facing(i: DialogueLine) -> void:
+	_facing_sprite = null
+	if not i.face_player:
+		return
+	# The NPC's sprite is the one that already does the talking (or the line animation)
+	var path := i.talknode if not i.talknode.is_empty() else i.spritenode
+	var node := _find_target(path)
+	if node is AnimatedSprite2D or node is Sprite2D:
+		_facing_sprite = node
+		_facing_left_art = i.art_faces_left
+		_update_facing()
+	else:
+		push_warning("Dialogue: face_player is on, but there is no sprite at path '%s'" % path)
+
+
+# Runs every frame, so the NPC keeps looking if the player walks to the other side
+func _update_facing() -> void:
+	if not is_instance_valid(_facing_sprite):
+		return
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	if player == null:
+		return
+	var distance := player.global_position.x - _facing_sprite.global_position.x
+	if absf(distance) < 2.0:   # right on top of the NPC: don't flicker
+		return
+	# An NPC with scale.x = -1 is already mirrored, so its flip has to be the opposite
+	var mirrored := _facing_sprite.global_transform.x.x < 0.0
+	_facing_sprite.flip_h = (distance < 0.0) != (mirrored != _facing_left_art)
 
 
 # =====================================================================
@@ -288,7 +353,7 @@ func _talk_start(i: DialogueLine) -> void:
 		_played_sprites.append(sprite)
 
 
-# Typing finished (or was skipped): go to the idle animation, or rest on the first frame
+# Typing finished (or was skipped): go to talkidle, or the autoplay animation if there is none
 func _talk_end(i: DialogueLine) -> void:
 	if not i.talk_enabled or i.talkanimation == &"":
 		return
@@ -298,8 +363,17 @@ func _talk_end(i: DialogueLine) -> void:
 	if i.talkidle != &"" and sprite.sprite_frames and sprite.sprite_frames.has_animation(i.talkidle):
 		sprite.play(i.talkidle)
 	else:
+		_rest_sprite(sprite)
+
+
+# Back to the sprite's autoplay animation. Without one, it rests on the first frame.
+func _rest_sprite(sprite: AnimatedSprite2D) -> void:
+	if sprite.autoplay != "" and sprite.sprite_frames.has_animation(sprite.autoplay):
+		sprite.play(sprite.autoplay)
+	else:
 		sprite.stop()
 		sprite.frame = 0
+		sprite.frame_progress = 0.0
 
 
 # Remembers a finished AnimationPlayer animation (used by persist_end)
@@ -342,9 +416,7 @@ func _stop_line_animations() -> void:
 				ap.stop()
 		for sprite in _played_sprites:
 			if is_instance_valid(sprite) and sprite.is_playing():
-				sprite.stop()
-				sprite.frame = 0
-				sprite.frame_progress = 0.0
+				_rest_sprite(sprite)
 		_resume_idle()
 	_played_players.clear()
 	_played_sprites.clear()
@@ -391,7 +463,11 @@ func _show_arrow() -> void:
 	if arrow_sound:
 		arrow_sound.play()
 	if anim and anim.has_animation("arrow"):
-		anim.play("arrow")
+		# Same AnimationPlayer as the popup. Playing now would cut the popup off and leave the box stretched.
+		if anim.is_playing() and anim.current_animation == "popup":
+			anim.queue("arrow")
+		else:
+			anim.play("arrow")
 
 
 func _hide_arrow() -> void:
@@ -406,6 +482,9 @@ func _hide_arrow() -> void:
 # Returns { "text": clean bbcode, "speeds": Array[float], "pauses": Dictionary }
 # =====================================================================
 func _parse_markup(src: String) -> Dictionary:
+	if _markup_cache.has(src):
+		return _markup_cache[src]
+
 	var out := ""
 	var speeds: Array[float] = []
 	var pauses := {}
@@ -450,7 +529,9 @@ func _parse_markup(src: String) -> Dictionary:
 			speeds.append(speed)
 		p += step
 
-	return {"text": out, "speeds": speeds, "pauses": pauses}
+	var result := {"text": out, "speeds": speeds, "pauses": pauses}
+	_markup_cache[src] = result
+	return result
 
 
 func _parse_speed(s: String) -> float:
@@ -472,6 +553,7 @@ func _reveal(i: DialogueLine) -> bool:
 	label.visible_characters = 0
 	label.text = parsed["text"]
 	var total: int = label.get_total_character_count()
+	var plain := label.get_parsed_text()   # read once, the text doesn't change while typing
 	var timer := 0.0
 	var last_pause_idx := -1
 
@@ -496,7 +578,6 @@ func _reveal(i: DialogueLine) -> bool:
 		var interval: float = 1.0 / (i.textspeed * mult)
 
 		timer += get_process_delta_time()
-		var plain := label.get_parsed_text()
 		var is_space := idx < plain.length() and plain[idx] == " "
 
 		if timer >= interval or (is_space and timer >= 0.0):
@@ -626,6 +707,7 @@ func _on_choice_pressed(f: DialogueFunction, jump: StringName, response: Dialogu
 
 	# Optional response line: plays like any DialogueText
 	if response != null:
+		response = _with_defaults(response)
 		_update_box(_has_text(response))
 		if not await _play_text(response):
 			return
@@ -705,9 +787,10 @@ func _anchor_to_bottom() -> void:
 		box = $Control
 	var r := box.get_global_rect()
 	var vp_size := get_viewport().get_visible_rect().size
+	scale = Vector2.ONE * BOX_SCALE
 	offset = Vector2(
-		vp_size.x / 2.0 - (r.position.x + r.size.x / 2.0),
-		vp_size.y - bottom_margin - (r.position.y + r.size.y)
+		vp_size.x / 2.0 - (r.position.x + r.size.x / 2.0) * BOX_SCALE,
+		vp_size.y - bottom_margin - (r.position.y + r.size.y) * BOX_SCALE
 	)
 
 

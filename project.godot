@@ -25,7 +25,6 @@ RoomState="*uid://68gxwbhf4ke7"
 RoomManager="*uid://dj2xrju0e3fb7"
 Menu="*uid://s0b7dh0sxnr3"
 SaveManager="*uid://d1nilpqwhdbgp"
-Savedata="*uid://qkskv2xubtkp"
 
 [display]
 
@@ -35,7 +34,9 @@ window/size/mode=2
 window/size/borderless=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/stretch/scale_mode="integer"
+window/stretch/scale_mode="fractional"
+window/size/mode.editor=0
+window/size/borderless.editor=false
 
 [editor_plugins]
 
