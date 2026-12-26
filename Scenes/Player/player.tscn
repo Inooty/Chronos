@@ -38,6 +38,9 @@ size = Vector2(13, 18)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7g0yx"]
 size = Vector2(23.5, 11)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y2qpd"]
+size = Vector2(20, 30)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_ecn3p"]
 animations = [{
 "frames": [{
@@ -148,9 +151,6 @@ animations = [{
 "name": &"walk",
 "speed": 7.0
 }]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_y2qpd"]
-size = Vector2(20, 30)
 
 [sub_resource type="Animation" id="Animation_7g0yx"]
 length = 0.001
@@ -485,7 +485,6 @@ texture = ExtResource("18_rqdc0")
 script = ExtResource("18_h8ma5")
 
 [node name="Shield" type="CharacterBody2D" parent="ShieldPivot" unique_id=1809109801]
-visible = false
 position = Vector2(19, -1)
 motion_mode = 1
 script = ExtResource("18_eksi1")

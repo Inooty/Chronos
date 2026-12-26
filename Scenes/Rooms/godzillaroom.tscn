@@ -22,9 +22,10 @@
 script = ExtResource("14_ej05h")
 camerazoomuntilend = true
 speaker = "Mini Dino"
-text = "Aren't these drawings of the great lizard so great?[pause=0.5] Well,[pause=0.2] you know,[pause=0.2] I am secretly the great lizard in [shake rate=25 level=5]REAL LIFE[/shake],[pause=0.5] don't tell my mom though..."
+text = "Aren't these drawings of the great green lizard so great?[pause=0.5] Well,[pause=0.2] you know,[pause=0.2] I am secretly the great green lizard in [shake rate=25 level=5]REAL LIFE[/shake],[pause=0.5] don't tell my mom though..."
 textspeed = 15.0
 textsound = ExtResource("15_ha8hj")
+textvolume = -25.0
 textpitchmin = 1.5
 textpitchmax = 2.0
 talk_enabled = true
@@ -96,6 +97,7 @@ tile_map_data = PackedByteArray("AADx/AUAAAABAAIAAADx/AQAAAABAAEAAADx/AMAAAABAAE
 [node name="RoomExit" parent="." unique_id=1304171990 instance=ExtResource("10_8gty5")]
 position = Vector2(-150, 94)
 target_room = "uid://c6wnfc1yns028"
+target_spawn = &"GodzillaRoom"
 
 [node name="testnpc" parent="." unique_id=2135527663 instance=ExtResource("11_jfolu")]
 position = Vector2(203, 96)

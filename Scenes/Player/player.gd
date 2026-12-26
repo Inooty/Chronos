@@ -11,15 +11,15 @@ const JUMP_VELOCITY := -290.0
 @export var inventory: inv
 
 const KNOCKBACK := Vector2(140.0, -130.0)
-const KNOCKBACK_FRICTION := 400.0
+const KNOCKBACK_FRICTION := 450
 const STUN_TIME := 0.15
 const INVULN_TIME := 0.6
 const FLICKER_RATE := 0.08
 const SWING_TIME := 0.2
 const DOWN_SWING_TIME := 0.2
-const POGO_VELOCITY := -220.0
-const SLASH_RECOIL := 180.0   # how fast a landed slash pushes the player back
-const RECOIL_TIME := 0.12     # how long the push lasts
+const POGO_VELOCITY := -340
+const SLASH_RECOIL := 60.0
+const RECOIL_TIME := 0.12    
 
 @onready var animloader: AnimatedSprite2D = $Player
 @onready var sword: Sprite2D = $"Player/Sword-Basic"
