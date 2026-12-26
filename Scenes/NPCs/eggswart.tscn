@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dhttukfswee7t"]
+
+[ext_resource type="Texture2D" uid="uid://bahklqu3e36di" path="res://Assets/NPCs/Eggswart/idle1.png" id="1_syvom"]
+[ext_resource type="Texture2D" uid="uid://cd0kjxwamkvkj" path="res://Assets/NPCs/Eggswart/idle2.png" id="2_6uk3s"]
+[ext_resource type="Texture2D" uid="uid://fvshqwohugnp" path="res://Assets/NPCs/Eggswart/talk.png" id="3_07v0k"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_toiwu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_syvom")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_6uk3s")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_syvom")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_07v0k")
+}],
+"loop": 1,
+"name": &"talk",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_61amr"]
+offsets = PackedFloat32Array(0.0024937657, 0.5087282, 1)
+colors = PackedColorArray(1, 1, 0.8862745, 0, 1, 1, 0.8862745, 1, 1, 1, 1, 0)
+
+[node name="Eggswart" type="AnimatedSprite2D" unique_id=1198010510]
+sprite_frames = SubResource("SpriteFrames_toiwu")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.14000249
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1467988725]
+lifetime = 0.72
+emission_shape = 3
+emission_rect_extents = Vector2(7.035, 5.58)
+gravity = Vector2(0, -20)
+color_ramp = SubResource("Gradient_61amr")
