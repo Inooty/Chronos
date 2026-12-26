@@ -3,6 +3,7 @@ extends Node
 var flags := {}
 
 signal room_changed(room_id: String)
+signal flag_changed(id: StringName)
 
 var current_room := "home"
 
@@ -16,6 +17,7 @@ func has_flag(id: StringName) -> bool:
 
 func set_flag(id: StringName, value := true) -> void:
 	flags[String(id)] = value
+	flag_changed.emit(id)
 
 func once(id: StringName) -> bool:
 	if id == &"":

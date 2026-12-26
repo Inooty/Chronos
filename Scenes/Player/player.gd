@@ -26,6 +26,7 @@ const RECOIL_TIME := 0.12
 @onready var slash: Sprite2D = $"Player/Sword-Basic/Slash"
 @onready var slash_area: Area2D = $"Player/Sword-Basic/HitArea"
 @onready var down_slash: Area2D = $Downslash
+@onready var shield: CharacterBody2D = $ShieldPivot/Shield
 @onready var stand_hitbox: CollisionShape2D = $PlayerHitbox
 @onready var crouch_hitbox: CollisionShape2D = $CrouchHitbox
 @onready var stand_check: ShapeCast2D = $CollisionCheck
@@ -45,6 +46,13 @@ var recoil_timer := 0.0
 var normal_fall := 0.0      # fall speed without the boost from crouch
 var down_slashed := false   # a down slash turns that boost off until the player lands
 
+# Turned on by the sword and shield pickups (Unlocks in moonstone.gd) and stored in the save
+var has_sword: bool:
+	get: return GameState.has_flag(&"has_sword")
+
+var has_shield: bool:
+	get: return GameState.has_flag(&"has_shield")
+
 var hurt: bool:
 	get: return stun_timer > 0.0
 
@@ -57,6 +65,16 @@ func _ready() -> void:
 	slash_area.hit_landed.connect(_on_slash_hit)
 	down_slash.hide()
 	down_slash.hit_landed.connect(_on_down_slash_hit)
+	GameState.flag_changed.connect(_on_flag_changed)
+	sword.visible = has_sword
+	shield.set_active(has_shield)
+
+
+func _on_flag_changed(id: StringName) -> void:
+	if id == &"has_sword":
+		sword.visible = has_sword and not is_crouching
+	elif id == &"has_shield":
+		shield.set_active(has_shield)
 
 
 func _physics_process(delta: float) -> void:
@@ -134,7 +152,7 @@ func _update_crouch() -> void:
 		return
 
 	_set_crouch_hitboxes()
-	sword.visible = not is_crouching
+	sword.visible = has_sword and not is_crouching
 	if is_crouching:
 		animplayer.play("recovery")
 
@@ -178,7 +196,7 @@ func _face(left: bool) -> void:
 
 # Attacks
 func _handle_attack() -> void:
-	if not Input.is_action_just_pressed("attack") or is_swinging:
+	if not has_sword or not Input.is_action_just_pressed("attack") or is_swinging:
 		return
 
 	if not is_on_floor() and Input.is_action_pressed("crouch"):

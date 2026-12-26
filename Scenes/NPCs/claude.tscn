@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://flci3718wx8y"]
+
+[ext_resource type="Texture2D" uid="uid://bydd5ava7u6i" path="res://Assets/NPCs/Claude/idle1.png" id="1_hqsxu"]
+[ext_resource type="Texture2D" uid="uid://ddyispbd0fu2c" path="res://Assets/NPCs/Claude/idle2.png" id="2_jbkia"]
+[ext_resource type="Texture2D" uid="uid://d2ar6gsoyatft" path="res://Assets/NPCs/Claude/talk.png" id="3_ocdmr"]
+[ext_resource type="Texture2D" uid="uid://bx0vc0hnhsjdp" path="res://Assets/Particles/star.png" id="4_4f6i3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_toiwu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_hqsxu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_jbkia")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_hqsxu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ocdmr")
+}],
+"loop": 1,
+"name": &"talk",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_61amr"]
+offsets = PackedFloat32Array(0.0024937657, 0.5087282, 1)
+colors = PackedColorArray(1, 1, 0.8862745, 0, 1, 1, 0.8862745, 1, 1, 1, 1, 0)
+
+[node name="Claude" type="AnimatedSprite2D" unique_id=1198010510]
+sprite_frames = SubResource("SpriteFrames_toiwu")
+animation = &"talk"
+autoplay = "idle"
+frame_progress = 0.5307632
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1467988725]
+texture = ExtResource("4_4f6i3")
+lifetime = 0.72
+emission_shape = 3
+emission_rect_extents = Vector2(7.035, 5.58)
+gravity = Vector2(0, -20)
+scale_amount_min = 0.3
+scale_amount_max = 0.3
+color_ramp = SubResource("Gradient_61amr")

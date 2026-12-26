@@ -20,15 +20,24 @@
 [ext_resource type="PackedScene" uid="uid://drr5ok3maswsk" path="res://Scenes/Interactable/launch_jelly.tscn" id="10_p0s3j"]
 [ext_resource type="Texture2D" uid="uid://dkwdu75h37s1h" path="res://Assets/Misc/godzilla-drawing.png" id="13_oo4uc"]
 [ext_resource type="PackedScene" uid="uid://b7a5a4d0xyypp" path="res://Scenes/Interactable/large-launch-jelly.tscn" id="14_2dg2k"]
+[ext_resource type="Texture2D" uid="uid://dh067w8xv75rw" path="res://Assets/Misc/lock.png" id="15_0i5fl"]
 [ext_resource type="PackedScene" uid="uid://d205eyveo8b2i" path="res://Scenes/NPCs/partydino.tscn" id="16_snyrm"]
+[ext_resource type="PackedScene" uid="uid://flci3718wx8y" path="res://Scenes/NPCs/claude.tscn" id="17_5562s"]
 [ext_resource type="PackedScene" uid="uid://nyrv141ekj27" path="res://Scenes/Dialogue/dialogue_area.tscn" id="17_vuc6o"]
 [ext_resource type="Script" uid="uid://c4ea0oqakiyw1" path="res://Scenes/Dialogue/dialogue-export-resource.gd" id="18_lld32"]
 [ext_resource type="Script" uid="uid://mucl34xgjg7u" path="res://Scenes/Dialogue/dialogue-resource.gd" id="19_h8ee5"]
 [ext_resource type="AudioStream" uid="uid://coohps0xgeo53" path="res://Assets/SFX/shoot.wav" id="20_vuc6o"]
 [ext_resource type="Script" uid="uid://bj5yboncew625" path="res://Scenes/Dialogue/dialogue-function.gd" id="21_2xdbd"]
+[ext_resource type="AudioStream" uid="uid://c67biml20ynx" path="res://Assets/SFX/make.wav" id="21_orojk"]
 [ext_resource type="Script" uid="uid://b43ae1tpwhx7w" path="res://Scenes/Dialogue/dialogue-choice.gd" id="22_433kb"]
 [ext_resource type="Script" uid="uid://blolnx482xv36" path="res://Scenes/Dialogue/dialogue-set.gd" id="23_0i5fl"]
 [ext_resource type="PackedScene" uid="uid://d40bhx5r0pvv" path="res://Scenes/Universal/roomexit.tscn" id="29_433kb"]
+
+[sub_resource type="Resource" id="Resource_prnbw"]
+script = ExtResource("19_h8ee5")
+camerazoom = 4.0
+text = "Errrr, [pause=0.3]I'm Claude! [pause=0.3] My house is like [pause=0.3] Totally locked bro [pause=0.3] its terrible bro, [pause=0.3] But at least im still locked in bro"
+metadata/_custom_type_script = "uid://mucl34xgjg7u"
 
 [sub_resource type="Resource" id="Resource_5unds"]
 script = ExtResource("19_h8ee5")
@@ -229,17 +238,41 @@ texture = ExtResource("13_oo4uc")
 position = Vector2(-2177, -190)
 texture = ExtResource("5_8wbsd")
 
+[node name="Lock" type="Sprite2D" parent="Decorations" unique_id=179649496]
+position = Vector2(-446, -133)
+texture = ExtResource("15_0i5fl")
+
 [node name="Player" parent="." unique_id=1381351967 instance=ExtResource("4_8wbsd")]
 position = Vector2(-1407, 30)
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1593860886]
 position = Vector2(-1207, -51)
 
+[node name="Claude" parent="NPCs" unique_id=1198010510 instance=ExtResource("17_5562s")]
+position = Vector2(790, -83)
+scale = Vector2(-1, 1)
+
+[node name="Dialogue Area" parent="NPCs/Claude" unique_id=1640859130 instance=ExtResource("17_vuc6o")]
+scale = Vector2(1.849675, 1.5439847)
+dialogue = Array[ExtResource("18_lld32")]([SubResource("Resource_prnbw")])
+speaker = "Claude"
+textspeed = 15.0
+textsound = ExtResource("21_orojk")
+textvolume = -20.0
+textpitchmin = 0.5
+textpitchmax = 1.0
+talk_enabled = true
+talknode = NodePath("..")
+talkanimation = &"talk"
+talkidle = &"idle"
+face_player = true
+click_activate = true
+
 [node name="PartyDino" parent="NPCs" unique_id=2135527663 instance=ExtResource("16_snyrm")]
 position = Vector2(200, 65)
 scale = Vector2(-1, 1)
 
-[node name="Dialogue Area" parent="NPCs/PartyDino" unique_id=1640859130 instance=ExtResource("17_vuc6o")]
+[node name="Dialogue Area" parent="NPCs/PartyDino" unique_id=1901069009 instance=ExtResource("17_vuc6o")]
 position = Vector2(11.000002, -7.0000005)
 scale = Vector2(2.4174461, 2.060568)
 dialogue = Array[ExtResource("18_lld32")]([SubResource("Resource_5unds")])
@@ -273,5 +306,10 @@ position = Vector2(-957.00006, 33)
 rotation = 3.1415927
 scale = Vector2(1.16, -1.44)
 target_room = "uid://rae6k0kf4tte"
+
+[node name="Eggswart" parent="Interactables" unique_id=526675002 instance=ExtResource("29_433kb")]
+position = Vector2(1552, 32)
+scale = Vector2(1.5031372, 1.2806216)
+target_room = "uid://b4vulxwt81lne"
 
 [editable path="NPCs/PartyDino"]

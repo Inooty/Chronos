@@ -8,7 +8,8 @@ var current_slot := 0         # slot being played (0 = none)
 var last_slot := 0            # most recently used save, for the Continue button
 var playtime := 0.0
 var playing := false          # false in menus, so playtime does not count there
-var has_checkpoint := false   # true once this run has a save to respawn at
+var checkpoint_scene := ""    # room of the last checkpoint touched ("" = none yet)
+var checkpoint_pos := Vector2.ZERO
 var inventory: inv = null     # the live inventory, shared by every room
 
 
@@ -30,7 +31,7 @@ func new_game(slot: int, first_scene: String) -> void:
 		return
 	current_slot = slot
 	playtime = 0.0
-	has_checkpoint = false
+	checkpoint_scene = ""
 	RoomState.rooms = {}
 	RoomState.suppress_capture = true
 	GameState.flags = {}
@@ -38,6 +39,12 @@ func new_game(slot: int, first_scene: String) -> void:
 	_refresh_grids()
 	playing = true
 	RoomManager.change_room(first_scene)
+
+
+# Dying brings the player back here. Checkpoints call this when touched, no saving needed.
+func set_checkpoint(scene_path: String, pos: Vector2) -> void:
+	checkpoint_scene = scene_path
+	checkpoint_pos = pos
 
 
 func save_game(pos: Vector2, place_name: String) -> bool:
@@ -61,7 +68,7 @@ func save_game(pos: Vector2, place_name: String) -> bool:
 	if err != OK:
 		push_error("Save failed: %s" % error_string(err))
 		return false
-	has_checkpoint = true
+	set_checkpoint(s.scene_path, pos)
 	_set_last(current_slot)
 	return true
 
@@ -74,7 +81,7 @@ func load_game(slot: int) -> bool:
 		return false
 	current_slot = slot
 	playtime = s.playtime
-	has_checkpoint = true
+	set_checkpoint(s.scene_path, s.position)
 	RoomState.rooms = s.rooms.duplicate(true)
 	RoomState.suppress_capture = true
 	GameState.flags = s.flags.duplicate(true)
@@ -94,12 +101,9 @@ func continue_last() -> bool:
 # Sends the player to their last checkpoint, keeping current progress.
 # Returns false if there is none.
 func respawn() -> bool:
-	if not has_checkpoint or RoomManager.transitioning:
+	if checkpoint_scene == "" or RoomManager.transitioning:
 		return false
-	var s := read_slot(current_slot)
-	if s == null:
-		return false
-	RoomManager.change_room(s.scene_path, &"", 0.66, s.position)
+	RoomManager.change_room(checkpoint_scene, &"", 0.66, checkpoint_pos)
 	return true
 
 
@@ -127,8 +131,6 @@ func delete_slot(slot: int) -> void:
 	if not has_save(slot):
 		return
 	DirAccess.remove_absolute(_path(slot))
-	if slot == current_slot:
-		has_checkpoint = false
 	if slot == last_slot:
 		_set_last(0)
 

@@ -26,6 +26,16 @@ func _ready() -> void:
 	_base_mask = collision_mask
 	global_position = anchor.to_global(rest_offset)
 
+# Off = hidden and out of the physics, so it can't block or touch anything
+func set_active(on: bool) -> void:
+	visible = on
+	set_deferred("process_mode", PROCESS_MODE_INHERIT if on else PROCESS_MODE_DISABLED)
+	if on:
+		velocity = Vector2.ZERO
+		global_position = anchor.to_global(rest_offset)   # it stayed behind while it was off
+		reset_physics_interpolation()
+
+
 func _physics_process(delta: float) -> void:
 	var target := anchor.to_global(rest_offset)
 	var accel := (target - global_position) * stiffness - velocity * damping

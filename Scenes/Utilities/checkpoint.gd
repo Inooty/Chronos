@@ -8,6 +8,7 @@ const CURSOR_GROUP := "Cursor"   # must match the group name exactly, capitals t
 
 var _player: Node2D = null
 var _layer: CanvasLayer = null
+var _touched := false   # already set as the respawn point during this visit
 
 
 func _ready() -> void:
@@ -15,9 +16,19 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 
 
+# Waits until the player stands on the ground, so they never respawn in mid-air
+func _physics_process(_delta: float) -> void:
+	if _player == null or _touched or _player.dead or RoomManager.transitioning:
+		return
+	if _player.is_on_floor():
+		_touched = true
+		SaveManager.set_checkpoint(get_tree().current_scene.scene_file_path, _player.global_position)
+
+
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		_player = body
+		_touched = false
 
 
 func _on_body_exited(body: Node2D) -> void:

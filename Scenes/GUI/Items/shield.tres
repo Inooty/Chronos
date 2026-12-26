@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="InvItem" format=3]
+
+[ext_resource type="Script" uid="uid://dkj7hrctwbtsu" path="res://Scenes/Universal/invitem.gd" id="1_item"]
+[ext_resource type="Texture2D" uid="uid://cky7fcqv13qj8" path="res://Assets/Equipment/shield-basic.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_item")
+name = "Shield"
+texture = ExtResource("2_tex")

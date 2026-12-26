@@ -202,7 +202,7 @@ tile_map_data = PackedByteArray("AADx/AUAAAABAAIAAADx/AQAAAABAAEAAADx/AMAAAABAAE
 [node name="RoomExit" parent="." unique_id=1304171990 instance=ExtResource("10_siwwk")]
 position = Vector2(-150, 94)
 target_room = "uid://c6wnfc1yns028"
-target_spawn = &"GodzillaRoom"
+target_spawn = &"Eggswart"
 
 [node name="Dialogue Area" parent="." unique_id=2060999200 instance=ExtResource("12_kpm0r")]
 position = Vector2(31, 204.00002)

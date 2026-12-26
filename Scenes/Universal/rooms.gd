@@ -34,15 +34,27 @@ func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn
 
 	RoomState.capture()   # remember how this room looks before it is freed
 
+	# The old room is gone one frame before the new one shows up. Without its Day node that
+	# frame would flash in the night colors, so a copy of it stays until the new room is in.
+	var old_day := get_tree().current_scene.find_child("Day", true, false) as CanvasLayer
+	var day_copy: Node = old_day.duplicate() if old_day and old_day.visible else null
+
 	var err := get_tree().change_scene_to_file(path)
 	if err != OK:
 		push_error("RoomManager: could not load '%s' (error %d)" % [path, err])
+		if day_copy:
+			day_copy.free()
 		await _fade_to(0.0, fade_time)
 		_set_players_move(true)
 		transitioning = false
 		return
 
+	if day_copy:
+		add_child(day_copy)
 	# The scene swap happens at the end of the frame, so wait for it
+	await get_tree().scene_changed
+	if day_copy:
+		day_copy.free()   # right away: two Day nodes at once would recolor the screen twice
 	await get_tree().process_frame
 	await get_tree().process_frame
 
