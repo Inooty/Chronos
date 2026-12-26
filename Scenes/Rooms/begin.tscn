@@ -104,7 +104,7 @@ tracks/6/keys = {
 
 [sub_resource type="Animation" id="Animation_nqm24"]
 resource_name = "idle"
-length = 18.7
+length = 12.766666
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -112,10 +112,10 @@ tracks/0/path = NodePath("Thunder:playing")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.56666666, 7.1666665, 13.1),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0.56666666, 7.1666665),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [true, true, true]
+"values": [true, true]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -124,7 +124,7 @@ tracks/1/path = NodePath("Riser:playing")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(13.466666),
+"times": PackedFloat32Array(7.5666666),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -160,7 +160,7 @@ tracks/4/path = NodePath("Camera2D:position")
 tracks/4/interp = 2
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.6333333, 9.433333),
+"times": PackedFloat32Array(0.6333333, 10.066667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0, 200), Vector2(0, 1)]
@@ -172,10 +172,10 @@ tracks/5/path = NodePath("Black:modulate")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0.5, 1.2666667),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.5803922)]
+"values": [Color(1, 1, 1, 0.5803922)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -184,10 +184,10 @@ tracks/6/path = NodePath("White:modulate")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0.4, 0.43333334, 6.5333333, 6.5666666, 7.5666666),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0.4, 0.43333334, 6.5333333, 6.5666666, 6.633333, 7.5666666, 7.633333, 11.433333, 12.433333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3isyr"]
