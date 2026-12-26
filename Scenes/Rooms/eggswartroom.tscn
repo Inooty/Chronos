@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b25yuwlyr58si" path="res://Scenes/Universal/identifier.gd" id="1_3g72d"]
 [ext_resource type="PackedScene" uid="uid://mi2c08we2ifq" path="res://Scenes/Sky/background.tscn" id="2_1o7es"]
+[ext_resource type="PackedScene" uid="uid://b0pmxi1wxrlsv" path="res://Scenes/Universal/music.tscn" id="2_ydtvb"]
+[ext_resource type="AudioStream" uid="uid://dt4ulcktuvix6" path="res://Assets/SFX/cave.wav" id="3_efphd"]
 [ext_resource type="PackedScene" uid="uid://credhth5j46d8" path="res://Scenes/Utilities/tiles-bg.tscn" id="3_fl7sa"]
 [ext_resource type="PackedScene" uid="uid://r8422nr2tbfg" path="res://Scenes/Hazards/spike.tscn" id="4_3g72d"]
 [ext_resource type="Texture2D" uid="uid://cc62snk8m1m5i" path="res://Assets/Misc/basicdoor.png" id="4_na7fa"]
@@ -79,6 +81,9 @@ metadata/_custom_type_script = "uid://blolnx482xv36"
 
 [node name="Template" type="Node2D" unique_id=1937627546]
 script = ExtResource("1_3g72d")
+
+[node name="Music" parent="." unique_id=514312882 instance=ExtResource("2_ydtvb")]
+song = ExtResource("3_efphd")
 
 [node name="Background2" parent="." unique_id=71566142 instance=ExtResource("2_1o7es")]
 

@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://c6wnfc1yns028"]
 
 [ext_resource type="Script" uid="uid://b25yuwlyr58si" path="res://Scenes/Universal/identifier.gd" id="1_3jq7s"]
-[ext_resource type="PackedScene" uid="uid://bmmox1x8vxh0s" path="res://Scenes/Utilities/music.tscn" id="2_8wbsd"]
+[ext_resource type="PackedScene" uid="uid://b0pmxi1wxrlsv" path="res://Scenes/Universal/music.tscn" id="2_8wbsd"]
 [ext_resource type="AudioStream" uid="uid://bsf0mrvpo1nhr" path="res://Assets/SFX/dinotown.wav" id="3_4oasr"]
 [ext_resource type="PackedScene" uid="uid://credhth5j46d8" path="res://Scenes/Utilities/tiles-bg.tscn" id="3_352g7"]
 [ext_resource type="PackedScene" uid="uid://c6wofyo2g50x8" path="res://Scenes/Player/player.tscn" id="4_8wbsd"]
@@ -28,7 +28,7 @@
 [ext_resource type="Script" uid="uid://mucl34xgjg7u" path="res://Scenes/Dialogue/dialogue-resource.gd" id="19_h8ee5"]
 [ext_resource type="AudioStream" uid="uid://coohps0xgeo53" path="res://Assets/SFX/shoot.wav" id="20_vuc6o"]
 [ext_resource type="Script" uid="uid://bj5yboncew625" path="res://Scenes/Dialogue/dialogue-function.gd" id="21_2xdbd"]
-[ext_resource type="AudioStream" uid="uid://c67biml20ynx" path="res://Assets/SFX/make.wav" id="21_orojk"]
+[ext_resource type="AudioStream" uid="uid://cou8m1i6bwbfh" path="res://Assets/SFX/point.wav" id="21_orojk"]
 [ext_resource type="Script" uid="uid://b43ae1tpwhx7w" path="res://Scenes/Dialogue/dialogue-choice.gd" id="22_433kb"]
 [ext_resource type="Script" uid="uid://blolnx482xv36" path="res://Scenes/Dialogue/dialogue-set.gd" id="23_0i5fl"]
 [ext_resource type="PackedScene" uid="uid://d40bhx5r0pvv" path="res://Scenes/Universal/roomexit.tscn" id="29_433kb"]
@@ -259,8 +259,8 @@ speaker = "Claude"
 textspeed = 15.0
 textsound = ExtResource("21_orojk")
 textvolume = -20.0
-textpitchmin = 0.5
-textpitchmax = 1.0
+textpitchmin = 2.0
+textpitchmax = 4.0
 talk_enabled = true
 talknode = NodePath("..")
 talkanimation = &"talk"

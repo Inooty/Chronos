@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://ca0ea3f2epn8f"]
+
+[ext_resource type="PackedScene" uid="uid://mi2c08we2ifq" path="res://Scenes/Sky/background.tscn" id="1_3ftn0"]
+[ext_resource type="AudioStream" uid="uid://cxbv771aoojmc" path="res://Assets/SFX/thunder-close.wav" id="2_q01cw"]
+[ext_resource type="AudioStream" uid="uid://b07nc6k8fx4ob" path="res://Assets/SFX/thunder-short.wav" id="3_j0obh"]
+[ext_resource type="AudioStream" uid="uid://dlg7y3pwq2lfs" path="res://Assets/SFX/thunder-big.wav" id="4_ury2h"]
+[ext_resource type="AudioStream" uid="uid://dds0kragybmmo" path="res://Assets/SFX/riser.wav" id="5_61owh"]
+
+[sub_resource type="Animation" id="Animation_8t1aq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Thunder:playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Riser:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Thunder2:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Thunder3:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_nqm24"]
+resource_name = "idle"
+length = 18.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Thunder:playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.2666667, 7.1666665, 13.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Riser:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(13.466666),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Thunder2:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.7, 6.4, 9.333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Thunder3:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(4.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3isyr"]
+_data = {
+&"RESET": SubResource("Animation_8t1aq"),
+&"idle": SubResource("Animation_nqm24")
+}
+
+[node name="Begin" type="Node2D" unique_id=2060044175]
+
+[node name="Background" parent="." unique_id=71566142 instance=ExtResource("1_3ftn0")]
+
+[node name="Stars" parent="Background" index="1" unique_id=2042737216]
+visible = false
+
+[node name="Tower" parent="Background" index="3" unique_id=797867081]
+visible = false
+
+[node name="Mid" parent="Background" index="4" unique_id=2072767027]
+visible = false
+
+[node name="Sprite2D" parent="Background/Mid" index="0" unique_id=1743617048]
+visible = false
+
+[node name="Sprite2D" parent="Background/front" parent_id_path=PackedInt32Array(71566142, 1635485244) index="0" unique_id=1347210034]
+visible = false
+
+[node name="Thunder" type="AudioStreamPlayer2D" parent="." unique_id=952793400]
+stream = ExtResource("2_q01cw")
+
+[node name="Thunder2" type="AudioStreamPlayer2D" parent="." unique_id=363719538]
+stream = ExtResource("3_j0obh")
+
+[node name="Thunder3" type="AudioStreamPlayer2D" parent="." unique_id=502464054]
+stream = ExtResource("4_ury2h")
+
+[node name="Riser" type="AudioStreamPlayer2D" parent="." unique_id=711146838]
+stream = ExtResource("5_61owh")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=874230433]
+libraries/ = SubResource("AnimationLibrary_3isyr")
+autoplay = &"idle"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=898857291]
+position = Vector2(0, -197)
+emission_shape = 3
+emission_rect_extents = Vector2(100, 1)
+
+[editable path="Background"]

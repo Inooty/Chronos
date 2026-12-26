@@ -38,7 +38,7 @@ colors = PackedColorArray(1, 1, 0.8862745, 0, 1, 1, 0.8862745, 1, 1, 1, 1, 0)
 sprite_frames = SubResource("SpriteFrames_toiwu")
 animation = &"talk"
 autoplay = "idle"
-frame_progress = 0.5307632
+frame_progress = 0.93599206
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1467988725]
 texture = ExtResource("4_4f6i3")

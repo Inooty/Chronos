@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bu1b4ptwjxpib"]
 
-[ext_resource type="PackedScene" uid="uid://bmmox1x8vxh0s" path="res://Scenes/Utilities/music.tscn" id="1_a3slh"]
+[ext_resource type="PackedScene" uid="uid://b0pmxi1wxrlsv" path="res://Scenes/Universal/music.tscn" id="1_a3slh"]
 [ext_resource type="AudioStream" uid="uid://chgi1q8h8h8ye" path="res://Assets/SFX/chronos.wav" id="2_dwtjh"]
 [ext_resource type="PackedScene" uid="uid://bf2avyiw8xj7n" path="res://Scenes/Sky/sky.tscn" id="3_pam6p"]
 [ext_resource type="PackedScene" uid="uid://dcrbaj1abwak7" path="res://Scenes/Utilities/void_leakbg.tscn" id="4_t22aq"]

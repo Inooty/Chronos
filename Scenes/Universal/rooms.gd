@@ -63,8 +63,7 @@ func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn
 	RoomState.restore()   # put the new room back the way it was left
 	_set_players_move(false)   # the new player starts frozen too
 	_place_player(spawn, spawn_pos)
-	await get_tree().process_frame
-	_snap_camera()
+	await _snap_camera()
 	if spawn_pos is Vector2:
 		await get_tree().process_frame
 		Input.warp_mouse(get_viewport().get_canvas_transform() * spawn_pos)
@@ -113,10 +112,19 @@ func _place_player(spawn: StringName, spawn_pos = null) -> void:
 		p.global_position = marker.global_position
 
 
+# Puts the camera straight on the player, so it doesn't slide over from their old spot
 func _snap_camera() -> void:
+	for p in get_tree().get_nodes_in_group("player"):
+		p.reset_physics_interpolation()
+	# The camera only follows during physics frames. Before the next one it still aims at the old spot.
+	await get_tree().physics_frame
+	await get_tree().physics_frame
 	var cam := get_viewport().get_camera_2d()
 	if cam:
+		cam.align()
 		cam.reset_smoothing()
+		cam.reset_physics_interpolation()
+	await get_tree().process_frame
 
 
 func _set_players_move(value: bool) -> void:
