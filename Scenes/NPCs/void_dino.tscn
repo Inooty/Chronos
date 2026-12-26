@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bjqetvqidxou4"]
+
+[ext_resource type="Script" uid="uid://btndnuc1fmo58" path="res://Scenes/Utilities/void.gd" id="1_ypp55"]
+[ext_resource type="Texture2D" uid="uid://cs7h5sh8ark8n" path="res://Assets/Misc/void-dinotest.png" id="2_up7hx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uhmkt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_up7hx")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="VoidDino" type="Node2D" unique_id=1064548605]
+script = ExtResource("1_ypp55")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=142304672]
+sprite_frames = SubResource("SpriteFrames_uhmkt")
