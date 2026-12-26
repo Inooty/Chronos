@@ -269,7 +269,7 @@ tile_map_data = PackedByteArray("AAD5/wIAAQAFAAAAAAD4/wIAAQAKAAAAAAD3/wIAAQABAAA
 [node name="Interactables" type="Node2D" parent="." unique_id=1807504342]
 
 [node name="RoomExit" parent="Interactables" unique_id=1304171990 instance=ExtResource("29_433kb")]
-position = Vector2(-956, 32)
+position = Vector2(-957, 33)
 rotation = 3.1415927
 scale = Vector2(1, -1)
 target_room = "uid://d2fp7ewasptek"
