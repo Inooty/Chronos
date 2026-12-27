@@ -34,7 +34,11 @@ const RECOIL_TIME := 0.12
 @onready var jumpsfx: AudioStreamPlayer2D = $JumpSFX
 @onready var hit: AudioStreamPlayer2D = $Hit
 
-var health := MAX_HEALTH
+# Lives in SaveManager, because every room has its own player and a new one would start full
+var health: float:
+	get: return SaveManager.health
+	set(value): SaveManager.health = value
+
 var is_crouching := false
 var is_swinging := false
 var dead := false
@@ -61,6 +65,8 @@ var invincible: bool:
 
 
 func _ready() -> void:
+	if health <= 0.0:   # new game, or back from dying
+		health = MAX_HEALTH
 	_set_crouch_hitboxes()
 	slash_area.hit_landed.connect(_on_slash_hit)
 	down_slash.hide()

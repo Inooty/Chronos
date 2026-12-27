@@ -7,6 +7,7 @@ const DITHER_SCENE := preload("res://Scenes/Utilities/dither.tscn")
 
 var transitioning := false
 var _dither: AnimatedSprite2D
+var _cover: ColorRect   # the plain color shown while a room change is on hold
 
 
 func _ready() -> void:
@@ -20,8 +21,18 @@ func _ready() -> void:
 	add_child(_dither)
 	_dither.stop()
 
+	_cover = ColorRect.new()
+	_cover.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cover.hide()
+	add_child(_cover)
 
-func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn_pos = null) -> void:
+
+# With a hold_time the old room fades straight into hold_color over that many seconds, with the
+# sound off, in place of the usual dithered fade. #ebece0 is what the Day node turns the dark
+# color into, so with that color there is no jump when a room with a Day node shows up.
+func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn_pos = null, hold_time := 0.0,
+		hold_color := Color("2b283b")) -> void:
 	if transitioning:
 		return
 	if not ResourceLoader.exists(path):
@@ -30,7 +41,14 @@ func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn
 
 	transitioning = true
 	_set_players_move(false)
-	await _fade_to(1.0, fade_time)
+	var volume := AudioServer.get_bus_volume_linear(0)   # bus 0 is Master, everything plays through it
+	if hold_time > 0.0:
+		# Turn the sound down quickly first. A sudden mute can click.
+		create_tween().tween_method(func(v: float): AudioServer.set_bus_volume_linear(0, v), volume, 0.0, minf(fade_time, hold_time))
+		await _hold(hold_time, hold_color)
+		await _fade_to(1.0, 0.0)   # hidden behind the color, ready to reveal the new room
+	else:
+		await _fade_to(1.0, fade_time)
 
 	RoomState.capture()   # remember how this room looks before it is freed
 
@@ -44,6 +62,8 @@ func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn
 		push_error("RoomManager: could not load '%s' (error %d)" % [path, err])
 		if day_copy:
 			day_copy.free()
+		if hold_time > 0.0:
+			_end_hold(volume)
 		await _fade_to(0.0, fade_time)
 		_set_players_move(true)
 		transitioning = false
@@ -53,6 +73,8 @@ func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn
 		add_child(day_copy)
 	# The scene swap happens at the end of the frame, so wait for it
 	await get_tree().scene_changed
+	if hold_time > 0.0:
+		_end_hold(volume)
 	if day_copy:
 		day_copy.free()   # right away: two Day nodes at once would recolor the screen twice
 	await get_tree().process_frame
@@ -72,6 +94,19 @@ func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn
 	_set_players_move(true)
 	transitioning = false
 	room_changed.emit(path)
+
+
+func _hold(time: float, color: Color) -> void:
+	_cover.color = Color(color, 0.0)
+	_cover.show()
+	var t := create_tween()
+	t.tween_property(_cover, "color", color, time)
+	await t.finished
+
+
+func _end_hold(volume: float) -> void:
+	_cover.hide()
+	AudioServer.set_bus_volume_linear(0, volume)
 
 
 # alpha 1.0 covers the screen, alpha 0.0 reveals it

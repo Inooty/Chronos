@@ -204,7 +204,7 @@ text = "Slot 1 -"
 alignment = 0
 vertical_icon_alignment = 0
 script = ExtResource("11_pam6p")
-first_scene = "uid://cma57hj2slrai"
+first_scene = "uid://ca0ea3f2epn8f"
 
 [node name="Slot2" type="Button" parent="Options/VBoxContainer" unique_id=1773954594]
 layout_mode = 2
@@ -214,7 +214,7 @@ alignment = 0
 vertical_icon_alignment = 0
 script = ExtResource("11_pam6p")
 slot = 2
-first_scene = "uid://cma57hj2slrai"
+first_scene = "uid://ca0ea3f2epn8f"
 
 [node name="Slot3" type="Button" parent="Options/VBoxContainer" unique_id=687968210]
 layout_mode = 2
@@ -224,7 +224,7 @@ alignment = 0
 vertical_icon_alignment = 0
 script = ExtResource("11_pam6p")
 slot = 3
-first_scene = "uid://cma57hj2slrai"
+first_scene = "uid://ca0ea3f2epn8f"
 
 [node name="Quit" type="Button" parent="Options" unique_id=1411820300]
 layout_mode = 0

@@ -1,11 +1,13 @@
 [gd_scene format=4 uid="uid://ca0ea3f2epn8f"]
 
 [ext_resource type="PackedScene" uid="uid://mi2c08we2ifq" path="res://Scenes/Sky/background.tscn" id="1_3ftn0"]
+[ext_resource type="PackedScene" uid="uid://b0pmxi1wxrlsv" path="res://Scenes/Universal/music.tscn" id="1_xu3se"]
 [ext_resource type="AudioStream" uid="uid://cxbv771aoojmc" path="res://Assets/SFX/thunder-close.wav" id="2_q01cw"]
 [ext_resource type="AudioStream" uid="uid://b07nc6k8fx4ob" path="res://Assets/SFX/thunder-short.wav" id="3_j0obh"]
 [ext_resource type="AudioStream" uid="uid://dlg7y3pwq2lfs" path="res://Assets/SFX/thunder-big.wav" id="4_ury2h"]
 [ext_resource type="AudioStream" uid="uid://dds0kragybmmo" path="res://Assets/SFX/riser.wav" id="5_61owh"]
 [ext_resource type="Texture2D" uid="uid://bt4ar3c7wvacx" path="res://Assets/Particles/rain.png" id="6_q01cw"]
+[ext_resource type="Texture2D" uid="uid://cj4uc0amtgnub" path="res://Assets/GUI/Logo/logoinv.png" id="6_vs5ow"]
 [ext_resource type="PackedScene" uid="uid://ekaliwbkkgs7" path="res://Scenes/Utilities/voidleak.tscn" id="7_3isyr"]
 [ext_resource type="PackedScene" uid="uid://credhth5j46d8" path="res://Scenes/Utilities/tiles-bg.tscn" id="7_61owh"]
 [ext_resource type="PackedScene" uid="uid://d3gif2hinlmj2" path="res://Scenes/Utilities/floor.tscn" id="7_j0obh"]
@@ -14,6 +16,8 @@
 [ext_resource type="Texture2D" uid="uid://cpsl44vvlrart" path="res://Assets/Misc/moonshiredoor.png" id="8_nqm24"]
 [ext_resource type="Texture2D" uid="uid://digw2rh7iv0ht" path="res://Assets/Misc/whitescreen.png" id="13_gjxll"]
 [ext_resource type="Texture2D" uid="uid://gqcvbuiyu5nx" path="res://Assets/Misc/returnoftheblackscreen.png" id="14_vs5ow"]
+[ext_resource type="Script" path="res://Scenes/Utilities/timed_exit.gd" id="15_timed"]
+[ext_resource type="Script" path="res://Scenes/Rooms/begin.gd" id="16_begin"]
 
 [sub_resource type="Animation" id="Animation_8t1aq"]
 length = 20.0
@@ -101,10 +105,22 @@ tracks/6/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Logoinv:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_nqm24"]
 resource_name = "idle"
-length = 12.766666
+length = 13.033334
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -124,7 +140,7 @@ tracks/1/path = NodePath("Riser:playing")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(7.5666666),
+"times": PackedFloat32Array(7.766667),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -172,10 +188,10 @@ tracks/5/path = NodePath("Black:modulate")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.33333334, 1.6333333),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0.5803922)]
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.44313726)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -184,10 +200,22 @@ tracks/6/path = NodePath("White:modulate")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0.4, 0.43333334, 6.5333333, 6.5666666, 6.633333, 7.5666666, 7.633333, 11.433333, 12.433333),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0.4, 0.43333334, 6.5333333, 6.5666666, 6.633333, 7.5666666, 7.633333, 9.500001, 9.533334, 11.166667, 12.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Logoinv:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 6.6, 6.9666667, 12.566667, 13),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3isyr"]
@@ -199,7 +227,7 @@ _data = {
 [sub_resource type="SpriteFrames" id="SpriteFrames_3isyr"]
 animations = [{
 "frames": [{
-"duration": 30.0,
+"duration": 22.0,
 "texture": ExtResource("8_nqm24")
 }, {
 "duration": 1.0,
@@ -211,6 +239,11 @@ animations = [{
 }]
 
 [node name="Begin" type="Node2D" unique_id=2060044175]
+script = ExtResource("16_begin")
+
+[node name="Music" parent="." unique_id=514312882 instance=ExtResource("1_xu3se")]
+song = ExtResource("3_j0obh")
+volume_db = -40.0
 
 [node name="Background" parent="." unique_id=71566142 instance=ExtResource("1_3ftn0")]
 position = Vector2(0, 0)
@@ -284,5 +317,18 @@ texture = ExtResource("14_vs5ow")
 [node name="White" type="Sprite2D" parent="." unique_id=1946422860]
 modulate = Color(1, 1, 1, 0)
 texture = ExtResource("13_gjxll")
+
+[node name="Logoinv" type="Sprite2D" parent="." unique_id=1939538459]
+position = Vector2(0, -28)
+texture = ExtResource("6_vs5ow")
+
+[node name="TimedExit" type="Timer" parent="." unique_id=1290447163]
+wait_time = 13.5
+one_shot = true
+autostart = true
+script = ExtResource("15_timed")
+target_room = "uid://bf2m3jqqcg4be"
+hold_time = 3.0
+hold_color = Color(0.92156863, 0.9254902, 0.8784314, 1)
 
 [editable path="Background"]

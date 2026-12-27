@@ -10,6 +10,7 @@ var playtime := 0.0
 var playing := false          # false in menus, so playtime does not count there
 var checkpoint_scene := ""    # room of the last checkpoint touched ("" = none yet)
 var checkpoint_pos := Vector2.ZERO
+var health := 0.0             # the player's health in every room (0 = the next player starts full)
 var inventory: inv = null     # the live inventory, shared by every room
 
 
@@ -35,6 +36,7 @@ func new_game(slot: int, first_scene: String) -> void:
 	RoomState.rooms = {}
 	RoomState.suppress_capture = true
 	GameState.flags = {}
+	health = 0.0
 	inventory = null   # the grid fills this with the starting items
 	_refresh_grids()
 	playing = true
@@ -59,6 +61,7 @@ func save_game(pos: Vector2, place_name: String) -> bool:
 	s.scene_path = get_tree().current_scene.scene_file_path
 	s.position = pos
 	s.playtime = playtime
+	s.health = health
 	s.checkpoint_name = place_name
 	s.rooms = RoomState.rooms.duplicate(true)
 	s.flags = GameState.flags.duplicate(true)
@@ -81,6 +84,7 @@ func load_game(slot: int) -> bool:
 		return false
 	current_slot = slot
 	playtime = s.playtime
+	health = s.health
 	set_checkpoint(s.scene_path, s.position)
 	RoomState.rooms = s.rooms.duplicate(true)
 	RoomState.suppress_capture = true
