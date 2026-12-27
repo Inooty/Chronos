@@ -348,11 +348,15 @@ fade_time = 2.0
 [node name="VoidLeak" parent="." unique_id=1676884193 instance=ExtResource("2_iuek3")]
 position = Vector2(169, 356)
 
-[node name="Logo" type="Sprite2D" parent="." unique_id=906348150]
-position = Vector2(-115, -168)
+[node name="Background" parent="." unique_id=71566142 instance=ExtResource("3_iuek3")]
+scale = Vector2(1.5, 1.5)
+
+[node name="Logo" type="Sprite2D" parent="Background" unique_id=906348150]
+position = Vector2(-76.66667, -84)
+scale = Vector2(0.6666667, 0.6666667)
 texture = ExtResource("2_lbtfk")
 
-[node name="Options" type="NinePatchRect" parent="Logo" unique_id=837378557]
+[node name="Options" type="NinePatchRect" parent="Background/Logo" unique_id=837378557]
 offset_left = -42.0
 offset_top = 18.0
 offset_right = 43.0
@@ -365,7 +369,7 @@ patch_margin_top = 16
 patch_margin_right = 16
 patch_margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Logo/Options" unique_id=115833662]
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/Logo/Options" unique_id=115833662]
 layout_mode = 0
 offset_left = 5.0
 offset_top = 6.0
@@ -373,7 +377,7 @@ offset_right = 81.0
 offset_bottom = 86.0
 theme_override_constants/separation = 4
 
-[node name="Play" type="Button" parent="Logo/Options/VBoxContainer" unique_id=1679105284]
+[node name="Play" type="Button" parent="Background/Logo/Options/VBoxContainer" unique_id=1679105284]
 layout_mode = 2
 theme = SubResource("Theme_2n8gc")
 text = "Play"
@@ -381,21 +385,18 @@ vertical_icon_alignment = 0
 script = ExtResource("10_kq3ut")
 target_scene = "uid://bu1b4ptwjxpib"
 
-[node name="Options" type="Button" parent="Logo/Options/VBoxContainer" unique_id=1773954594]
+[node name="Options" type="Button" parent="Background/Logo/Options/VBoxContainer" unique_id=1773954594]
 layout_mode = 2
 theme = SubResource("Theme_2n8gc")
 text = "Options"
 vertical_icon_alignment = 0
 
-[node name="Quiit" type="Button" parent="Logo/Options/VBoxContainer" unique_id=687968210]
+[node name="Quiit" type="Button" parent="Background/Logo/Options/VBoxContainer" unique_id=687968210]
 layout_mode = 2
 theme = SubResource("Theme_2n8gc")
 text = "Quit"
 vertical_icon_alignment = 0
 script = ExtResource("10_7njfl")
-
-[node name="Background" parent="." unique_id=71566142 instance=ExtResource("3_iuek3")]
-scale = Vector2(1.5, 1.5)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2062392671]
 position = Vector2(0, -71)
