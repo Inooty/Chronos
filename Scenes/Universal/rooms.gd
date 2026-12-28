@@ -48,6 +48,10 @@ func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn
 		# Turn the sound down quickly first. A sudden mute can click.
 		create_tween().tween_method(func(v: float): AudioServer.set_bus_volume_linear(0, v), volume, 0.0, minf(fade_time, hold_time))
 		await _hold(hold_time, hold_color)
+		# The music player outlives the room, so without this the old song is heard for a moment
+		# when the sound comes back on. The new room's Music node starts its own song.
+		for m in get_tree().get_nodes_in_group("music"):
+			m.stop()
 		await _fade_to(1.0, 0.0)   # hidden behind the color, ready to reveal the new room
 	else:
 		await _fade_to(1.0, fade_time)

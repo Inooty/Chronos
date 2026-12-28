@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://jkm3avtlg4xt" path="res://Assets/Misc/beer1.png" id="7_yatvj"]
 [ext_resource type="PackedScene" uid="uid://ddww8b62oabkl" path="res://Scenes/Utilities/tiles.tscn" id="8_fu2rv"]
 [ext_resource type="PackedScene" uid="uid://coscb3587fmbs" path="res://Scenes/GUI/cursor.tscn" id="9_d08mc"]
+[ext_resource type="Texture2D" uid="uid://d4cispijnw3f0" path="res://Assets/Misc/moss.png" id="10_efphd"]
 [ext_resource type="PackedScene" uid="uid://d40bhx5r0pvv" path="res://Scenes/Universal/roomexit.tscn" id="10_siwwk"]
 [ext_resource type="PackedScene" uid="uid://nyrv141ekj27" path="res://Scenes/Dialogue/dialogue_area.tscn" id="12_kpm0r"]
 [ext_resource type="Script" uid="uid://c4ea0oqakiyw1" path="res://Scenes/Dialogue/dialogue-export-resource.gd" id="13_ydtvb"]
@@ -26,9 +27,13 @@
 [ext_resource type="Script" uid="uid://blolnx482xv36" path="res://Scenes/Dialogue/dialogue-set.gd" id="16_gymlv"]
 [ext_resource type="PackedScene" uid="uid://6pk0fk3164ie" path="res://Scenes/Utilities/day.tscn" id="17_e31r8"]
 [ext_resource type="Texture2D" uid="uid://dur1shiluf3fi" path="res://Assets/Misc/corkboard.png" id="18_fl7sa"]
-[ext_resource type="AudioStream" uid="uid://nlvburb3mp53" path="res://Assets/SFX/health.wav" id="24_fu2rv"]
+[ext_resource type="AudioStream" uid="uid://coohps0xgeo53" path="res://Assets/SFX/shoot.wav" id="25_ydtvb"]
 [ext_resource type="Script" uid="uid://bj5yboncew625" path="res://Scenes/Dialogue/dialogue-function.gd" id="26_yatvj"]
 [ext_resource type="Script" uid="uid://b43ae1tpwhx7w" path="res://Scenes/Dialogue/dialogue-choice.gd" id="27_kpm0r"]
+
+[sub_resource type="Gradient" id="Gradient_ydtvb"]
+offsets = PackedFloat32Array(0, 0.12219451, 0.7281796, 0.9925187)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="Resource" id="Resource_fl7sa"]
 script = ExtResource("14_efphd")
@@ -38,6 +43,11 @@ textsound = ExtResource("15_maqqq")
 textvolume = -25.0
 textpitchmin = 0.3
 textpitchmax = 0.5
+metadata/_custom_type_script = "uid://mucl34xgjg7u"
+
+[sub_resource type="Resource" id="Resource_ydtvb"]
+script = ExtResource("14_efphd")
+text = "Mmm... Moss"
 metadata/_custom_type_script = "uid://mucl34xgjg7u"
 
 [sub_resource type="Resource" id="Resource_kpm0r"]
@@ -59,24 +69,24 @@ metadata/_custom_type_script = "uid://mucl34xgjg7u"
 
 [sub_resource type="Resource" id="Resource_fu2rv"]
 script = ExtResource("14_efphd")
-text = "[wave amp=15 freq=5]Ugh![pause=0.2] It was PERFECT,[pause=0.2]  PERFECT I TELL YA [pause=0.3]SCALLYWAG! [pause=0.4] YOU'LL SEE,[pause=0.2]  WHEN I  FINALLY CRACK OUT OF THIS SHELL,[pause=0.2]  YOULL FINALLY BELIEVE ME GRANDMA! [pause=0.7] Wait[pause=0.2.[pause=0.2]. you're not my grandma[pause=0.2] .[pause=0.2] .[pause=0.2] ."
+text = "[wave amp=15 freq=5]Ugh![pause=0.2] MY THEORY[pause=0.3] It was PERFECT,[pause=0.2]  PERFECT I TELL YA![pause=0.5] YOU'LL SEE,[pause=0.2]  WHEN I  FINALLY CRACK OUT OF THIS SHELL,[pause=0.2][speed=1.2] MY GRANDMA WILL FINALLY BELIEVE ME!"
 metadata/_custom_type_script = "uid://mucl34xgjg7u"
 
 [sub_resource type="Resource" id="Resource_maqqq"]
 script = ExtResource("14_efphd")
-text = "Errrmmm, I would never drink! Ever, Yew Haw!"
+text = "Errrmmm, [pause=0.2]I would never drink! [pause=0.4]Ever[pause=0.2], Yew Haw!"
 metadata/_custom_type_script = "uid://mucl34xgjg7u"
 
-[sub_resource type="Resource" id="Resource_ydtvb"]
+[sub_resource type="Resource" id="Resource_gymlv"]
 script = ExtResource("27_kpm0r")
 choicetext = Array[String](["Are you drunk?", "Nothing"])
 choiceresponse = Array[ExtResource("14_efphd")]([SubResource("Resource_maqqq")])
-text = "WHAT DO YOU WANT!"
+text = "WHAT[pause=0.2] DO[pause=0.2] YOU[pause=0.2] WANT!"
 metadata/_custom_type_script = "uid://b43ae1tpwhx7w"
 
 [sub_resource type="Resource" id="Resource_efphd"]
 script = ExtResource("16_gymlv")
-lines = Array[ExtResource("13_ydtvb")]([SubResource("Resource_ydtvb")])
+lines = Array[ExtResource("13_ydtvb")]([SubResource("Resource_gymlv")])
 metadata/_custom_type_script = "uid://blolnx482xv36"
 
 [node name="Template" type="Node2D" unique_id=1937627546]
@@ -137,6 +147,35 @@ texture = ExtResource("6_siwwk")
 position = Vector2(35, -21)
 texture = ExtResource("5_d08mc")
 
+[node name="Beer8" type="Sprite2D" parent="Beer3/Beer2" unique_id=1373251925]
+position = Vector2(-113, -200)
+texture = ExtResource("7_yatvj")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Beer3/Beer2/Beer8" unique_id=1555656804]
+position = Vector2(191, 12)
+amount = 16
+lifetime = 3.1599999999999997
+emission_shape = 3
+emission_rect_extents = Vector2(187.845, 1)
+gravity = Vector2(0, 150)
+color_ramp = SubResource("Gradient_ydtvb")
+
+[node name="Moss" type="Sprite2D" parent="Beer3/Beer2/Beer8" unique_id=1152618087]
+position = Vector2(247, 97)
+texture = ExtResource("10_efphd")
+
+[node name="Beer9" type="Sprite2D" parent="Beer3/Beer2" unique_id=398564035]
+position = Vector2(102, -71.5)
+texture = ExtResource("6_siwwk")
+
+[node name="Beer10" type="Sprite2D" parent="Beer3/Beer2" unique_id=741995794]
+position = Vector2(106, -72.5)
+texture = ExtResource("5_d08mc")
+
+[node name="Beer7" type="Sprite2D" parent="Beer3/Beer2" unique_id=638247400]
+position = Vector2(111, -73)
+texture = ExtResource("5_d08mc")
+
 [node name="StepStool" type="Sprite2D" parent="." unique_id=833408780]
 position = Vector2(-38, 229)
 texture = ExtResource("5_61amr")
@@ -159,6 +198,15 @@ position = Vector2(-72, 102)
 
 [node name="Spike3" parent="." unique_id=445454922 instance=ExtResource("4_3g72d")]
 position = Vector2(-57, 102)
+
+[node name="Spike13" parent="." unique_id=521666849 instance=ExtResource("4_3g72d")]
+position = Vector2(-4, 158)
+
+[node name="Spike14" parent="." unique_id=1677022652 instance=ExtResource("4_3g72d")]
+position = Vector2(11, 158)
+
+[node name="Spike15" parent="." unique_id=2135030949 instance=ExtResource("4_3g72d")]
+position = Vector2(26, 158)
 
 [node name="Spike4" parent="." unique_id=889915519 instance=ExtResource("4_3g72d")]
 position = Vector2(11, 94)
@@ -215,7 +263,17 @@ scale = Vector2(2.8563538, 1.4980099)
 dialogue = Array[ExtResource("13_ydtvb")]([SubResource("Resource_fl7sa")])
 click_activate = true
 
-[node name="Dialogue Area2" parent="." unique_id=1640859130 instance=ExtResource("12_kpm0r")]
+[node name="Dialogue Area5" parent="." unique_id=1640859130 instance=ExtResource("12_kpm0r")]
+position = Vector2(80, 124.99999)
+scale = Vector2(0.7413107, 0.3879799)
+dialogue = Array[ExtResource("13_ydtvb")]([SubResource("Resource_ydtvb")])
+textspeed = 15.0
+textsound = ExtResource("15_maqqq")
+textpitchmin = 0.3
+textpitchmax = -0.5
+click_activate = true
+
+[node name="Dialogue Area2" parent="." unique_id=530879890 instance=ExtResource("12_kpm0r")]
 position = Vector2(-20, 222)
 scale = Vector2(0.72000015, 1)
 dialogue = Array[ExtResource("13_ydtvb")]([SubResource("Resource_kpm0r")])
@@ -242,7 +300,7 @@ scale = Vector2(1.4697715, 2.8420727)
 dialogue = Array[ExtResource("13_ydtvb")]([SubResource("Resource_d08mc"), SubResource("Resource_fu2rv")])
 speaker = "Eggswart"
 textspeed = 15.0
-textsound = ExtResource("24_fu2rv")
+textsound = ExtResource("25_ydtvb")
 textpitchmin = 2.0
 textpitchmax = 20.0
 talk_enabled = true
