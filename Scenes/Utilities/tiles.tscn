@@ -745,6 +745,7 @@ texture_region_size = Vector2i(8, 8)
 1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, 0, 4, 0, 4, 4, -4, 4)
 2:0/0 = 0
 2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, 0, 4, 0, 4, 4, -4, 4)
+0:1/0 = 0
 1:1/0 = 0
 2:1/0 = 0
 
