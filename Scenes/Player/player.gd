@@ -43,6 +43,18 @@ var is_crouching := false
 var is_swinging := false
 var dead := false
 
+# Keyed by the "awake" animation in dinoroom.tscn
+var asleep := false:
+	set(value):
+		if asleep == value:
+			return
+		asleep = value
+		# The shield follows the mouse in its own script, so it has to be stopped separately
+		$ShieldPivot.set_deferred("process_mode", PROCESS_MODE_DISABLED if asleep else PROCESS_MODE_INHERIT)
+		if not asleep:
+			velocity = Vector2.ZERO
+			apply_floor_snap()   # on the floor right away, so waking up doesn't count as a landing
+
 var stun_timer := 0.0
 var invuln_timer := 0.0
 var recoil_timer := 0.0
@@ -84,6 +96,10 @@ func _on_flag_changed(id: StringName) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# No input, gravity or sprite changes, so the room's animation is in full control
+	if asleep:
+		return
+
 	var was_on_floor := is_on_floor()
 
 	_update_timers(delta)
@@ -270,7 +286,7 @@ func _update_animation(direction: float) -> void:
 
 
 func take_damage(amount: float = 1.0, hitter_velocity: Vector2 = Vector2.ZERO, source_position: Vector2 = Vector2.INF) -> void:
-	if invincible or dead:
+	if invincible or dead or asleep:
 		return
 
 	health -= amount

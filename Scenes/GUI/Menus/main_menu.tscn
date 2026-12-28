@@ -341,7 +341,7 @@ animations = [{
 
 [node name="Music" parent="." unique_id=647061394 instance=ExtResource("1_2dmus")]
 song = ExtResource("2_d07nk")
-fade_time = 2.0
+fade_time = 0.0
 
 [node name="Sky" parent="." unique_id=1401471684 instance=ExtResource("1_l4tpy")]
 

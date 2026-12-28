@@ -11,7 +11,267 @@
 [ext_resource type="PackedScene" uid="uid://ddww8b62oabkl" path="res://Scenes/Utilities/tiles.tscn" id="8_7el1y"]
 [ext_resource type="PackedScene" uid="uid://coscb3587fmbs" path="res://Scenes/GUI/cursor.tscn" id="9_p1vmf"]
 [ext_resource type="PackedScene" uid="uid://d40bhx5r0pvv" path="res://Scenes/Universal/roomexit.tscn" id="10_7aya4"]
+[ext_resource type="AudioStream" uid="uid://coohps0xgeo53" path="res://Assets/SFX/shoot.wav" id="13_lk0gk"]
+[ext_resource type="AudioStream" uid="uid://cxvn3bdb2uc60" path="res://Assets/SFX/snore.ogg" id="14_pq6kl"]
+[ext_resource type="Texture2D" uid="uid://bq71fs2iteofn" path="res://Assets/Particles/sleep.png" id="14_yt1ng"]
 [ext_resource type="PackedScene" uid="uid://6pk0fk3164ie" path="res://Scenes/Utilities/day.tscn" id="17_2ypxj"]
+
+[sub_resource type="Animation" id="Animation_4xkd7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player/Player:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"sleep"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(15, 93)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Player:motion_mode")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Player:up_direction:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Player:up_direction:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Player:asleep")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("AudioStreamPlayer2D2:playing")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("AudioStreamPlayer2D3:playing")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("CPUParticles2D:emitting")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_lk0gk"]
+resource_name = "awake"
+length = 9.966666
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player/Player:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6.4333334, 7.366667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"sleep", &"sleep", &"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player:position")
+tracks/1/interp = 5
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.2, 0.3, 0.43333334, 0.53333336, 0.59999996, 0.6666667, 0.73333335, 0.8, 0.8666667, 0.93333334, 1, 1.0666666, 1.2, 1.3, 1.3666666, 1.4333333, 1.5, 1.5666666, 1.6333332, 1.7666667, 1.9, 2, 2.1, 2.2333336, 2.5, 2.5666666, 2.6333332, 2.6999998, 2.7666664, 2.833333, 2.9, 2.9666667, 3.0333333, 3.3333333, 3.3999999, 3.4666667, 3.5333333, 3.6, 3.6666667, 3.7333333, 3.8, 3.8666666, 3.9999998, 4.266667, 4.366667, 4.4666667, 4.5666666, 4.7000003, 4.8, 4.866667, 4.9333334, 5, 5.0666666, 5.133333, 5.2000003, 5.266667, 5.3333335, 5.4666667, 5.5, 5.5666666, 5.6, 5.6666665, 5.7000003, 5.733333, 5.7999997, 5.9333334, 5.9666667, 6.0333333, 6.0666666, 6.133333, 6.166667, 6.2, 6.2666664, 6.3, 6.3333335, 6.4, 6.4333334, 6.5, 6.533334, 6.5666666, 6.633333, 6.666667, 6.7, 6.7666664, 6.8, 6.8333335, 6.9, 6.9333334, 7, 7.033334, 7.0666666, 7.133333, 7.2, 7.266667, 7.3333335, 7.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(15, 99.945), Vector2(13.365, 99.945), Vector2(18.375, 99.945), Vector2(13.365, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(13.365, 99.945), Vector2(18.375, 99.945), Vector2(13.365, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(13.365, 99.945), Vector2(18.375, 99.945), Vector2(13.365, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(13.365, 99.945), Vector2(15, 99.945), Vector2(18.375, 99.945), Vector2(15, 99.945), Vector2(13.365, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(13.365, 99.945), Vector2(15, 99.945), Vector2(18.375, 99.945), Vector2(15, 99.945), Vector2(13.365, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(13.365, 99.945), Vector2(15, 99.945), Vector2(18.375, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(18.375, 99.945), Vector2(15, 99.945), Vector2(13.365, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(15, 99.945), Vector2(13.365, 99.945), Vector2(15, 99.945), Vector2(18.375, 99.945), Vector2(15, 99.945), Vector2(13.365, 99.945), Vector2(13.365, 99.945), Vector2(13.365, 99.945), Vector2(13.365, 99.945), Vector2(13.365, 94.07)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = false
+tracks/2/path = NodePath("Player:motion_mode")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(-0.099999994),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = false
+tracks/3/path = NodePath("Player:up_direction:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 4.6666665),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0.0, 1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = false
+tracks/4/path = NodePath("Player:up_direction:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(-0.03333334, 4.6666665),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [-1.0, 1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Player:asleep")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 9.966666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.1, 1.9, 4.366667, 5.6, 6.0666666, 6.4333334, 6.5666666, 6.9333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, true, true, true, true, true, true, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("AudioStreamPlayer2D2:playing")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(7.3333335),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("AudioStreamPlayer2D3:playing")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.06666666),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("CPUParticles2D:emitting")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.70000005, 6.4666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yt1ng"]
+_data = {
+&"RESET": SubResource("Animation_4xkd7"),
+&"awake": SubResource("Animation_lk0gk")
+}
+
+[sub_resource type="Gradient" id="Gradient_2jnj1"]
+offsets = PackedFloat32Array(0.014962593, 0.17206983, 1)
+colors = PackedColorArray(0.9019608, 0.9019608, 0.9019608, 0, 0.90359825, 0.90359825, 0.9035982, 1, 1, 1, 1, 0)
 
 [node name="Template" type="Node2D" unique_id=1937627546]
 script = ExtResource("1_grnla")
@@ -44,6 +304,9 @@ texture = ExtResource("4_f7hbl")
 [node name="Player" parent="." unique_id=1381351967 instance=ExtResource("6_kgn7b")]
 position = Vector2(15, 93)
 
+[node name="Player" parent="Player" index="3" unique_id=861269192]
+frame_progress = 0.0
+
 [node name="Slope" parent="." unique_id=19870184 instance=ExtResource("7_srdmj")]
 
 [node name="Tiles" parent="." unique_id=478735910 instance=ExtResource("8_7el1y")]
@@ -58,4 +321,37 @@ target_spawn = &"GodzillaRoom"
 
 [node name="Day" parent="." unique_id=1352597479 instance=ExtResource("17_2ypxj")]
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2098568803]
+libraries/ = SubResource("AnimationLibrary_yt1ng")
+autoplay = &"awake"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=519698527]
+stream = ExtResource("13_lk0gk")
+pitch_scale = 0.47
+max_polyphony = 3
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." unique_id=1286963292]
+stream = ExtResource("13_lk0gk")
+pitch_scale = 1.62
+max_polyphony = 3
+
+[node name="AudioStreamPlayer2D3" type="AudioStreamPlayer2D" parent="." unique_id=1045779040]
+stream = ExtResource("14_pq6kl")
+pitch_scale = 0.81
+max_polyphony = 3
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=854538223]
+position = Vector2(28, 95)
+emitting = false
+amount = 3
+texture = ExtResource("14_yt1ng")
+lifetime = 4.949999999999999
+gravity = Vector2(0, -10)
+initial_velocity_min = 4.55
+initial_velocity_max = 4.55
+angle_min = 15.0
+angle_max = 15.0
+color_ramp = SubResource("Gradient_2jnj1")
+
 [editable path="Background2"]
+[editable path="Player"]

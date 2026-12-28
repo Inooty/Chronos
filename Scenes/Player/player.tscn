@@ -30,6 +30,8 @@
 [ext_resource type="Texture2D" uid="uid://c2nqbqnlyrlpd" path="res://Assets/Equipment/sword-basic.png" id="19_aqm4k"]
 [ext_resource type="Texture2D" uid="uid://cky7fcqv13qj8" path="res://Assets/Equipment/shield-basic.png" id="19_rcvs5"]
 [ext_resource type="Texture2D" uid="uid://hy5jfn8n0jdv" path="res://Assets/Misc/shockwave.png" id="20_jincj"]
+[ext_resource type="Texture2D" uid="uid://cl5xokh72eta7" path="res://Assets/Player/sleep.png" id="22_fcwna"]
+[ext_resource type="Texture2D" uid="uid://cr08hj8iwrr5d" path="res://Assets/Player/sleep2.png" id="23_1agin"]
 [ext_resource type="AudioStream" uid="uid://coohps0xgeo53" path="res://Assets/SFX/shoot.wav" id="26_ythyg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7ig7e"]
@@ -139,6 +141,17 @@ animations = [{
 "loop": 1,
 "name": &"run",
 "speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_fcwna")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_1agin")
+}],
+"loop": 1,
+"name": &"sleep",
+"speed": 1.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -456,9 +469,9 @@ texture = ExtResource("18_rqdc0")
 
 [node name="Player" type="AnimatedSprite2D" parent="." unique_id=861269192 groups=["player"]]
 sprite_frames = SubResource("SpriteFrames_ecn3p")
-animation = &"run"
+animation = &"sleep"
 autoplay = "idle"
-frame_progress = 0.6631137
+frame_progress = 0.90181214
 
 [node name="Sword-Basic" type="Sprite2D" parent="Player" unique_id=1171759643]
 show_behind_parent = true
