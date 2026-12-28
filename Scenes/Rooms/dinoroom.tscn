@@ -317,7 +317,7 @@ tile_map_data = PackedByteArray("AADx/AUAAAABAAIAAADx/AQAAAABAAEAAADx/AMAAAABAAE
 [node name="RoomExit" parent="." unique_id=1304171990 instance=ExtResource("10_7aya4")]
 position = Vector2(-150, 94)
 target_room = "uid://c6wnfc1yns028"
-target_spawn = &"GodzillaRoom"
+target_spawn = &"DinoRoom"
 
 [node name="Day" parent="." unique_id=1352597479 instance=ExtResource("17_2ypxj")]
 
@@ -337,7 +337,8 @@ max_polyphony = 3
 
 [node name="AudioStreamPlayer2D3" type="AudioStreamPlayer2D" parent="." unique_id=1045779040]
 stream = ExtResource("14_pq6kl")
-pitch_scale = 0.81
+volume_db = -15.646
+pitch_scale = 0.41
 max_polyphony = 3
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=854538223]
