@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 signal room_changed(path: String)
+signal room_showing   # the new room is about to fade in
 
 # "fadein" goes from clear to solid, "fadeout" goes from solid to clear
 const DITHER_SCENE := preload("res://Scenes/Utilities/dither.tscn")
@@ -31,8 +32,9 @@ func _ready() -> void:
 # With a hold_time the old room fades straight into hold_color over that many seconds, with the
 # sound off, in place of the usual dithered fade. #ebece0 is what the Day node turns the dark
 # color into, so with that color there is no jump when a room with a Day node shows up.
+# With a lead_time the new room runs that many seconds, with sound, before it is shown.
 func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn_pos = null, hold_time := 0.0,
-		hold_color := Color("2b283b")) -> void:
+		hold_color := Color("2b283b"), lead_time := 0.0) -> void:
 	if transitioning:
 		return
 	if not ResourceLoader.exists(path):
@@ -90,6 +92,9 @@ func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn
 		await get_tree().process_frame
 		Input.warp_mouse(get_viewport().get_canvas_transform() * spawn_pos)
 
+	if lead_time > 0.0:
+		await get_tree().create_timer(lead_time).timeout
+	room_showing.emit()
 	await _fade_to(0.0, fade_time)
 	_set_players_move(true)
 	transitioning = false

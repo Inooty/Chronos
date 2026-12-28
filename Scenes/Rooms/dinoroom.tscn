@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://bf2m3jqqcg4be"]
 
 [ext_resource type="Script" uid="uid://b25yuwlyr58si" path="res://Scenes/Universal/identifier.gd" id="1_grnla"]
+[ext_resource type="Script" path="res://Scenes/Rooms/wake_up.gd" id="15_wake"]
 [ext_resource type="PackedScene" uid="uid://b0pmxi1wxrlsv" path="res://Scenes/Universal/music.tscn" id="2_4xkd7"]
 [ext_resource type="PackedScene" uid="uid://mi2c08we2ifq" path="res://Scenes/Sky/background.tscn" id="2_w4m3j"]
 [ext_resource type="AudioStream" uid="uid://bwxk0qqgdrdy0" path="res://Assets/SFX/desert.wav" id="3_lk0gk"]
@@ -323,7 +324,7 @@ target_spawn = &"DinoRoom"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2098568803]
 libraries/ = SubResource("AnimationLibrary_yt1ng")
-autoplay = &"awake"
+script = ExtResource("15_wake")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=519698527]
 stream = ExtResource("13_lk0gk")

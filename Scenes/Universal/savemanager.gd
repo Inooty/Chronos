@@ -4,6 +4,11 @@ const SAVE_DIR := "user://saves/"
 const LAST_FILE := "user://saves/last.cfg"
 const SLOT_COUNT := 3
 
+# New game: the menu fades into this color, the first room is heard behind it, then it shows up
+const INTRO_FADE := 1.5                 # seconds the menu takes to fade away
+const INTRO_LEAD := 3.4                 # seconds of snoring before the picture
+const INTRO_COLOR := Color("#ebece0")   # the background color of a room with a Day node
+
 var current_slot := 0         # slot being played (0 = none)
 var last_slot := 0            # most recently used save, for the Continue button
 var playtime := 0.0
@@ -40,7 +45,7 @@ func new_game(slot: int, first_scene: String) -> void:
 	inventory = null   # the grid fills this with the starting items
 	_refresh_grids()
 	playing = true
-	RoomManager.change_room(first_scene)
+	RoomManager.change_room(first_scene, &"", 0.66, null, INTRO_FADE, INTRO_COLOR, INTRO_LEAD)
 
 
 # Dying brings the player back here. Checkpoints call this when touched, no saving needed.

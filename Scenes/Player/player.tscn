@@ -469,9 +469,8 @@ texture = ExtResource("18_rqdc0")
 
 [node name="Player" type="AnimatedSprite2D" parent="." unique_id=861269192 groups=["player"]]
 sprite_frames = SubResource("SpriteFrames_ecn3p")
-animation = &"sleep"
+animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.90181214
 
 [node name="Sword-Basic" type="Sprite2D" parent="Player" unique_id=1171759643]
 show_behind_parent = true
