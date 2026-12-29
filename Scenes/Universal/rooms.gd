@@ -71,7 +71,7 @@ func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn
 		if hold_time > 0.0:
 			_end_hold(volume)
 		await _fade_to(0.0, fade_time)
-		_set_players_move(true)
+		_set_players_move(not _dialogue_locks_player())
 		transitioning = false
 		return
 
@@ -100,7 +100,7 @@ func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn
 		await get_tree().create_timer(lead_time).timeout
 	room_showing.emit()
 	await _fade_to(0.0, fade_time)
-	_set_players_move(true)
+	_set_players_move(not _dialogue_locks_player())
 	transitioning = false
 	room_changed.emit(path)
 
@@ -175,3 +175,11 @@ func _set_players_move(value: bool) -> void:
 	for p in get_tree().get_nodes_in_group("player"):
 		if "move" in p:
 			p.move = value
+
+
+# A dialogue can start while the new room fades in. It keeps the player locked until it ends.
+func _dialogue_locks_player() -> bool:
+	for d in get_tree().get_nodes_in_group("dialogue"):
+		if d.get("lock_player") == true:
+			return true
+	return false

@@ -36,12 +36,11 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk",
-"speed": 7.0
+"speed": 11.0
 }]
 
 [node name="Jerry" type="AnimatedSprite2D" unique_id=1198010510]
 sprite_frames = SubResource("SpriteFrames_toiwu")
 animation = &"walk"
 autoplay = "idle"
-frame = 1
-frame_progress = 0.53752416
+frame_progress = 0.6536347

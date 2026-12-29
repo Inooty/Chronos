@@ -13,12 +13,22 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if player_inside and Input.is_action_just_pressed("interact"):
+	if player_inside and Input.is_action_just_pressed("interact") and not _dialogue_open():
+		# An NPC may start talking on this same press, so wait a frame and look again
+		await get_tree().process_frame
+		if _dialogue_open():
+			return
+
 		if target_room == "":
 			push_warning("RoomExit has no target_room set")
 			return
 
 		RoomManager.change_room(target_room, target_spawn, fade_time)
+
+
+# Every dialogue box is in the "dialogue" group for as long as it exists
+func _dialogue_open() -> bool:
+	return get_tree().get_first_node_in_group("dialogue") != null
 
 
 func _on_body_entered(body: Node2D) -> void:

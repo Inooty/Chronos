@@ -41,6 +41,10 @@ var health: float:
 	get: return SaveManager.health
 	set(value): SaveManager.health = value
 
+# Off = the keys do nothing, but gravity and knockback still work.
+# Set by dialogue with lock_player on, and by RoomManager during a room change.
+var move := true
+
 var is_crouching := false
 var is_swinging := false
 var dead := false
@@ -111,12 +115,14 @@ func _physics_process(delta: float) -> void:
 	if hurt:
 		velocity.x = move_toward(velocity.x, 0.0, KNOCKBACK_FRICTION * delta)
 	else:
-		var direction := Input.get_axis("left", "right")
+		var direction := Input.get_axis("left", "right") if move else 0.0
 		_update_crouch()
-		_handle_jump()
+		if move:
+			_handle_jump()
 		if recoil_timer <= 0.0:
 			_handle_movement(direction)
-		_handle_attack()
+		if move:
+			_handle_attack()
 		_update_animation(direction)
 
 	move_and_slide()
@@ -136,7 +142,7 @@ func _apply_gravity(delta: float) -> void:
 	velocity += g * delta
 
 	# Holding crouch in the air doubles gravity, but not after a down slash
-	if Input.is_action_pressed("crouch") and not is_swinging and not down_slashed:
+	if move and Input.is_action_pressed("crouch") and not is_swinging and not down_slashed:
 		velocity += g * delta
 		normal_fall += g.y * delta
 	else:
@@ -173,7 +179,7 @@ func can_stand() -> bool:
 
 func _update_crouch() -> void:
 	var was_crouching := is_crouching
-	var wants_crouch := Input.is_action_pressed("crouch") and is_on_floor()
+	var wants_crouch := move and Input.is_action_pressed("crouch") and is_on_floor()
 
 	if wants_crouch:
 		is_crouching = true

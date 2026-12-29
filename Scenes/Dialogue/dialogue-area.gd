@@ -41,7 +41,7 @@ const DIALOGUE_SCENE = preload("res://Scenes/Dialogue/dialogue.tscn")
 @export var interact_action: StringName = &"interact"
 
 @export_group("Dialogue")
-@export var lock_player := true
+@export var lock_player := false           # ON = the player can't move until the dialogue ends
 @export var stop_animations := true        # stop line animations when the dialogue ends
 @export var restore_camera_zoom := true    # zoom back to normal when the dialogue ends
 @export var bottom_margin := 16.0          # gap between the box and the bottom of the screen

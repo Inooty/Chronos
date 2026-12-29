@@ -340,7 +340,7 @@ func _get_sprite(path: NodePath, anim_name: StringName) -> AnimatedSprite2D:
 	return sprite
 
 
-# Talking animation: plays while the text types
+# Talking animation: plays while the text types, also starts again after a [pause]
 func _talk_start(i: DialogueLine) -> void:
 	if not i.talk_enabled or i.talkanimation == &"":
 		return
@@ -353,7 +353,7 @@ func _talk_start(i: DialogueLine) -> void:
 		_played_sprites.append(sprite)
 
 
-# Typing finished (or was skipped): go to talkidle, or the autoplay animation if there is none
+# Typing finished, was skipped or reached a [pause]: go to talkidle, or the autoplay animation if there is none
 func _talk_end(i: DialogueLine) -> void:
 	if not i.talk_enabled or i.talkanimation == &"":
 		return
@@ -561,7 +561,7 @@ func _reveal(i: DialogueLine) -> bool:
 	if not await _next_frame():
 		return false
 
-	_talk_start(i)
+	var talking := false
 
 	while label.visible_characters < total:
 		if Input.is_action_just_pressed("interact"):
@@ -578,6 +578,16 @@ func _reveal(i: DialogueLine) -> bool:
 		var interval: float = 1.0 / (i.textspeed * mult)
 
 		timer += get_process_delta_time()
+
+		# The timer is below zero during a [pause], so the mouth stays closed until it is over
+		var should_talk := timer >= 0.0
+		if should_talk != talking:
+			talking = should_talk
+			if talking:
+				_talk_start(i)
+			else:
+				_talk_end(i)
+
 		var is_space := idx < plain.length() and plain[idx] == " "
 
 		if timer >= interval or (is_space and timer >= 0.0):
