@@ -225,7 +225,7 @@ position = Vector2(111, -73)
 texture = ExtResource("5_d08mc")
 
 [node name="StepStool" type="Sprite2D" parent="." unique_id=833408780]
-position = Vector2(-38, 229)
+position = Vector2(-38, 226)
 texture = ExtResource("5_61amr")
 
 [node name="Corkboard" type="Sprite2D" parent="." unique_id=1137747724]

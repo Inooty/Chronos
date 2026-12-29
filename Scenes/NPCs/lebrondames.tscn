@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dj33amaya2adj"]
+
+[ext_resource type="Texture2D" uid="uid://bjwac7n06nfpv" path="res://Assets/NPCs/Lebron Dames/idle1.png" id="1_ewr72"]
+[ext_resource type="Texture2D" uid="uid://cvkotlpko8xo7" path="res://Assets/NPCs/Lebron Dames/idle2.png" id="2_07jge"]
+[ext_resource type="Texture2D" uid="uid://dsntolbvrnu82" path="res://Assets/NPCs/Lebron Dames/talk.png" id="3_rxbxs"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_toiwu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ewr72")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_07jge")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ewr72")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_rxbxs")
+}],
+"loop": 1,
+"name": &"talk",
+"speed": 5.0
+}]
+
+[node name="Lebron Dames" type="AnimatedSprite2D" unique_id=1198010510]
+sprite_frames = SubResource("SpriteFrames_toiwu")
+animation = &"talk"
+autoplay = "idle"
+frame_progress = 0.21156801

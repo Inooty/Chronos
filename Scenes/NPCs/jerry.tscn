@@ -3,13 +3,12 @@
 [ext_resource type="Texture2D" uid="uid://dcgwn3kgawtub" path="res://Assets/NPCs/Jerry/idle1.png" id="1_ybruv"]
 [ext_resource type="Texture2D" uid="uid://b3hxypgogt34q" path="res://Assets/NPCs/Jerry/idle2.png" id="2_6shax"]
 [ext_resource type="Texture2D" uid="uid://cr0l2nkq2r2n" path="res://Assets/NPCs/Jerry/talk.png" id="3_t1r84"]
+[ext_resource type="Texture2D" uid="uid://bfv6b5d2odsmc" path="res://Assets/NPCs/Jerry/walk1.png" id="4_t1r84"]
+[ext_resource type="Texture2D" uid="uid://c8vl31q3a6rod" path="res://Assets/NPCs/Jerry/walk2.png" id="5_cjcb0"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_toiwu"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_ybruv")
-}, {
 "duration": 1.0,
 "texture": ExtResource("2_6shax")
 }],
@@ -27,11 +26,22 @@ animations = [{
 "loop": 1,
 "name": &"talk",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_t1r84")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_cjcb0")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 7.0
 }]
 
 [node name="Jerry" type="AnimatedSprite2D" unique_id=1198010510]
 sprite_frames = SubResource("SpriteFrames_toiwu")
-animation = &"idle"
+animation = &"walk"
 autoplay = "idle"
 frame = 1
-frame_progress = 0.8916041
+frame_progress = 0.53752416
