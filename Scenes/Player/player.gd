@@ -21,6 +21,7 @@ const DOWN_SWING_TIME := 0.2
 const POGO_VELOCITY := -340
 const SLASH_RECOIL := 60.0
 const RECOIL_TIME := 0.12    
+const START_ROOM := "res://Scenes/Rooms/dinoroom.tscn"
 
 @onready var animloader: AnimatedSprite2D = $Player
 @onready var sword: Sprite2D = $"Player/Sword-Basic"
@@ -344,6 +345,6 @@ func die() -> void:
 	hit.play()
 
 	await get_tree().create_timer(1.0).timeout
-	# Back to the last checkpoint. Without one, the room starts again.
+	# Back to the last checkpoint. Without one, back to the first room.
 	if not SaveManager.respawn():
-		RoomManager.change_room(get_tree().current_scene.scene_file_path)
+		RoomManager.change_room(START_ROOM)
