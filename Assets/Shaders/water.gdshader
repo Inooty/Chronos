@@ -6,7 +6,6 @@ uniform sampler2D fast_noise : repeat_enable, filter_linear;
 uniform vec2 speed = vec2(0.03, 0.07);
 // how far ripples push sideways, in game pixels
 uniform float wave_strength = 2.0;
-uniform float scale_y;
 uniform float y_zoom;
 uniform float pixel_size = 1.0;
 uniform vec2 ripple_size = vec2(512.0, 64.0);
@@ -25,8 +24,10 @@ void fragment() {
 
 	float noise = texture(fast_noise, puv * water_size / ripple_size + speed * TIME).r - 0.5;
 
-	float uv_height = SCREEN_PIXEL_SIZE.y / TEXTURE_PIXEL_SIZE.y;
-	vec2 reflected_uv = vec2(snapped_screen.x, snapped_screen.y - uv_height * puv.y * scale_y * y_zoom);
+	// a point this deep under the surface mirrors the point equally far above it,
+	// so the sample moves up by twice the depth
+	float depth = puv.y * water_size.y;
+	vec2 reflected_uv = vec2(snapped_screen.x, snapped_screen.y - 2.0 * depth * y_zoom * SCREEN_PIXEL_SIZE.y);
 
 	// sideways only, in whole water pixels
 	float shift = floor(noise * 2.0 * wave_strength / pixel_size + 0.5) * pixel_size;
