@@ -142,7 +142,7 @@ shader_parameter/CAST_COLOR = Color(0, 0, 0, 1)
 shader_parameter/fast_noise = SubResource("NoiseTexture2D_cyiaw")
 shader_parameter/speed = Vector2(0.03, 0.07)
 shader_parameter/wave_strength = 4.0
-shader_parameter/y_zoom = 0.3855432
+shader_parameter/y_zoom = 3.4522722
 shader_parameter/pixel_size = 1.0
 shader_parameter/ripple_size = Vector2(256, 64)
 shader_parameter/shore_left = 90.0
@@ -509,6 +509,11 @@ position = Vector2(-957.00006, 33)
 rotation = 3.1415927
 scale = Vector2(1.16, -1.44)
 target_room = "uid://rae6k0kf4tte"
+
+[node name="Party" parent="Interactables" unique_id=1417824513 instance=ExtResource("29_433kb")]
+position = Vector2(-639, -1)
+scale = Vector2(1.2759796, 1.1673001)
+target_room = "uid://br2p31713ldhl"
 
 [node name="Eggswart" parent="Interactables" unique_id=526675002 instance=ExtResource("29_433kb")]
 position = Vector2(1552, 32)

@@ -10,6 +10,9 @@
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("1_ybruv")
+}, {
+"duration": 1.0,
 "texture": ExtResource("2_6shax")
 }],
 "loop": 1,

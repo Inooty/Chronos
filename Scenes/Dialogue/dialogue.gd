@@ -358,7 +358,7 @@ func _talk_end(i: DialogueLine) -> void:
 	if not i.talk_enabled or i.talkanimation == &"":
 		return
 	var sprite := _find_target(i.talknode) as AnimatedSprite2D
-	if sprite == null:
+	if sprite == null or _sprite_is_busy(sprite):
 		return
 	if i.talkidle != &"" and sprite.sprite_frames and sprite.sprite_frames.has_animation(i.talkidle):
 		sprite.play(i.talkidle)
@@ -407,16 +407,38 @@ func _wait_line_animations(started: Array) -> void:
 		waited += get_process_delta_time()
 
 
-# Stops animations that are still playing (finished ones keep their end pose)
+# True while an AnimationPlayer plays a line animation that has an end, like an NPC walking in
+func _is_playing_once(ap) -> bool:
+	return is_instance_valid(ap) and ap.is_playing() and ap.current_animation != "" \
+			and ap.get_animation(ap.current_animation).loop_mode == Animation.LOOP_NONE
+
+
+# True while such an animation also picks the sprite's animation (it has a track for it).
+# Talking and closing the box leave the sprite alone until it is over.
+func _sprite_is_busy(sprite: Node) -> bool:
+	for ap in _played_players:
+		if not _is_playing_once(ap):
+			continue
+		var root: Node = ap.get_node_or_null(ap.root_node)
+		var a: Animation = ap.get_animation(ap.current_animation)
+		for t in a.get_track_count():
+			var path := a.track_get_path(t)
+			if root and path.get_concatenated_subnames() == &"animation" \
+					and root.get_node_or_null(NodePath(path.get_concatenated_names())) == sprite:
+				return true
+	return false
+
+
+# Stops looping animations. The ones with an end play until it, even after the box is gone.
 func _stop_line_animations() -> void:
 	if stop_animations:
+		for sprite in _played_sprites:
+			if is_instance_valid(sprite) and sprite.is_playing() and not _sprite_is_busy(sprite):
+				_rest_sprite(sprite)
 		for ap in _played_players:
-			if is_instance_valid(ap) and ap.is_playing():
+			if is_instance_valid(ap) and ap.is_playing() and not _is_playing_once(ap):
 				ap.seek(0.0, true)
 				ap.stop()
-		for sprite in _played_sprites:
-			if is_instance_valid(sprite) and sprite.is_playing():
-				_rest_sprite(sprite)
 		_resume_idle()
 	_played_players.clear()
 	_played_sprites.clear()
@@ -447,8 +469,16 @@ func _suspend_idle(node: Node) -> void:
 func _resume_idle() -> void:
 	if not RESUME_IDLE:
 		return
+	var unfinished: AnimationPlayer = null
+	for ap in _played_players:
+		if _is_playing_once(ap):
+			unfinished = ap
 	for ap in _suspended_idle:
-		if is_instance_valid(ap):
+		if not is_instance_valid(ap):
+			continue
+		if unfinished:
+			unfinished.animation_finished.connect(ap.play.bind(_suspended_idle[ap]).unbind(1), CONNECT_ONE_SHOT)
+		else:
 			ap.play(_suspended_idle[ap])
 
 
@@ -562,6 +592,7 @@ func _reveal(i: DialogueLine) -> bool:
 		return false
 
 	var talking := false
+	var talker: Node = _find_target(i.talknode) if i.talk_enabled else null
 
 	while label.visible_characters < total:
 		if Input.is_action_just_pressed("interact"):
@@ -580,7 +611,7 @@ func _reveal(i: DialogueLine) -> bool:
 		timer += get_process_delta_time()
 
 		# The timer is below zero during a [pause], so the mouth stays closed until it is over
-		var should_talk := timer >= 0.0
+		var should_talk := timer >= 0.0 and not _sprite_is_busy(talker)
 		if should_talk != talking:
 			talking = should_talk
 			if talking:
