@@ -7,6 +7,7 @@ const SPEED := 125.0
 const RUN_SPEED := 190.0
 const CROUCH_SPEED := 60.0
 const JUMP_VELOCITY := -290.0
+const COYOTE_TIME := 0.1   # seconds after leaving a ledge when a jump still works
 
 @export var inventory: inv
 
@@ -58,6 +59,7 @@ var asleep := false:
 var stun_timer := 0.0
 var invuln_timer := 0.0
 var recoil_timer := 0.0
+var coyote_timer := 0.0
 
 var normal_fall := 0.0      # fall speed without the boost from crouch
 var down_slashed := false   # a down slash turns that boost off until the player lands
@@ -147,6 +149,13 @@ func _update_timers(delta: float) -> void:
 	if recoil_timer > 0.0:
 		recoil_timer -= delta
 
+	if is_on_floor():
+		coyote_timer = COYOTE_TIME
+	elif velocity.y < 0.0:
+		coyote_timer = 0.0   # going up from a jump, jelly, pogo or knockback, so no extra jump
+	else:
+		coyote_timer -= delta
+
 	if invuln_timer > 0.0:
 		invuln_timer -= delta
 		var blink_off := int(invuln_timer / FLICKER_RATE) % 2 == 0
@@ -186,8 +195,9 @@ func _set_crouch_hitboxes() -> void:
 
 # Jumping
 func _handle_jump() -> void:
-	if Input.is_action_just_pressed("jump") and is_on_floor() and not is_crouching:
+	if Input.is_action_just_pressed("jump") and coyote_timer > 0.0 and not is_crouching:
 		velocity.y = JUMP_VELOCITY
+		coyote_timer = 0.0
 		animplayer.play("jump")
 		jumpsfx.play()
 

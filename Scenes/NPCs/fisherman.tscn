@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dw03hsks133yt"]
+
+[ext_resource type="Texture2D" uid="uid://nx7vwffo1w3l" path="res://Assets/NPCs/Fisherman/idle1.png" id="1_svekp"]
+[ext_resource type="Texture2D" uid="uid://ber8knpcud6b6" path="res://Assets/NPCs/Fisherman/idle2.png" id="2_i3kje"]
+[ext_resource type="Texture2D" uid="uid://dkk2sax7ns7xn" path="res://Assets/NPCs/Fisherman/talk.png" id="3_yjjvv"]
+[ext_resource type="Texture2D" uid="uid://0re5pcjoo2ac" path="res://Assets/NPCs/Fisherman/fishing-rod.png" id="4_i84lw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_toiwu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_svekp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_i3kje")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_svekp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_yjjvv")
+}],
+"loop": 1,
+"name": &"talk",
+"speed": 5.0
+}]
+
+[node name="Fisherman" type="AnimatedSprite2D" unique_id=1198010510]
+sprite_frames = SubResource("SpriteFrames_toiwu")
+animation = &"idle"
+autoplay = "idle"
+frame = 1
+frame_progress = 0.16485947
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=61419309]
+show_behind_parent = true
+position = Vector2(10, 5)
+texture = ExtResource("4_i84lw")
