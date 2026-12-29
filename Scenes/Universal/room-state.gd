@@ -39,6 +39,17 @@ func capture() -> void:
 	rooms[scene.scene_file_path] = record
 
 
+# What a node's save_state() returned when its room was last left ({} = nothing yet).
+# For nodes that need it in their own _ready(), because restore() only runs a few frames later.
+func saved_state(n: Node) -> Dictionary:
+	var room := n
+	while room.get_parent() and room.get_parent() != get_tree().root:
+		room = room.get_parent()
+	var record: Dictionary = rooms.get(room.scene_file_path, {})
+	var d: Dictionary = record.get(str(room.get_path_to(n)), {})
+	return d.get("custom", {})
+
+
 func restore() -> void:
 	var scene := get_tree().current_scene
 	if scene == null or not rooms.has(scene.scene_file_path):

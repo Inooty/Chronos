@@ -6,19 +6,29 @@ signal room_showing   # the new room is about to fade in
 # "fadein" goes from clear to solid, "fadeout" goes from solid to clear
 const DITHER_SCENE := preload("res://Scenes/Utilities/dither.tscn")
 
+# The two background colors: rooms without and with a Day node
+const NIGHT_COLOR := Color("2b283b")
+const DAY_COLOR := Color("ebece0")
+
 var transitioning := false
 var _dither: AnimatedSprite2D
 var _cover: ColorRect   # the plain color shown while a room change is on hold
 
 
 func _ready() -> void:
-	layer = 200   # above the dialogue box (100)
+	layer = 400   # above the dialogue box (100) and Day (300), so Day can't recolor the cover
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_dither = DITHER_SCENE.instantiate()
 	_dither.centered = false
 	_dither.position = Vector2.ZERO
 	_dither.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_dither.hide()
+	# The dither images are one dark color. This swaps it for any other color.
+	var shader := Shader.new()
+	shader.code = "shader_type canvas_item; uniform vec4 tint : source_color; void fragment() { COLOR.rgb = tint.rgb; }"
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	_dither.material = mat
 	add_child(_dither)
 	_dither.stop()
 
@@ -30,11 +40,10 @@ func _ready() -> void:
 
 
 # With a hold_time the old room fades straight into hold_color over that many seconds, with the
-# sound off, in place of the usual dithered fade. #ebece0 is what the Day node turns the dark
-# color into, so with that color there is no jump when a room with a Day node shows up.
+# sound off, in place of the usual dithered fade.
 # With a lead_time the new room runs that many seconds, with sound, before it is shown.
 func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn_pos = null, hold_time := 0.0,
-		hold_color := Color("2b283b"), lead_time := 0.0) -> void:
+		hold_color := NIGHT_COLOR, lead_time := 0.0) -> void:
 	if transitioning:
 		return
 	if not ResourceLoader.exists(path):
@@ -43,6 +52,13 @@ func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn
 
 	transitioning = true
 	_set_players_move(false)
+
+	# The cover keeps one color the whole way, so nothing flashes between a day and a night room
+	var cover_color := DAY_COLOR if _is_day() else NIGHT_COLOR
+	if hold_time > 0.0:
+		cover_color = hold_color
+	(_dither.material as ShaderMaterial).set_shader_parameter("tint", cover_color)
+
 	var volume := AudioServer.get_bus_volume_linear(0)   # bus 0 is Master, everything plays through it
 	if hold_time > 0.0:
 		# Turn the sound down quickly first. A sudden mute can click.
@@ -58,16 +74,9 @@ func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn
 
 	RoomState.capture()   # remember how this room looks before it is freed
 
-	# The old room is gone one frame before the new one shows up. Without its Day node that
-	# frame would flash in the night colors, so a copy of it stays until the new room is in.
-	var old_day := get_tree().current_scene.find_child("Day", true, false) as CanvasLayer
-	var day_copy: Node = old_day.duplicate() if old_day and old_day.visible else null
-
 	var err := get_tree().change_scene_to_file(path)
 	if err != OK:
 		push_error("RoomManager: could not load '%s' (error %d)" % [path, err])
-		if day_copy:
-			day_copy.free()
 		if hold_time > 0.0:
 			_end_hold(volume)
 		await _fade_to(0.0, fade_time)
@@ -75,14 +84,10 @@ func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn
 		transitioning = false
 		return
 
-	if day_copy:
-		add_child(day_copy)
 	# The scene swap happens at the end of the frame, so wait for it
 	await get_tree().scene_changed
 	if hold_time > 0.0:
 		_end_hold(volume)
-	if day_copy:
-		day_copy.free()   # right away: two Day nodes at once would recolor the screen twice
 	await get_tree().process_frame
 	await get_tree().process_frame
 
@@ -103,6 +108,14 @@ func change_room(path: String, spawn: StringName = &"", fade_time := 0.66, spawn
 	_set_players_move(not _dialogue_locks_player())
 	transitioning = false
 	room_changed.emit(path)
+
+
+# True if any Day node is on. A room can have a hidden one too, so the first match isn't enough.
+func _is_day() -> bool:
+	for n in get_tree().current_scene.find_children("Day*", "CanvasLayer", true, false):
+		if n.visible:
+			return true
+	return false
 
 
 func _hold(time: float, color: Color) -> void:

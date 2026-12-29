@@ -36,7 +36,7 @@ const DIALOGUE_SCENE = preload("res://Scenes/Dialogue/dialogue.tscn")
 
 @export_group("Activation")
 @export var activate_instant := false
-@export var only_activate_once := false   # ON = plays a single time, then never again
+@export var only_activate_once := false   # ON = plays a single time, also after leaving the room
 @export var once_id: StringName = &""
 @export var interact_action: StringName = &"interact"
 
@@ -51,10 +51,13 @@ var activated := false
 var dialogue_active := false
 var players_inside: Array[Node2D] = []
 var _ponder_set := false
+var _state_loaded := false
 
 
 func _ready() -> void:
-	add_to_group("persist_state")   # remembered by RoomState (optional autoload)
+	add_to_group("persist_state")   # remembered by RoomState
+	# Right away: an instant dialogue starts before RoomState.restore() would get here
+	load_state(RoomState.saved_state(self))
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	set_process(false)   # only runs while a player is inside
@@ -69,6 +72,10 @@ func save_state() -> Dictionary:
 
 
 func load_state(d: Dictionary) -> void:
+	# Only once per visit, or restore() would undo a dialogue that has started since _ready()
+	if _state_loaded:
+		return
+	_state_loaded = true
 	activated = d.get("activated", activated)
 	stage = d.get("stage", stage)
 	start_set = StringName(d.get("start_set", String(start_set)))

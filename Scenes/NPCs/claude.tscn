@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://flci3718wx8y"]
 
-[ext_resource type="Texture2D" uid="uid://nx7vwffo1w3l" path="res://Assets/NPCs/Fisherman/idle1.png" id="1_hqsxu"]
-[ext_resource type="Texture2D" uid="uid://ber8knpcud6b6" path="res://Assets/NPCs/Fisherman/idle2.png" id="2_jbkia"]
-[ext_resource type="Texture2D" uid="uid://dkk2sax7ns7xn" path="res://Assets/NPCs/Fisherman/talk.png" id="3_ocdmr"]
+[ext_resource type="Texture2D" uid="uid://bydd5ava7u6i" path="res://Assets/NPCs/Claude/idle1.png" id="1_hqsxu"]
+[ext_resource type="Texture2D" uid="uid://ddyispbd0fu2c" path="res://Assets/NPCs/Claude/idle2.png" id="2_jbkia"]
+[ext_resource type="Texture2D" uid="uid://d2ar6gsoyatft" path="res://Assets/NPCs/Claude/talk.png" id="3_ocdmr"]
 [ext_resource type="Texture2D" uid="uid://bx0vc0hnhsjdp" path="res://Assets/Particles/star.png" id="4_4f6i3"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_toiwu"]
@@ -36,10 +36,8 @@ colors = PackedColorArray(1, 1, 0.8862745, 0, 1, 1, 0.8862745, 1, 1, 1, 1, 0)
 
 [node name="Claude" type="AnimatedSprite2D" unique_id=1198010510]
 sprite_frames = SubResource("SpriteFrames_toiwu")
-animation = &"idle"
+animation = &"talk"
 autoplay = "idle"
-frame = 1
-frame_progress = 0.16485947
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1467988725]
 texture = ExtResource("4_4f6i3")
