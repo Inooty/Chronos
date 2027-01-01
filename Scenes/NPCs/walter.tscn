@@ -3,6 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://cpakrk0pe0otw" path="res://Assets/NPCs/Walter/idle.png" id="1_7l3kx"]
 [ext_resource type="Texture2D" uid="uid://b524ur5m0021i" path="res://Assets/NPCs/Walter/idle2.png" id="2_x3lt5"]
 [ext_resource type="Texture2D" uid="uid://b7pkpxw7t5lw8" path="res://Assets/NPCs/Walter/talk.png" id="3_ben6b"]
+[ext_resource type="PackedScene" uid="uid://nyrv141ekj27" path="res://Scenes/Dialogue/dialogue_area.tscn" id="4_y76y7"]
+[ext_resource type="Script" uid="uid://c4ea0oqakiyw1" path="res://Scenes/Dialogue/dialogue-export-resource.gd" id="5_xdfws"]
+[ext_resource type="Script" uid="uid://mucl34xgjg7u" path="res://Scenes/Dialogue/dialogue-resource.gd" id="6_bmqlt"]
+[ext_resource type="AudioStream" uid="uid://cjtppfgmaisgr" path="res://Assets/SFX/jump.wav" id="7_sicme"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_toiwu"]
 animations = [{
@@ -58,7 +62,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_4f6i3"]
 resource_name = "walk"
-length = 12.566667
+length = 14.133333
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -67,10 +71,10 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 5
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.03333333, 3.5, 8.033334, 11.933333),
+"times": PackedFloat32Array(0.06666667, 3.5, 8.033334, 11.933333),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-35, -65), Vector2(-25, -65), Vector2(-45, -65), Vector2(-25, -65)]
+"values": [Vector2(226, -63), Vector2(165, -63), Vector2(96, -63), Vector2(165, -63)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -82,7 +86,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.56666666, 8.133333, 8.599999),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(-1, 1)]
+"values": [Vector2(1, 1), Vector2(-1, 1), Vector2(-1, 1), Vector2(1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_2a0eb"]
@@ -94,6 +98,11 @@ _data = {
 [sub_resource type="Gradient" id="Gradient_32qdw"]
 offsets = PackedFloat32Array(0, 0.15461347, 1)
 colors = PackedColorArray(1, 1, 0.8862745, 0, 1, 1, 0.8862745, 1, 1, 1, 0.8862745, 0.050980393)
+
+[sub_resource type="Resource" id="Resource_7l3kx"]
+script = ExtResource("6_bmqlt")
+text = "Test"
+metadata/_custom_type_script = "uid://mucl34xgjg7u"
 
 [node name="Walter" type="AnimatedSprite2D" unique_id=1198010510]
 sprite_frames = SubResource("SpriteFrames_toiwu")
@@ -110,4 +119,19 @@ position = Vector2(-5.7245426, 13)
 direction = Vector2(-5.15, 0)
 initial_velocity_min = 90.43
 initial_velocity_max = 90.43
+scale_amount_max = 2.0
 color_ramp = SubResource("Gradient_32qdw")
+
+[node name="Dialogue Area" parent="." unique_id=1640859130 instance=ExtResource("4_y76y7")]
+scale = Vector2(1.6017823, 1.6970761)
+dialogue = Array[ExtResource("5_xdfws")]([SubResource("Resource_7l3kx")])
+speaker = "Walter"
+textspeed = 15.0
+textsound = ExtResource("7_sicme")
+textpitchmin = 0.5
+textpitchmax = 0.8
+talk_enabled = true
+talknode = NodePath("..")
+talkanimation = &"talk"
+talkidle = &"idle"
+click_activate = true
