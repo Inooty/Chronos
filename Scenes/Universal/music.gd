@@ -5,7 +5,7 @@ signal music_stopped   # emitted when stop_music() finishes (usable as a Dialogu
 @export var song: AudioStream
 @export_range(-40.0, 6.0) var volume_db := 0.0
 @export var fade_time := 1.0
-@export var bus := "Master"
+@export var bus := "Music"
  
 static var current_song: AudioStream
 static var player: AudioStreamPlayer

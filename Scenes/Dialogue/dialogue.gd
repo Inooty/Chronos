@@ -67,6 +67,7 @@ func _ready() -> void:
 	if ResourceLoader.exists(ARROW_SOUND_PATH):
 		arrow_sound = AudioStreamPlayer.new()
 		arrow_sound.stream = load(ARROW_SOUND_PATH)
+		arrow_sound.bus = &"Dialogue"
 		add_child(arrow_sound)
 
 	hide()

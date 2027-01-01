@@ -1,27 +1,31 @@
 [gd_scene format=4 uid="uid://kxltpky0va1i"]
 
 [ext_resource type="Script" uid="uid://b25yuwlyr58si" path="res://Scenes/Universal/identifier.gd" id="1_calh0"]
-[ext_resource type="PackedScene" uid="uid://b0pmxi1wxrlsv" path="res://Scenes/Universal/music.tscn" id="2_ew52c"]
-[ext_resource type="AudioStream" uid="uid://bwxk0qqgdrdy0" path="res://Assets/SFX/desert.wav" id="3_2y7o8"]
 [ext_resource type="PackedScene" uid="uid://mi2c08we2ifq" path="res://Scenes/Sky/background.tscn" id="4_7a0v1"]
 [ext_resource type="PackedScene" uid="uid://credhth5j46d8" path="res://Scenes/Utilities/tiles-bg.tscn" id="5_5xfsc"]
 [ext_resource type="Texture2D" uid="uid://cc62snk8m1m5i" path="res://Assets/Misc/basicdoor.png" id="6_hrrvc"]
 [ext_resource type="Texture2D" uid="uid://djifwovbdq3tl" path="res://Assets/Misc/MONEY.png" id="6_mn0ue"]
 [ext_resource type="PackedScene" uid="uid://c6wofyo2g50x8" path="res://Scenes/Player/player.tscn" id="7_780f8"]
 [ext_resource type="PackedScene" uid="uid://drr5ok3maswsk" path="res://Scenes/Interactable/launch_jelly.tscn" id="7_kff7x"]
+[ext_resource type="PackedScene" uid="uid://cmynklc4ut2xl" path="res://Scenes/NPCs/business_alien.tscn" id="8_5xfsc"]
 [ext_resource type="PackedScene" uid="uid://cfair8dq3xf2e" path="res://Scenes/Utilities/slope.tscn" id="8_holwl"]
+[ext_resource type="PackedScene" uid="uid://nyrv141ekj27" path="res://Scenes/Dialogue/dialogue_area.tscn" id="9_hrrvc"]
 [ext_resource type="PackedScene" uid="uid://ddww8b62oabkl" path="res://Scenes/Utilities/tiles.tscn" id="9_lb23y"]
+[ext_resource type="Script" uid="uid://c4ea0oqakiyw1" path="res://Scenes/Dialogue/dialogue-export-resource.gd" id="10_780f8"]
 [ext_resource type="PackedScene" uid="uid://coscb3587fmbs" path="res://Scenes/GUI/cursor.tscn" id="10_mibp6"]
 [ext_resource type="PackedScene" uid="uid://d40bhx5r0pvv" path="res://Scenes/Universal/roomexit.tscn" id="11_c0v2x"]
+[ext_resource type="Script" uid="uid://mucl34xgjg7u" path="res://Scenes/Dialogue/dialogue-resource.gd" id="11_holwl"]
 [ext_resource type="PackedScene" uid="uid://6pk0fk3164ie" path="res://Scenes/Utilities/day.tscn" id="12_kffec"]
+[ext_resource type="AudioStream" uid="uid://c67biml20ynx" path="res://Assets/SFX/make.wav" id="12_lb23y"]
 [ext_resource type="PackedScene" uid="uid://b7a5a4d0xyypp" path="res://Scenes/Interactable/large-launch-jelly.tscn" id="14_a8tul"]
+
+[sub_resource type="Resource" id="Resource_calh0"]
+script = ExtResource("11_holwl")
+text = "Im doing business stuff..."
+metadata/_custom_type_script = "uid://mucl34xgjg7u"
 
 [node name="Template" type="Node2D" unique_id=1937627546]
 script = ExtResource("1_calh0")
-
-[node name="Music" parent="." unique_id=514312882 instance=ExtResource("2_ew52c")]
-song = ExtResource("3_2y7o8")
-volume_db = -30.305
 
 [node name="Background2" parent="." unique_id=71566142 instance=ExtResource("4_7a0v1")]
 
@@ -83,6 +87,23 @@ texture = ExtResource("6_mn0ue")
 [node name="Launch Jelly" parent="Money" unique_id=1947605310 instance=ExtResource("7_kff7x")]
 position = Vector2(-117, -55)
 
+[node name="BusinessAlien" parent="Money" unique_id=1198010510 instance=ExtResource("8_5xfsc")]
+position = Vector2(34, -61)
+
+[node name="Dialogue Area" parent="Money/BusinessAlien" unique_id=1640859130 instance=ExtResource("9_hrrvc")]
+scale = Vector2(-1.9155033, 1.8237703)
+dialogue = Array[ExtResource("10_780f8")]([SubResource("Resource_calh0")])
+speaker = "Business Man (Alien)"
+textspeed = 15.0
+textsound = ExtResource("12_lb23y")
+textpitchmin = 5.0
+textpitchmax = 10.0
+talk_enabled = true
+talknode = NodePath("..")
+talkanimation = &"talk"
+talkidle = &"idle"
+click_activate = true
+
 [node name="Basicdoor5" type="Sprite2D" parent="." unique_id=1486640130]
 position = Vector2(-151, 93)
 texture = ExtResource("6_hrrvc")
@@ -100,7 +121,7 @@ tile_map_data = PackedByteArray("AADx/AUAAAABAAIAAADx/AQAAAABAAEAAADx/AMAAAABAAE
 [node name="RoomExit" parent="." unique_id=1304171990 instance=ExtResource("11_c0v2x")]
 position = Vector2(-150, 94)
 target_room = "uid://c6wnfc1yns028"
-target_spawn = &"DinoRoom"
+target_spawn = &"Money"
 
 [node name="Day" parent="." unique_id=1352597479 instance=ExtResource("12_kffec")]
 

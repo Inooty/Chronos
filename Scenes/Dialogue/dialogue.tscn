@@ -196,6 +196,7 @@ frame_progress = 0.38248053
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2147227254]
 stream = ExtResource("6_epp88")
 max_polyphony = 1000
+bus = &"Dialogue"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=771430255]
 libraries/ = SubResource("AnimationLibrary_gnw6n")

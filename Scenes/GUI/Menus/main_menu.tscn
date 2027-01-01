@@ -390,6 +390,8 @@ layout_mode = 2
 theme = SubResource("Theme_2n8gc")
 text = "Options"
 vertical_icon_alignment = 0
+script = ExtResource("10_kq3ut")
+target_scene = "res://Scenes/GUI/Menus/options_menu.tscn"
 
 [node name="Quiit" type="Button" parent="Background/Logo/Options/VBoxContainer" unique_id=687968210]
 layout_mode = 2
