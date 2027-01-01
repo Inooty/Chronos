@@ -35,9 +35,11 @@ offsets = PackedFloat32Array(0.0024937657, 0.5087282, 1)
 colors = PackedColorArray(1, 1, 0.8862745, 0, 1, 1, 0.8862745, 1, 1, 1, 1, 0)
 
 [node name="Claude" type="AnimatedSprite2D" unique_id=1198010510]
+scale = Vector2(-1, 1)
 sprite_frames = SubResource("SpriteFrames_toiwu")
-animation = &"talk"
+animation = &"idle"
 autoplay = "idle"
+frame_progress = 0.5221343
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1467988725]
 texture = ExtResource("4_4f6i3")

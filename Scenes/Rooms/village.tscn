@@ -38,6 +38,7 @@
 [ext_resource type="PackedScene" uid="uid://d40bhx5r0pvv" path="res://Scenes/Universal/roomexit.tscn" id="29_433kb"]
 [ext_resource type="PackedScene" uid="uid://dw03hsks133yt" path="res://Scenes/NPCs/fisherman.tscn" id="31_hfbg3"]
 [ext_resource type="Shader" uid="uid://cut2ex1fdo8sx" path="res://Assets/Shaders/water.gdshader" id="32_prnbw"]
+[ext_resource type="PackedScene" uid="uid://dc16nsoi3j5n4" path="res://Scenes/NPCs/walter.tscn" id="32_w0ivs"]
 [ext_resource type="AudioStream" uid="uid://dsc7rqal6sh2" path="res://Assets/SFX/die.wav" id="32_ymehg"]
 [ext_resource type="Script" uid="uid://cyjor2oicq84y" path="res://Scenes/Utilities/water.gd" id="33_jvysn"]
 
@@ -142,7 +143,7 @@ shader_parameter/CAST_COLOR = Color(0, 0, 0, 1)
 shader_parameter/fast_noise = SubResource("NoiseTexture2D_cyiaw")
 shader_parameter/speed = Vector2(0.03, 0.07)
 shader_parameter/wave_strength = 4.0
-shader_parameter/y_zoom = 2.1435893
+shader_parameter/y_zoom = 3.4522722
 shader_parameter/pixel_size = 1.0
 shader_parameter/ripple_size = Vector2(256, 64)
 shader_parameter/shore_left = 90.0
@@ -430,7 +431,6 @@ position = Vector2(-1207, -51)
 
 [node name="Claude" parent="NPCs" unique_id=1198010510 instance=ExtResource("17_5562s")]
 position = Vector2(790, -83)
-scale = Vector2(-1, 1)
 
 [node name="Dialogue Area" parent="NPCs/Claude" unique_id=1640859130 instance=ExtResource("17_vuc6o")]
 scale = Vector2(1.849675, 1.5439847)
@@ -465,6 +465,8 @@ talkanimation = &"talk"
 talkidle = &"idle"
 click_activate = true
 later_dialogues = Array[ExtResource("23_0i5fl")]([SubResource("Resource_lld32")])
+
+[node name="Walter" parent="NPCs/PartyDino" unique_id=807118827 instance=ExtResource("32_w0ivs")]
 
 [node name="Fisherman" parent="NPCs" unique_id=807347437 instance=ExtResource("31_hfbg3")]
 position = Vector2(-1622, 74)

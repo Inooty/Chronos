@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://dc16nsoi3j5n4"]
+
+[ext_resource type="Texture2D" uid="uid://cpakrk0pe0otw" path="res://Assets/NPCs/Walter/idle.png" id="1_7l3kx"]
+[ext_resource type="Texture2D" uid="uid://b524ur5m0021i" path="res://Assets/NPCs/Walter/idle2.png" id="2_x3lt5"]
+[ext_resource type="Texture2D" uid="uid://b7pkpxw7t5lw8" path="res://Assets/NPCs/Walter/talk.png" id="3_ben6b"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_toiwu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_7l3kx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_x3lt5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ben6b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_7l3kx")
+}],
+"loop": 1,
+"name": &"talk",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_ocdmr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_4f6i3"]
+resource_name = "walk"
+length = 12.566667
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 5
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333333, 3.5, 8.033334, 11.933333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-15, 0), Vector2(0, 0), Vector2(60, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.56666666, 8.133333, 8.599999),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(-1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2a0eb"]
+_data = {
+&"RESET": SubResource("Animation_ocdmr"),
+&"walk": SubResource("Animation_4f6i3")
+}
+
+[sub_resource type="Gradient" id="Gradient_32qdw"]
+offsets = PackedFloat32Array(0, 0.15461347, 1)
+colors = PackedColorArray(1, 1, 0.8862745, 0, 1, 1, 0.8862745, 1, 1, 1, 0.8862745, 0.050980393)
+
+[node name="Walter" type="AnimatedSprite2D" unique_id=1198010510]
+sprite_frames = SubResource("SpriteFrames_toiwu")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.2484475
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=975728795]
+libraries/ = SubResource("AnimationLibrary_2a0eb")
+autoplay = &"walk"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1640775412]
+position = Vector2(-5.7245426, 13)
+direction = Vector2(-5.15, 0)
+initial_velocity_min = 90.43
+initial_velocity_max = 90.43
+color_ramp = SubResource("Gradient_32qdw")
