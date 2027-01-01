@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://c4ea0oqakiyw1" path="res://Scenes/Dialogue/dialogue-export-resource.gd" id="5_xdfws"]
 [ext_resource type="Script" uid="uid://mucl34xgjg7u" path="res://Scenes/Dialogue/dialogue-resource.gd" id="6_bmqlt"]
 [ext_resource type="AudioStream" uid="uid://cjtppfgmaisgr" path="res://Assets/SFX/jump.wav" id="7_sicme"]
+[ext_resource type="Script" uid="uid://blolnx482xv36" path="res://Scenes/Dialogue/dialogue-set.gd" id="8_xdfws"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_toiwu"]
 animations = [{
@@ -101,8 +102,28 @@ colors = PackedColorArray(1, 1, 0.8862745, 0, 1, 1, 0.8862745, 1, 1, 1, 0.886274
 
 [sub_resource type="Resource" id="Resource_7l3kx"]
 script = ExtResource("6_bmqlt")
-text = "Test"
+text = "This is Daisy,[pause=0.2] my landmine. [pause=0.5]Don't worry, [pause=0.2]she's asleep."
 metadata/_custom_type_script = "uid://mucl34xgjg7u"
+
+[sub_resource type="Resource" id="Resource_xdfws"]
+script = ExtResource("6_bmqlt")
+text = "...[pause=0.5] Shes asleep"
+metadata/_custom_type_script = "uid://mucl34xgjg7u"
+
+[sub_resource type="Resource" id="Resource_y76y7"]
+script = ExtResource("8_xdfws")
+lines = Array[ExtResource("5_xdfws")]([SubResource("Resource_xdfws")])
+metadata/_custom_type_script = "uid://blolnx482xv36"
+
+[sub_resource type="Resource" id="Resource_sicme"]
+script = ExtResource("6_bmqlt")
+text = "...[pause=0.5] Just one pet."
+metadata/_custom_type_script = "uid://mucl34xgjg7u"
+
+[sub_resource type="Resource" id="Resource_bmqlt"]
+script = ExtResource("8_xdfws")
+lines = Array[ExtResource("5_xdfws")]([SubResource("Resource_sicme")])
+metadata/_custom_type_script = "uid://blolnx482xv36"
 
 [node name="Walter" type="AnimatedSprite2D" unique_id=1198010510]
 sprite_frames = SubResource("SpriteFrames_toiwu")
@@ -135,3 +156,4 @@ talknode = NodePath("..")
 talkanimation = &"talk"
 talkidle = &"idle"
 click_activate = true
+later_dialogues = Array[ExtResource("8_xdfws")]([SubResource("Resource_y76y7"), SubResource("Resource_bmqlt")])
