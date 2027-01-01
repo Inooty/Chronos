@@ -42,6 +42,68 @@
 [ext_resource type="AudioStream" uid="uid://dsc7rqal6sh2" path="res://Assets/SFX/die.wav" id="32_ymehg"]
 [ext_resource type="Script" uid="uid://cyjor2oicq84y" path="res://Scenes/Utilities/water.gd" id="33_jvysn"]
 
+[sub_resource type="Animation" id="Animation_ocdmr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_4f6i3"]
+resource_name = "walk"
+length = 14.133333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 5
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.06666667, 3.5, 8.033334, 11.933333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(226, -63), Vector2(165, -63), Vector2(96, -63), Vector2(165, -63)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.56666666, 8.133333, 8.599999),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(-1, 1), Vector2(-1, 1), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2a0eb"]
+_data = {
+&"RESET": SubResource("Animation_ocdmr"),
+&"walk": SubResource("Animation_4f6i3")
+}
+
 [sub_resource type="Resource" id="Resource_prnbw"]
 script = ExtResource("19_h8ee5")
 camerazoom = 4.0
@@ -53,7 +115,7 @@ script = ExtResource("19_h8ee5")
 camerazoom = 4.0
 camerazoomuntilend = true
 speaker = "Party Dino"
-text = "Parties,[pause=0.3] Parties![pause=0.3] Hey![pause=0.3] I heard there's going to be a surprise birthday party next week[pause=0.2].[pause=0.2].[pause=0.2]. [pause=0.5] I really wonder who the party is for[pause=0.2].[pause=0.2].[pause=0.2]."
+text = "Hey![pause=0.3] I heard there's going to be a surprise birthday party next week[pause=0.2].[pause=0.2].[pause=0.2]. [pause=0.5] I really wonder who the party is for[pause=0.2].[pause=0.2].[pause=0.2]."
 textspeed = 20.0
 textsound = ExtResource("20_vuc6o")
 textpitchmax = 2.0
@@ -143,7 +205,7 @@ shader_parameter/CAST_COLOR = Color(0, 0, 0, 1)
 shader_parameter/fast_noise = SubResource("NoiseTexture2D_cyiaw")
 shader_parameter/speed = Vector2(0.03, 0.07)
 shader_parameter/wave_strength = 4.0
-shader_parameter/y_zoom = 0.2896643
+shader_parameter/y_zoom = 3.1384292
 shader_parameter/pixel_size = 1.0
 shader_parameter/ripple_size = Vector2(256, 64)
 shader_parameter/shore_left = 90.0
@@ -429,6 +491,11 @@ position = Vector2(-1407, 30)
 [node name="NPCs" type="Node2D" parent="." unique_id=1593860886]
 position = Vector2(-1207, -51)
 
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="NPCs" unique_id=1368477265]
+root_node = NodePath("../WalterPath/Walter")
+libraries/ = SubResource("AnimationLibrary_2a0eb")
+autoplay = &"walk"
+
 [node name="Claude" parent="NPCs" unique_id=1198010510 instance=ExtResource("17_5562s")]
 position = Vector2(790, -83)
 
@@ -466,8 +533,6 @@ talkidle = &"idle"
 click_activate = true
 later_dialogues = Array[ExtResource("23_0i5fl")]([SubResource("Resource_lld32")])
 
-[node name="Walter" parent="NPCs/PartyDino" unique_id=807118827 instance=ExtResource("32_w0ivs")]
-
 [node name="Fisherman" parent="NPCs" unique_id=807347437 instance=ExtResource("31_hfbg3")]
 position = Vector2(-1622, 74)
 
@@ -486,6 +551,13 @@ talkidle = &"idle"
 face_player = true
 click_activate = true
 later_dialogues = Array[ExtResource("23_0i5fl")]([SubResource("Resource_ymehg"), SubResource("Resource_lc86c"), SubResource("Resource_t5a2f"), SubResource("Resource_6a8qa")])
+
+[node name="WalterPath" type="Node2D" parent="NPCs" unique_id=1458213921]
+position = Vector2(200, 65)
+scale = Vector2(-1, 1)
+
+[node name="Walter" parent="NPCs/WalterPath" unique_id=807118827 instance=ExtResource("32_w0ivs")]
+frame_progress = 0.0
 
 [node name="Slope" parent="." unique_id=19870184 instance=ExtResource("5_4oasr")]
 
@@ -536,4 +608,4 @@ texture = SubResource("CanvasTexture_prnbw")
 script = ExtResource("33_jvysn")
 
 [editable path="NPCs/PartyDino"]
-[editable path="NPCs/PartyDino/Walter"]
+[editable path="NPCs/WalterPath/Walter"]

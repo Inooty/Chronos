@@ -107,7 +107,7 @@ metadata/_custom_type_script = "uid://mucl34xgjg7u"
 
 [sub_resource type="Resource" id="Resource_xdfws"]
 script = ExtResource("6_bmqlt")
-text = "...[pause=0.5] Shes asleep"
+text = "...[pause=0.5] She's asleep"
 metadata/_custom_type_script = "uid://mucl34xgjg7u"
 
 [sub_resource type="Resource" id="Resource_y76y7"]
