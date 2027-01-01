@@ -23,7 +23,15 @@ func _process(_delta: float) -> void:
 			push_warning("RoomExit has no target_room set")
 			return
 
+		if not _can_leave():
+			return
+
 		RoomManager.change_room(target_room, target_spawn, fade_time)
+
+
+# Scripts that extend this one can return false here to keep the exit shut (see town-door.gd)
+func _can_leave() -> bool:
+	return true
 
 
 # Every dialogue box is in the "dialogue" group for as long as it exists

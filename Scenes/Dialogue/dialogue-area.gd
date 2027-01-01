@@ -58,6 +58,10 @@ func _ready() -> void:
 	add_to_group("persist_state")   # remembered by RoomState
 	# Right away: an instant dialogue starts before RoomState.restore() would get here
 	load_state(RoomState.saved_state(self))
+	# Counts NPCs talked to in saves made before the town counter existed.
+	# Without this, one that only talks once (Jerry) could never be counted there.
+	if activated:
+		GameState.mark_talked(speaker)
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	set_process(false)   # only runs while a player is inside
@@ -204,6 +208,7 @@ func _start(_body: Node2D, set_id: StringName) -> bool:
 
 	activated = true
 	dialogue_active = true
+	GameState.mark_talked(speaker)   # only counts names in GameState.TOWN_NPCS
 	if once_id != &"":
 		GameState.set_flag(once_id)
 

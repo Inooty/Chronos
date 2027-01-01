@@ -19,7 +19,6 @@ func _ready() -> void:
 
 
 func _on_volume_changed(value: float, bus_name: StringName) -> void:
-	# TODO(Nautico), 2 lines:
-	# 1. Get the number of the bus called bus_name (_ready does this too).
-	# 2. Set the volume of that bus to value. _ready uses the "get" version of the function.
-	pass
+	# Godot looks buses up by number, so turn the name into its number first
+	var bus_number := AudioServer.get_bus_index(bus_name)
+	AudioServer.set_bus_volume_linear(bus_number, value)

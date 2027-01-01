@@ -41,6 +41,7 @@
 [ext_resource type="Shader" uid="uid://cut2ex1fdo8sx" path="res://Assets/Shaders/water.gdshader" id="32_prnbw"]
 [ext_resource type="PackedScene" uid="uid://dc16nsoi3j5n4" path="res://Scenes/NPCs/walter.tscn" id="32_w0ivs"]
 [ext_resource type="AudioStream" uid="uid://dsc7rqal6sh2" path="res://Assets/SFX/die.wav" id="32_ymehg"]
+[ext_resource type="Script" path="res://Scenes/Universal/town-door.gd" id="34_door"]
 [ext_resource type="Script" uid="uid://cyjor2oicq84y" path="res://Scenes/Utilities/water.gd" id="33_jvysn"]
 
 [sub_resource type="Animation" id="Animation_ocdmr"]
@@ -603,7 +604,8 @@ target_room = "uid://b4vulxwt81lne"
 [node name="DinoRoom" parent="Interactables" unique_id=1190387731 instance=ExtResource("29_433kb")]
 position = Vector2(-1405, 33)
 scale = Vector2(1.8982456, 1.5439872)
-target_room = "uid://bf2m3jqqcg4be"
+script = ExtResource("34_door")
+target_room = "res://Scenes/Rooms/dinoroom2.tscn"
 target_spawn = &"RoomExit"
 
 [node name="Water" type="Sprite2D" parent="Interactables" unique_id=1445921167]
