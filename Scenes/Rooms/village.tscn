@@ -206,7 +206,7 @@ shader_parameter/CAST_COLOR = Color(0, 0, 0, 1)
 shader_parameter/fast_noise = SubResource("NoiseTexture2D_cyiaw")
 shader_parameter/speed = Vector2(0.03, 0.07)
 shader_parameter/wave_strength = 4.0
-shader_parameter/y_zoom = 0.513158
+shader_parameter/y_zoom = 3.7974994
 shader_parameter/pixel_size = 1.0
 shader_parameter/ripple_size = Vector2(256, 64)
 shader_parameter/shore_left = 90.0
@@ -397,7 +397,7 @@ scale = Vector2(0.7, 0.7)
 texture = ExtResource("13_oo4uc")
 
 [node name="House8" type="Sprite2D" parent="Decorations" unique_id=1390297413]
-position = Vector2(-2177, -190)
+position = Vector2(-2177, -189)
 texture = ExtResource("5_8wbsd")
 
 [node name="Lock" type="Sprite2D" parent="Decorations" unique_id=179649496]
