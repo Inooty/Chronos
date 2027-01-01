@@ -33,6 +33,7 @@
 [ext_resource type="AudioStream" uid="uid://coohps0xgeo53" path="res://Assets/SFX/shoot.wav" id="20_vuc6o"]
 [ext_resource type="Script" uid="uid://bj5yboncew625" path="res://Scenes/Dialogue/dialogue-function.gd" id="21_2xdbd"]
 [ext_resource type="PackedScene" uid="uid://df25xp2umrlrq" path="res://Scenes/Hazards/mini-cactus.tscn" id="21_h0sm0"]
+[ext_resource type="Texture2D" uid="uid://djifwovbdq3tl" path="res://Assets/Misc/MONEY.png" id="21_t5a2f"]
 [ext_resource type="Script" uid="uid://b43ae1tpwhx7w" path="res://Scenes/Dialogue/dialogue-choice.gd" id="22_433kb"]
 [ext_resource type="Script" uid="uid://blolnx482xv36" path="res://Scenes/Dialogue/dialogue-set.gd" id="23_0i5fl"]
 [ext_resource type="PackedScene" uid="uid://d40bhx5r0pvv" path="res://Scenes/Universal/roomexit.tscn" id="29_433kb"]
@@ -205,7 +206,7 @@ shader_parameter/CAST_COLOR = Color(0, 0, 0, 1)
 shader_parameter/fast_noise = SubResource("NoiseTexture2D_cyiaw")
 shader_parameter/speed = Vector2(0.03, 0.07)
 shader_parameter/wave_strength = 4.0
-shader_parameter/y_zoom = 3.1384292
+shader_parameter/y_zoom = 0.513158
 shader_parameter/pixel_size = 1.0
 shader_parameter/ripple_size = Vector2(256, 64)
 shader_parameter/shore_left = 90.0
@@ -368,10 +369,6 @@ texture = ExtResource("4_352g7")
 position = Vector2(-1389, 11)
 texture = ExtResource("4_352g7")
 
-[node name="House2" type="Sprite2D" parent="Decorations" unique_id=1723362827]
-position = Vector2(-367, 12)
-texture = ExtResource("5_8wbsd")
-
 [node name="House1" type="Sprite2D" parent="Decorations" unique_id=107622152]
 position = Vector2(-452, -150)
 texture = ExtResource("8_k4qoi")
@@ -467,6 +464,10 @@ texture = ExtResource("19_sauhm")
 [node name="Minicactus5" type="Sprite2D" parent="Decorations" unique_id=553784704]
 position = Vector2(736, 20)
 texture = ExtResource("19_sauhm")
+
+[node name="Money" type="Sprite2D" parent="Decorations" unique_id=1266448893]
+position = Vector2(-2167, -173)
+texture = ExtResource("21_t5a2f")
 
 [node name="Minicactus6" type="Sprite2D" parent="Decorations" unique_id=2117293755]
 position = Vector2(556, 39)
