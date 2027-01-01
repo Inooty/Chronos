@@ -37,7 +37,7 @@ colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="Resource" id="Resource_fl7sa"]
 script = ExtResource("14_efphd")
-text = "It's a corkboard[pause=0.2].[pause=0.2].[pause=0.2].[pause=0.2] It has warrior magazines poorly taped onto it,[pause=0.3] aswell as a picture of a mysterious temple."
+text = "It's a corkboard[pause=0.2].[pause=0.2].[pause=0.2].[pause=0.2] It has warrior magazines poorly taped onto it,[pause=0.3] as well as a picture of a mysterious temple."
 textspeed = 15.0
 textsound = ExtResource("15_maqqq")
 textvolume = -25.0
@@ -52,7 +52,7 @@ metadata/_custom_type_script = "uid://mucl34xgjg7u"
 
 [sub_resource type="Resource" id="Resource_kpm0r"]
 script = ExtResource("14_efphd")
-text = "It's a fridge[pause=0.2].[pause=0.2].[pause=0.2].[pause=0.2] with 2 beers ontop if it."
+text = "It's a fridge[pause=0.2].[pause=0.2].[pause=0.2].[pause=0.2] with 2 beers on top if it."
 textvolume = -25.0
 metadata/_custom_type_script = "uid://mucl34xgjg7u"
 
@@ -64,7 +64,7 @@ metadata/_custom_type_script = "uid://mucl34xgjg7u"
 
 [sub_resource type="Resource" id="Resource_d08mc"]
 script = ExtResource("14_efphd")
-text = "[wave amp=15 freq=5]H[pause=0.2]-[pause=0.1]huh?[pause=0.2] Grandma is that you?[pause=0.3] I though you went to get swiss cheese?[pause=0.5] Wait[pause=0.3].[pause=0.3].[pause=0.3] your not my grandma,[pause=0.2]  [shake rate=25 level=5]INTRUDER![pause=0.3][speed=2] Howd you get past my traps!"
+text = "[wave amp=15 freq=5]H[pause=0.2]-[pause=0.1]huh?[pause=0.2] Grandma,[pause=0.2] is that you?[pause=0.3] I though you went to get swiss cheese?[pause=0.5] Wait[pause=0.3].[pause=0.3].[pause=0.3] you're not my Grandma,[pause=0.2]  [shake rate=25 level=5]INTRUDER![pause=0.3][speed=2] How'd you get past my traps!"
 metadata/_custom_type_script = "uid://mucl34xgjg7u"
 
 [sub_resource type="Resource" id="Resource_fu2rv"]

@@ -52,7 +52,7 @@ script = ExtResource("19_h8ee5")
 camerazoom = 4.0
 camerazoomuntilend = true
 speaker = "Party Dino"
-text = "Parties,[pause=0.3] Parties![pause=0.3] Hey![pause=0.3] I heard theres going to be a suprise birthday party next week[pause=0.2].[pause=0.2].[pause=0.2]. [pause=0.5] I really wonder who the party is for[pause=0.2].[pause=0.2].[pause=0.2]."
+text = "Parties,[pause=0.3] Parties![pause=0.3] Hey![pause=0.3] I heard there's going to be a surprise birthday party next week[pause=0.2].[pause=0.2].[pause=0.2]. [pause=0.5] I really wonder who the party is for[pause=0.2].[pause=0.2].[pause=0.2]."
 textspeed = 20.0
 textsound = ExtResource("20_vuc6o")
 textpitchmax = 2.0
@@ -65,7 +65,7 @@ metadata/_custom_type_script = "uid://mucl34xgjg7u"
 
 [sub_resource type="Resource" id="Resource_2xdbd"]
 script = ExtResource("19_h8ee5")
-text = "I love parties![pause=0.3]  It reminds me of when I was a kid[pause=0.2] .[pause=0.2].[pause=0.2]. [pause=0.2]I looked foward to my birthday party all year long!"
+text = "I love parties![pause=0.3]  It reminds me of when I was a kid[pause=0.2] .[pause=0.2].[pause=0.2]. [pause=0.2]I looked forward to my birthday party all year long!"
 metadata/_custom_type_script = "uid://mucl34xgjg7u"
 
 [sub_resource type="Resource" id="Resource_h8ee5"]
@@ -142,7 +142,7 @@ shader_parameter/CAST_COLOR = Color(0, 0, 0, 1)
 shader_parameter/fast_noise = SubResource("NoiseTexture2D_cyiaw")
 shader_parameter/speed = Vector2(0.03, 0.07)
 shader_parameter/wave_strength = 4.0
-shader_parameter/y_zoom = 3.4522722
+shader_parameter/y_zoom = 2.1435893
 shader_parameter/pixel_size = 1.0
 shader_parameter/ripple_size = Vector2(256, 64)
 shader_parameter/shore_left = 90.0
